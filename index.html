@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JADUCK · 여행 블로그</title>
+<title>JADUCK · 아이 둘과 떠나는 가족여행</title>
+<meta name="description" content="7살·13살 아이 둘과 다니는 가족여행. 교통권·예약·동선을 직접 해보고 정리합니다.">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:image" content="https://jaduck.co.kr/assets/jaduck-profile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -266,6 +269,13 @@ footer a{color:var(--accent);text-decoration:none}
   .hero-stats{gap:20px}
   .nl-form{flex-direction:column}
 }
+
+.nav-logo{display:flex;align-items:center}
+.nav-avatar{width:30px;height:30px;border-radius:50%;margin-right:8px}
+.featured-cover{width:100%;height:100%;object-fit:cover;object-position:30% 72%;display:block}
+.featured-img{overflow:hidden}
+a.post-link{text-decoration:none;color:inherit;display:block}
+.about-avatar{width:64px;height:64px;border-radius:50%;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -273,7 +283,7 @@ footer a{color:var(--accent);text-decoration:none}
 <!-- NAV -->
 <nav class="nav" role="navigation">
   <div class="nav-inner">
-    <a href="#" class="nav-logo">JAD<span>UCK</span></a>
+    <a href="./" class="nav-logo"><img src="assets/jaduck-profile.png" alt="" class="nav-avatar">JAD<span>UCK</span></a>
     <div class="nav-links">
       <a href="#posts">여행기</a>
       <a href="#tips">꿀팁</a>
@@ -288,19 +298,19 @@ footer a{color:var(--accent);text-decoration:none}
 <section class="hero">
   <div class="hero-eyebrow">jaduck.co.kr · 가족과 함께 떠나는 여행</div>
   <h1>유럽의 겨울,<br><em>네 사람이 걸어온 길</em></h1>
-  <p>12일간의 독일 · 벨기에 · 프랑스 · 영국 여행. 맛집부터 교통까지, 직접 발로 뛴 이야기.</p>
+  <p>아이 둘(7살·13살)과 함께하는 13일간의 독일 · 벨기에 · 프랑스 · 영국 여행. 맛집부터 교통까지, 직접 발로 뛴 이야기.</p>
   <div class="hero-btns">
     <a href="#featured" class="btn-primary">여행기 보기</a>
     <a href="#tips" class="btn-ghost">준비 꿀팁</a>
   </div>
   <div class="hero-stats">
     <div class="stat-item">
-      <div class="stat-num">12</div>
+      <div class="stat-num">13</div>
       <div class="stat-label">여행 일수</div>
     </div>
     <div class="stat-item">
       <div class="stat-num">4</div>
-      <div class="stat-label">도시</div>
+      <div class="stat-label">나라</div>
     </div>
     <div class="stat-item">
       <div class="stat-num">4</div>
@@ -315,26 +325,39 @@ footer a{color:var(--accent);text-decoration:none}
 
 <!-- FEATURED -->
 <section class="featured" id="featured">
-  <div class="section-label">✈️ 현재 여행 중</div>
+  <div class="section-label">🧳 여행 준비 중</div>
   <div class="featured-card">
     <div class="featured-img">
-      <div class="featured-map">🗺️</div>
+      <img src="assets/cover.jpg" alt="독일·벨기에·프랑스·영국 랜드마크 사이를 자전거 타고 달리는 오리 일러스트" class="featured-cover">
       <div class="featured-route">
         🇰🇷 인천 → 🇩🇪 프랑크푸르트 → 🇧🇪 브뤼셀 → 🇫🇷 파리 → 🇬🇧 런던
       </div>
     </div>
     <div class="featured-body">
       <div class="featured-tag">2026 겨울 유럽</div>
-      <h2 class="featured-title">크리스마스 유럽 가족 여행 — 아이 둘 데리고 12일</h2>
+      <h2 class="featured-title">크리스마스 유럽 가족 여행 — 아이 둘 데리고 13일</h2>
       <p class="featured-excerpt">성탄절 하이델베르크 성부터 파리 루브르, 런던 새해 불꽃놀이까지. 4인 가족이 직접 발로 뛴 겨울 유럽 여행기. 비행기·기차·숙소 예약 과정부터 현지 맛집까지 모두 담습니다.</p>
       <div class="featured-meta">
-        <span>✍️ Yi Changjoo</span>
+        <span>✍️ JADUCK</span>
         <span class="meta-dot">·</span>
-        <span>2026.12.22 출발</span>
+        <span>연말연시 출발</span>
         <span class="meta-dot">·</span>
         <span>12편 연재 예정</span>
       </div>
-      <a href="#posts" class="read-btn">시리즈 보기 →</a>
+      <a href="posts/europe-route.html" class="read-btn">첫 글: 전체 동선 보기 →</a>
+        <a class="post-card post-link" href="posts/lion-king-booking.html">
+          <div class="post-thumb thumb-london">🦁
+            <div class="post-label">예약</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags"><span class="tag">런던</span><span class="tag">라이온킹</span><span class="tag">뮤지컬</span></div>
+            <div class="post-title">런던 라이온킹, 4인 가족 예매 후기</div>
+            <div class="post-meta">
+              <span>사전 준비</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
     </div>
   </div>
 </section>
@@ -359,6 +382,19 @@ footer a{color:var(--accent);text-decoration:none}
   <div>
     <div class="section-label" style="margin-bottom:16px">📰 여행기 시리즈</div>
     <div class="posts-grid">
+        <a class="post-card post-link" href="posts/europe-route.html">
+          <div class="post-thumb thumb-tips">🗺️
+            <div class="post-label">준비</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags"><span class="tag">동선</span><span class="tag">교통권</span><span class="tag">예약</span></div>
+            <div class="post-title">아이 둘과 유럽 4개국 13일, 전체 동선</div>
+            <div class="post-meta">
+              <span>사전 준비</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
 
       <div class="post-card">
         <div class="post-thumb thumb-frankfurt">🛫
@@ -366,10 +402,10 @@ footer a{color:var(--accent);text-decoration:none}
         </div>
         <div class="post-body">
           <div class="post-tags"><span class="tag">출국</span><span class="tag">중국동방항공</span></div>
-          <div class="post-title">인천 출발, 상하이 경유 — 12시간 비행기 꿀팁</div>
+          <div class="post-title">아이와 장거리 비행, 경유 대기 시간 보내는 법</div>
           <div class="post-meta">
-            <span>12/22</span>
-            <span class="post-status status-coming">예정</span>
+            <span>출국</span>
+            <span class="post-status status-coming">귀국 후 공개</span>
           </div>
         </div>
       </div>
@@ -380,10 +416,10 @@ footer a{color:var(--accent);text-decoration:none}
         </div>
         <div class="post-body">
           <div class="post-tags"><span class="tag">마인츠</span><span class="tag">S반</span></div>
-          <div class="post-title">새벽 5:45 프랑크푸르트 도착, S반 타고 마인츠까지</div>
+          <div class="post-title">새벽 프랑크푸르트 도착, S반 타고 마인츠까지</div>
           <div class="post-meta">
-            <span>12/23</span>
-            <span class="post-status status-coming">예정</span>
+            <span>독일</span>
+            <span class="post-status status-coming">귀국 후 공개</span>
           </div>
         </div>
       </div>
@@ -396,8 +432,8 @@ footer a{color:var(--accent);text-decoration:none}
           <div class="post-tags"><span class="tag">하이델베르크</span><span class="tag">크리스마스이브</span></div>
           <div class="post-title">크리스마스 이브, 하이델베르크 성에서 — 단축 운영의 아찔함</div>
           <div class="post-meta">
-            <span>12/24</span>
-            <span class="post-status status-coming">예정</span>
+            <span>독일</span>
+            <span class="post-status status-coming">귀국 후 공개</span>
           </div>
         </div>
       </div>
@@ -410,8 +446,8 @@ footer a{color:var(--accent);text-decoration:none}
           <div class="post-tags"><span class="tag">브뤼셀</span><span class="tag">쾰른</span><span class="tag">ICE</span></div>
           <div class="post-title">쾰른 대성당 → ICE 타고 브뤼셀, 뮬 프리트 먹기</div>
           <div class="post-meta">
-            <span>12/25</span>
-            <span class="post-status status-coming">예정</span>
+            <span>독일→벨기에</span>
+            <span class="post-status status-coming">귀국 후 공개</span>
           </div>
         </div>
       </div>
@@ -424,8 +460,8 @@ footer a{color:var(--accent);text-decoration:none}
           <div class="post-tags"><span class="tag">파리</span><span class="tag">유로스타</span><span class="tag">루브르</span></div>
           <div class="post-title">유로스타 타고 파리 — 루브르는 왜 사전 예약이 필수인가</div>
           <div class="post-meta">
-            <span>12/27~28</span>
-            <span class="post-status status-coming">예정</span>
+            <span>파리</span>
+            <span class="post-status status-coming">귀국 후 공개</span>
           </div>
         </div>
       </div>
@@ -438,8 +474,8 @@ footer a{color:var(--accent);text-decoration:none}
           <div class="post-tags"><span class="tag">런던</span><span class="tag">새해</span><span class="tag">불꽃놀이</span></div>
           <div class="post-title">빅벤 앞에서 새해 카운트다운 — 런던 NYE 현장</div>
           <div class="post-meta">
-            <span>12/31</span>
-            <span class="post-status status-coming">예정</span>
+            <span>런던</span>
+            <span class="post-status status-coming">귀국 후 공개</span>
           </div>
         </div>
       </div>
@@ -453,7 +489,7 @@ footer a{color:var(--accent);text-decoration:none}
           <div class="post-title">유럽 겨울 가족 여행 준비 체크리스트 총정리</div>
           <div class="post-meta">
             <span>사전 준비</span>
-            <span class="post-status status-live">공개</span>
+            <span class="post-status status-coming">출발 전 공개</span>
           </div>
         </div>
       </div>
@@ -480,24 +516,23 @@ footer a{color:var(--accent);text-decoration:none}
 
     <!-- 여행 일정 -->
     <div class="sidebar-card">
-      <h3><span>🗓️</span> 여행 일정</h3>
+      <h3><span>🗺️</span> 여행 동선</h3>
       <ul class="itinerary-list">
-        <li class="itin-item"><div class="itin-date">12/22</div><div class="itin-info"><div class="itin-city">🇰🇷 인천 출발</div><div class="itin-detail">MU5034 16:20</div></div></li>
-        <li class="itin-item"><div class="itin-date">12/23</div><div class="itin-info"><div class="itin-city">🇩🇪 마인츠</div><div class="itin-detail">FRA 05:45 도착</div></div></li>
-        <li class="itin-item"><div class="itin-date">12/24</div><div class="itin-info"><div class="itin-city">🇩🇪 하이델베르크</div><div class="itin-detail">IC 2040 10:42</div></div></li>
-        <li class="itin-item"><div class="itin-date">12/25</div><div class="itin-info"><div class="itin-city">🇧🇪 브뤼셀</div><div class="itin-detail">쾰른 경유 ICE 12</div></div></li>
-        <li class="itin-item"><div class="itin-date">12/27</div><div class="itin-info"><div class="itin-city">🇫🇷 파리</div><div class="itin-detail">유로스타 15:43</div></div></li>
-        <li class="itin-item"><div class="itin-date">12/31</div><div class="itin-info"><div class="itin-city">🇬🇧 런던</div><div class="itin-detail">유로스타 12:02</div></div></li>
-        <li class="itin-item"><div class="itin-date">1/2</div><div class="itin-info"><div class="itin-city">🇰🇷 귀국</div><div class="itin-detail">LHR 12:30 출발</div></div></li>
+        <li class="itin-item"><div class="itin-date">1</div><div class="itin-info"><div class="itin-city">🇩🇪 마인츠</div><div class="itin-detail">크리스마스 마켓 · 1박</div></div></li>
+        <li class="itin-item"><div class="itin-date">2</div><div class="itin-info"><div class="itin-city">🇩🇪 하이델베르크</div><div class="itin-detail">성 · 옛 다리 · 1박</div></div></li>
+        <li class="itin-item"><div class="itin-date">3</div><div class="itin-info"><div class="itin-city">🇩🇪 쾰른</div><div class="itin-detail">대성당 · 경유</div></div></li>
+        <li class="itin-item"><div class="itin-date">4</div><div class="itin-info"><div class="itin-city">🇧🇪 브뤼셀</div><div class="itin-detail">아토미움 · 2박</div></div></li>
+        <li class="itin-item"><div class="itin-date">5</div><div class="itin-info"><div class="itin-city">🇫🇷 파리</div><div class="itin-detail">루브르 · 에펠탑 · 4박</div></div></li>
+        <li class="itin-item"><div class="itin-date">6</div><div class="itin-info"><div class="itin-city">🇬🇧 런던</div><div class="itin-detail">새해 · 라이온킹 · 2박</div></div></li>
       </ul>
     </div>
 
     <!-- 제휴 배너 -->
     <div class="affiliate-banner" id="about">
-      <h4>✈️ 항공권 최저가 비교</h4>
-      <p>이 여행에서 직접 사용한 예약 플랫폼. 가족 여행 항공권 최저가를 비교해 보세요.</p>
-      <a href="https://www.expedia.com" target="_blank" class="affiliate-btn">익스피디아에서 비교</a>
-      <span class="affiliate-note">※ 제휴 링크 포함 — 추가 비용 없이 블로그를 지원합니다</span>
+      <img src="assets/jaduck-profile.png" alt="" class="about-avatar">
+      <h4>안녕하세요, JADUCK이에요</h4>
+      <p>7살·13살 아이 둘과 다니는 가족여행 블로그. 교통권·예약·동선을 직접 해보고 쉽게 정리합니다.</p>
+      <!-- 제휴 승인 후 여기에 트립닷컴/클룩 배너 추가 -->
     </div>
 
     <!-- 준비 꿀팁 -->
@@ -506,7 +541,7 @@ footer a{color:var(--accent);text-decoration:none}
       <div class="tip-list">
         <div class="tip-item">
           <div class="tip-icon">🛂</div>
-          <div class="tip-text"><strong>영국 ETA 필수</strong>영국 입국 전 ETA 사전 신청 (유로스타 포함). £10/인.</div>
+          <div class="tip-text"><strong>영국 ETA 필수</strong>영국 입국 전 아이 포함 전원 ETA 사전 신청 (유로스타 포함).</div>
         </div>
         <div class="tip-item">
           <div class="tip-icon">🎫</div>
@@ -514,7 +549,7 @@ footer a{color:var(--accent);text-decoration:none}
         </div>
         <div class="tip-item">
           <div class="tip-icon">🚂</div>
-          <div class="tip-text"><strong>유로스타 조기 예약</strong>브뤼셀→파리 평균 €40~. 2개월 전 예약 시 절반 가격.</div>
+          <div class="tip-text"><strong>유로스타 조기 예약</strong>날짜가 가까울수록 비싸져요. 일정이 정해지면 바로 예약.</div>
         </div>
         <div class="tip-item">
           <div class="tip-icon">🌨️</div>
@@ -542,7 +577,7 @@ footer a{color:var(--accent);text-decoration:none}
 <!-- FOOTER -->
 <footer>
   <div class="footer-links">
-    <a href="#">홈</a>
+    <a href="./">홈</a>
     <a href="#">여행기</a>
     <a href="#">꿀팁</a>
     <a href="#">소개</a>
