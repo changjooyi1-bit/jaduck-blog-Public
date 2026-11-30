@@ -276,6 +276,8 @@ footer a{color:var(--accent);text-decoration:none}
 .featured-img{overflow:hidden}
 a.post-link{text-decoration:none;color:inherit;display:block}
 .about-avatar{width:64px;height:64px;border-radius:50%;margin-bottom:10px}
+.nav-right{display:flex;align-items:center;gap:12px}
+.visits{display:flex;line-height:0;opacity:.85}.visits:hover{opacity:1}.visits img{height:20px;width:auto}
 </style>
 </head>
 <body>
@@ -289,7 +291,10 @@ a.post-link{text-decoration:none;color:inherit;display:block}
       <a href="#tips">꿀팁</a>
       <a href="#about">소개</a>
     </div>
-    <a href="#newsletter" class="nav-cta">구독하기</a>
+    <div class="nav-right">
+      <a class="visits" href="https://hits.sh/jaduck.co.kr/" title="방문자 수 (오늘 / 전체)"><img src="https://hits.sh/jaduck.co.kr.svg?view=today-total&amp;label=%EB%B0%A9%EB%AC%B8&amp;style=flat-square&amp;color=4f7c6a&amp;labelColor=6b6b6b" alt="방문자 수" height="20"></a>
+      <a href="#newsletter" class="nav-cta">구독하기</a>
+    </div>
     <button class="hamburger" aria-label="메뉴">☰</button>
   </div>
 </nav>
