@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>글쓰기 관리 · JADUCK</title>
+<link rel="icon" href="../assets/favicon.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+:root{--bg:#faf9f7;--surface:#fff;--ink:#1c1917;--muted:#78716c;--line:#e7e5e0;--accent:#4f7c6a;--accent-soft:#e8f0ec;--warn:#fef9ec;--err:#b42318;
+--sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#171412;--surface:#221f1c;--ink:#f5f3ef;--muted:#a8a29e;--line:#3a3632;--accent:#7aab94;--accent-soft:#1e302a;--warn:#2a2415;--err:#f97066}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header b{font-size:1.05rem} header .sp{flex:1}
+button,.b{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:1300px;margin:0 auto;padding:20px;display:grid;grid-template-columns:260px 1fr;gap:20px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.list a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem;cursor:pointer}
+.list a:hover,.list a.on{background:var(--accent-soft)}
+label{display:block;font-size:.78rem;color:var(--muted);margin:10px 0 4px;font-weight:600}
+input,textarea,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:90px 1fr 1fr;gap:12px}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+@media(max-width:1100px){.ed{grid-template-columns:1fr}}
+#body{min-height:520px}
+#preview{border:1px solid var(--line);border-radius:8px;padding:18px;min-height:520px;overflow:auto;line-height:1.8;font-size:16px}
+#preview h2{font-size:1.25rem;margin:26px 0 10px} #preview p{margin-bottom:12px} #preview img{max-width:100%;border-radius:10px}
+#preview ul,#preview ol{padding-left:1.2em;margin-bottom:12px} #preview table{border-collapse:collapse;width:100%} #preview td,#preview th{border-bottom:1px solid var(--line);padding:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+#msg{font-size:.88rem;color:var(--muted)} #msg.err{color:var(--err)} #msg.ok{color:var(--accent)}
+.note{background:var(--warn);border-radius:10px;padding:12px 14px;font-size:.85rem;color:var(--muted);margin-top:12px}
+#login{max-width:560px;margin:60px auto}
+#login ol{padding-left:1.2em;font-size:.9rem;color:var(--muted)} #login li{margin:4px 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<section id="login" class="panel hide">
+  <h2 style="margin-bottom:8px">🔐 JADUCK 글쓰기 관리</h2>
+  <p style="font-size:.9rem;color:var(--muted)">이 페이지는 블로그 주인만 쓸 수 있어요. GitHub 저장소에 쓰기 권한이 있는 <b>개인 토큰</b>이 있어야 글이 저장됩니다. 토큰은 이 브라우저에만 저장되고 다른 곳으로 보내지지 않아요.</p>
+  <label for="tok">GitHub 토큰</label>
+  <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
+  <div class="tools"><button class="pri" id="btnLogin">들어가기</button><span id="lmsg" class="err" style="font-size:.88rem"></span></div>
+  <div class="note">
+    <b>토큰 만드는 법 (처음 한 번)</b>
+    <ol>
+      <li>github.com → 오른쪽 위 프로필 → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+      <li>Repository access: <b>Only select repositories</b> → jaduck-blog-Public</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+      <li>만료 기간을 정하고 생성 → 나온 토큰을 위 칸에 붙여넣기</li>
+    </ol>
+  </div>
+</section>
+
+<div id="app" class="hide">
+<header>
+  <b>✍️ JADUCK 글쓰기</b><span class="sp"></span>
+  <a class="b" href="../" target="_blank" style="text-decoration:none">사이트 보기</a>
+  <button id="btnNew">+ 새 글</button>
+  <button id="btnLogout">로그아웃</button>
+</header>
+<main>
+  <aside class="panel">
+    <div style="font-weight:700;margin-bottom:6px">📄 글 목록</div>
+    <div id="list" class="list">불러오는 중…</div>
+  </aside>
+  <section class="panel">
+    <div class="row">
+      <div><label>제목</label><input id="title" placeholder="예: 하이델베르크 성, 크리스마스 이브에 가 보니"></div>
+      <div><label>주소 이름 (영문, 하이픈)</label><input id="slug" placeholder="heidelberg-castle"></div>
+    </div>
+    <div class="row3">
+      <div><label>이모지</label><input id="emoji" value="✈️"></div>
+      <div><label>분류 (카드 라벨)</label><input id="label" placeholder="교통 / 예약 / 여행기"></div>
+      <div><label>태그 (쉼표로 구분)</label><input id="tags" placeholder="독일, 기차"></div>
+    </div>
+    <div class="row">
+      <div><label>머리말 줄 (제목 위 작은 글씨)</label><input id="meta" placeholder="여행기 · 유럽 가족여행 4편"></div>
+      <div><label>요약 (검색·공유용 한두 문장)</label><input id="desc"></div>
+    </div>
+    <div class="ed">
+      <div>
+        <label>본문 — 마크다운 (## 소제목, **굵게**, - 목록, [링크](주소), 이미지는 아래 버튼)</label>
+        <textarea id="body" spellcheck="false"></textarea>
+      </div>
+      <div><label>미리보기</label><div id="preview"></div></div>
+    </div>
+    <div class="tools">
+      <button class="pri" id="btnSave">💾 저장·발행</button>
+      <label class="b" style="margin:0;font-size:inherit;font-weight:400;color:inherit">🖼 사진 올리기<input id="img" type="file" accept="image/*" class="hide"></label>
+      <label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:400;color:var(--muted)"><input id="onHome" type="checkbox" checked style="width:auto"> 홈 목록에 카드 추가 (새 글만)</label>
+      <span id="msg"></span>
+    </div>
+    <div class="note">저장하면 바로 공개돼요(반영까지 1분 정도). 쓰는 중인 내용은 이 브라우저에 자동으로 임시 저장돼요. 예전에 직접 만든 글은 <b>HTML 모드</b>로 열려서 본문 HTML을 그대로 고칠 수 있어요.</div>
+  </section>
+</main>
+</div>
+
+<script>
+const LT='<', GT='>', MARK=LT+'!-- POSTS:START --'+GT;
+const OWNER='changjooyi1-bit', REPO='jaduck-blog-Public', BRANCH='main';
+const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const $=id=>document.getElementById(id);
+let TOKEN=null, cur=null; // cur = {path, sha, mode:'md'|'html', raw}
+function store(k,v){try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+const b64e=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(x)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function msg(t,c=''){const m=$('msg');m.textContent=t;m.className=c}
+async function gh(path,opt={}){
+  const r=await fetch(path.startsWith('http')?path:API+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+  if(!r.ok){let d='';try{d=(await r.json()).message}catch(e){}throw new Error(r.status+' '+d)}
+  return r.status===204?null:r.json();
+}
+async function getFile(path){const j=await gh(path+'?ref='+BRANCH);return{sha:j.sha,text:b64d(j.content)}}
+async function putFile(path,text,sha,message){return gh(path,{method:'PUT',body:JSON.stringify({message,content:b64e(text),branch:BRANCH,...(sha?{sha}:{})})})}
+
+async function login(t){
+  TOKEN=t;
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`,{headers:{Authorization:'Bearer '+t}});
+  if(!r.ok) throw new Error('토큰을 확인할 수 없어요 ('+r.status+')');
+  const j=await r.json(); if(!j.permissions||!j.permissions.push) throw new Error('이 토큰에는 저장소 쓰기 권한이 없어요');
+  store('jaduck_tok',t); $('login').classList.add('hide'); $('app').classList.remove('hide'); refreshList(); newPost();
+}
+$('btnLogin').onclick=async()=>{$('lmsg').textContent='';try{await login($('tok').value.trim())}catch(e){$('lmsg').textContent=e.message}};
+$('btnLogout').onclick=()=>{store('jaduck_tok');location.reload()};
+
+async function refreshList(){
+  try{
+    const items=(await gh('posts?ref='+BRANCH)).filter(f=>f.name.endsWith('.html'));
+    $('list').innerHTML='';
+    for(const f of items){const a=document.createElement('a');a.textContent=f.name.replace('.html','');a.onclick=()=>openPost(f.path,a);$('list').appendChild(a)}
+  }catch(e){$('list').textContent='목록 오류: '+e.message}
+}
+
+const FIELDS=['title','slug','emoji','label','tags','meta','desc','body'];
+function setForm(o){FIELDS.forEach(k=>$(k).value=o[k]??'');render()}
+function getForm(){const o={};FIELDS.forEach(k=>o[k]=$(k).value);return o}
+function newPost(){
+  cur=null; document.querySelectorAll('.list a').forEach(x=>x.classList.remove('on'));
+  const d=load('jaduck_draft_new'); setForm(d?JSON.parse(d):{emoji:'✈️',label:'여행기',meta:'여행기 · 유럽 가족여행',body:'## 첫 소제목\n\n여기에 본문을 쓰세요.\n'});
+  $('slug').disabled=false; $('onHome').disabled=false; msg('새 글');
+}
+$('btnNew').onclick=newPost;
+
+async function openPost(path,el){
+  msg('불러오는 중…');
+  try{
+    const {sha,text}=await getFile(path);
+    document.querySelectorAll('.list a').forEach(x=>x.classList.remove('on'));el&&el.classList.add('on');
+    const slug=path.split('/').pop().replace('.html','');
+    const title=(text.match(/<h1>([\s\S]*?)<\/h1>/)||[])[1]||'';
+    const desc=(text.match(/<meta name="description" content="([^"]*)"/)||[])[1]||'';
+    const meta=(text.match(/<div class="meta">([\s\S]*?)<\/div>/)||[])[1]||'';
+    const pm=(text.match(new RegExp(LT+'!--POST-META ([\\s\\S]*?) --'+GT))||[])[1]; let info={}; try{info=pm?JSON.parse(pm):{}}catch(e){}
+    const src=text.match(/<script type="text\/markdown" id="jaduck-src">([\s\S]*?)<\/script>/);
+    let body,mode;
+    if(src){body=src[1].replace(/<\\\/script/gi,'<'+'/script');mode='md'}
+    else{const a=text.indexOf('<p class="disclosure">');const s=text.indexOf('</p>',a>0?a:text.indexOf('<h1>'))+4;const e=text.lastIndexOf('<a class="back"');body=text.slice(s,e).trim();mode='html'}
+    cur={path,sha,mode,raw:text};
+    const d=load('jaduck_draft_'+slug);
+    setForm(d?JSON.parse(d):{title:dec(title),slug,emoji:info.emoji||'✈️',label:info.label||'',tags:(info.tags||[]).join(', '),meta:dec(meta),desc:dec(desc),body});
+    $('slug').disabled=true; $('onHome').disabled=true;
+    msg(mode==='md'?'마크다운 모드':'HTML 모드 (예전 글) — 본문 HTML을 직접 고쳐요', 'ok');
+  }catch(e){msg('열기 실패: '+e.message,'err')}
+}
+function dec(s){const t=document.createElement('textarea');t.innerHTML=s;return t.value}
+
+function bodyHtml(o){return cur&&cur.mode==='html'?o.body:marked.parse(o.body)}
+function render(){try{$('preview').innerHTML=bodyHtml(getForm())}catch(e){$('preview').textContent=e.message}}
+FIELDS.forEach(k=>$(k).addEventListener('input',()=>{render();const o=getForm();store('jaduck_draft_'+(cur?o.slug:'new'),JSON.stringify(o))}));
+
+function tagsArr(o){return o.tags.split(',').map(s=>s.trim()).filter(Boolean)}
+async function buildPage(o){
+  const tpl=(await getFile('posts/train-tickets-db-eurostar.html')).text; // shared look
+  const head=tpl.slice(0,tpl.indexOf('<article>'))
+    .replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(o.title)} · JADUCK</title>`)
+    .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(o.desc)}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${esc(o.title)}">`);
+  const info={title:o.title,tags:tagsArr(o),label:o.label,emoji:o.emoji,thumb:'thumb-tips'};
+  return head+`<article>
+  ${LT}!--POST-META ${JSON.stringify(info).replace(/--/g,'- -')} --${GT}
+  <div class="meta">${esc(o.meta)}</div>
+  <h1>${esc(o.title)}</h1>
+  <p class="disclosure">이 블로그의 일부 글에는 제휴 링크가 포함될 수 있으며, 링크로 예약하시면 일정 수수료를 받을 수 있습니다. 가격은 같고, 직접 예약한 곳만 소개합니다.</p>
+${marked.parse(o.body)}
+  <a class="back" href="../">← 전체 여행기 보기</a>
+<script type="text/markdown" id="jaduck-src">${o.body.replace(/<\/script/gi,'<\\/script')}${'<'}/script>
+</article>
+</body>
+</html>
+`;
+}
+function patchHtml(raw,o){
+  let t=raw.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(o.title)} · JADUCK</title>`)
+    .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(o.desc)}">`)
+    .replace(/<h1>[\s\S]*?<\/h1>/,`<h1>${esc(o.title)}</h1>`)
+    .replace(/<div class="meta">[\s\S]*?<\/div>/,`<div class="meta">${esc(o.meta)}</div>`);
+  const a=t.indexOf('<p class="disclosure">');const s=t.indexOf('</p>',a>0?a:t.indexOf('<h1>'))+4;const e=t.lastIndexOf('<a class="back"');
+  return t.slice(0,s)+'\n\n'+o.body+'\n\n  '+t.slice(e);
+}
+function card(o){
+  const tags=tagsArr(o).map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+  return `${MARK}
+        <a class="post-card post-link" href="posts/${o.slug}.html">
+          <div class="post-thumb thumb-tips">${esc(o.emoji)}
+            <div class="post-label">${esc(o.label)}</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags">${tags}</div>
+            <div class="post-title">${esc(o.title)}</div>
+            <div class="post-meta">
+              <span>여행기</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
+`;
+}
+$('btnSave').onclick=async()=>{
+  const o=getForm();
+  if(!o.title.trim()) return msg('제목을 써 주세요','err');
+  if(!/^[a-z0-9][a-z0-9-]*$/.test(o.slug)) return msg('주소 이름은 영문 소문자·숫자·하이픈만 써요','err');
+  $('btnSave').disabled=true; msg('저장 중…');
+  try{
+    if(cur){
+      const html=cur.mode==='md'?await buildPage(o):patchHtml(cur.raw,o);
+      const r=await putFile(cur.path,html,cur.sha,'Update post: '+o.title);
+      cur.sha=r.content.sha; cur.raw=html; store('jaduck_draft_'+o.slug);
+    }else{
+      const path='posts/'+o.slug+'.html';
+      try{await gh(path+'?ref='+BRANCH);throw new Error('같은 주소 이름의 글이 이미 있어요')}catch(e){if(!e.message.startsWith('404'))throw e}
+      const r=await putFile(path,await buildPage(o),null,'Add post: '+o.title);
+      if($('onHome').checked){
+        const idx=await getFile('index.html');
+        if(idx.text.includes(MARK)) await putFile('index.html',idx.text.replace(MARK+'\n',card(o)),idx.sha,'Add home card: '+o.title);
+      }
+      cur={path,sha:r.content.sha,mode:'md',raw:''}; store('jaduck_draft_new'); refreshList(); $('slug').disabled=true;
+    }
+    msg('✅ 저장했어요. 1분쯤 뒤 사이트에 반영돼요: jaduck.co.kr/posts/'+o.slug+'.html','ok');
+  }catch(e){msg('저장 실패: '+e.message,'err')}
+  $('btnSave').disabled=false;
+};
+
+$('img').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(f.size>8e6) return msg('사진이 너무 커요 (8MB 이하)','err');
+  msg('사진 올리는 중…');
+  try{
+    const buf=new Uint8Array(await f.arrayBuffer());let x='';for(let i=0;i<buf.length;i+=0x8000)x+=String.fromCharCode(...buf.subarray(i,i+0x8000));
+    const name=Date.now()+'-'+f.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-');
+    await gh('assets/uploads/'+name,{method:'PUT',body:JSON.stringify({message:'Upload image '+name,content:btoa(x),branch:BRANCH})});
+    const ta=$('body'),pos=ta.selectionStart,ins=cur&&cur.mode==='html'?`<img src="../assets/uploads/${name}" alt="">`:`![](../assets/uploads/${name})`;
+    ta.value=ta.value.slice(0,pos)+'\n'+ins+'\n'+ta.value.slice(pos); ta.dispatchEvent(new Event('input'));
+    msg('사진을 넣었어요 (미리보기는 1분쯤 뒤 보여요)','ok');
+  }catch(err){msg('사진 올리기 실패: '+err.message,'err')}
+  e.target.value='';
+};
+
+(async()=>{const t=load('jaduck_tok');if(t){try{await login(t);return}catch(e){store('jaduck_tok')}}$('login').classList.remove('hide')})();
+</script>
+</body>
+</html>
