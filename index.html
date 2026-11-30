@@ -278,6 +278,7 @@ a.post-link{text-decoration:none;color:inherit;display:block}
 .about-avatar{width:64px;height:64px;border-radius:50%;margin-bottom:10px}
 .nav-right{display:flex;align-items:center;gap:12px}
 .visits{display:flex;line-height:0;opacity:.85}.visits:hover{opacity:1}.visits img{height:20px;width:auto}
+.route-section{max-width:1100px;margin:0 auto;padding:48px 20px 8px}.route-head h2{font-family:var(--serif);font-size:1.5rem;margin-bottom:6px}.route-head p{color:var(--muted);margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -326,6 +327,12 @@ a.post-link{text-decoration:none;color:inherit;display:block}
       <div class="stat-label">식당 탐방</div>
     </div>
   </div>
+</section>
+
+<!-- ROUTE MAP -->
+<section class="route-section" id="route">
+  <div class="route-head"><h2>🗺️ 우리 가족 여행 동선</h2><p>인천에서 비행기로 프랑크푸르트에 내려, 기차로 마인츠 · 하이델베르크 · 브뤼셀 · 파리를 지나 런던까지.</p></div>
+  <div id="routeMap" data-base=""></div>
 </section>
 
 <!-- FEATURED -->
@@ -619,5 +626,8 @@ document.querySelectorAll('.post-card').forEach(card => {
 });
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="assets/route-map.js"></script>
 </body>
 </html>
