@@ -6,24 +6,37 @@
   const base = root.dataset.base || '';
   const SOURCES = [base + 'assets/countries-50m.json', 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json'];
 
-  // 도시: [경도, 위도, 이름, 라벨 dx, 라벨 dy, 정렬]
+  // 도시: [경도, 위도, 이름, 라벨 dx, 라벨 dy, 정렬, 세계지도에서 라벨 표시]
   const C = {
-    icn: [126.44, 37.46, '인천', 0, 22, 'middle'],
-    fra: [8.68, 50.11, '프랑크푸르트', 10, -10, 'start'],
-    mai: [8.27, 49.99, '마인츠', -10, 4, 'end'],
-    hei: [8.69, 49.40, '하이델베르크', 10, 16, 'start'],
-    bru: [4.35, 50.85, '브뤼셀', 0, -14, 'middle'],
-    par: [2.35, 48.86, '파리', 0, 22, 'middle'],
-    lon: [-0.13, 51.51, '런던', 0, -14, 'middle']
+    icn: [126.44, 37.46, '인천', 10, 4, 'start', 1],
+    pvg: [121.80, 31.14, '상하이', -10, 12, 'end', 1],
+    fra: [8.68, 50.11, '프랑크푸르트', 10, -10, 'start', 1],
+    mai: [8.27, 49.99, '마인츠', -10, 4, 'end', 0],
+    hei: [8.69, 49.40, '하이델베르크', 10, 16, 'start', 0],
+    cgn: [6.96, 50.94, '쾰른', -10, -6, 'end', 0],
+    bru: [4.35, 50.85, '브뤼셀', 0, -14, 'middle', 0],
+    par: [2.35, 48.86, '파리', 0, 22, 'middle', 0],
+    lon: [-0.13, 51.51, '런던', 0, -14, 'middle', 1]
   };
+  // 구간: [출발, 도착, 종류, 아이콘·수단, 구간 이름, 걸리는 시간]
   const LEGS = [
-    ['icn', 'fra', 'plane', '✈ 비행기', '인천 → 프랑크푸르트'],
-    ['fra', 'mai', 'train', '🚆 기차', '프랑크푸르트 → 마인츠'],
-    ['mai', 'hei', 'train', '🚆 기차', '마인츠 → 하이델베르크'],
-    ['hei', 'bru', 'train', '🚆 기차', '하이델베르크 → 브뤼셀'],
-    ['bru', 'par', 'train', '🚄 유로스타', '브뤼셀 → 파리'],
-    ['par', 'lon', 'train', '🚄 유로스타', '파리 → 런던 (해저터널)']
+    ['icn', 'pvg', 'plane', '✈ 중국동방항공', '인천 → 상하이', '2시간 40분'],
+    ['pvg', 'fra', 'plane', '✈ 중국동방항공', '상하이 → 프랑크푸르트', '12시간'],
+    ['fra', 'mai', 'train', '🚆 S반 근교열차', '프랑크푸르트 공항 → 마인츠', '약 30분'],
+    ['mai', 'hei', 'train', '🚆 IC 기차', '마인츠 → 하이델베르크', '약 1시간'],
+    ['hei', 'cgn', 'train', '🚆 IC 기차', '하이델베르크 → 쾰른', '약 2시간'],
+    ['cgn', 'bru', 'train', '🚄 ICE 고속열차', '쾰른 → 브뤼셀', '약 2시간 15분'],
+    ['bru', 'par', 'train', '🚄 유로스타', '브뤼셀 → 파리', '1시간 22분'],
+    ['par', 'lon', 'train', '🚄 유로스타 (해저터널)', '파리 → 런던', '2시간 33분'],
+    ['lon', 'pvg', 'back', '✈ 중국동방항공', '런던 히드로 → 상하이', '11시간 15분'],
+    ['pvg', 'icn', 'back', '✈ 중국동방항공', '상하이 → 인천', '2시간 5분']
   ];
+  // 다음 구간을 타기 전에 머무는 곳: 구간 번호 → 안내 문구
+  const LAYOVER = {
+    1: '⏳ 상하이 경유 · 공항에서 6시간 45분 대기',
+    5: '⛪ 쾰른 스톱오버 · 약 3시간 · 짐 맡기고 쾰른 대성당 구경',
+    9: '⏳ 상하이 경유 · 공항에서 2시간 40분 대기'
+  };
   const VISITED = new Set(['410', '276', '056', '250', '826']);
   const ll = k => [C[k][0], C[k][1]];
 
@@ -36,10 +49,12 @@
   .rm .land{fill:var(--land);stroke:var(--edge);stroke-width:.6}
   .rm .land.v{fill:var(--visit)}
   .rm .leg{fill:none;stroke:var(--route);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-  .rm .leg.plane{stroke-dasharray:2 7}
+  .rm .leg.plane,.rm .leg.back{stroke-dasharray:2 7}
+  .rm .leg.back{stroke:#2f6db3}
   .rm .dot{fill:var(--ink);stroke:var(--halo);stroke-width:2}
   .rm .lbl{font:700 13px/1 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round;opacity:0;transition:opacity .4s}
   .rm .lbl.on{opacity:1}
+  .rm .pulse{fill:none;stroke:#E4572E;stroke-width:3}
   .rm-cap{position:absolute;left:12px;top:12px;background:rgba(31,58,95,.92);color:#fff;border-radius:999px;padding:6px 14px;font:600 13px/1.4 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:calc(100% - 24px)}
   .rm-btn{position:absolute;right:12px;bottom:12px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#1F3A5F;color:#fff;font:600 13px/1 "Pretendard","Apple SD Gothic Neo",sans-serif;cursor:pointer}
   .rm-btn:focus-visible{outline:3px solid #F4D35E;outline-offset:2px}
@@ -55,9 +70,9 @@
   const cap = document.createElement('div'); cap.className = 'rm-cap'; cap.textContent = '지도를 불러오는 중…'; box.appendChild(cap);
   const btn = document.createElement('button'); btn.className = 'rm-btn'; btn.type = 'button'; btn.textContent = '▶ 다시 보기'; box.appendChild(btn);
   const list = document.createElement('ol'); list.className = 'rm-legs'; root.appendChild(list);
-  LEGS.forEach(l => { const li = document.createElement('li'); li.textContent = l[3] + ' · ' + l[4]; list.appendChild(li); });
+  LEGS.forEach(l => { const li = document.createElement('li'); li.textContent = l[3].split(' ')[0] + ' ' + l[4] + ' · ' + l[5]; li.title = l[3]; list.appendChild(li); });
 
-  const svg = d3.select(box).insert('svg', ':first-child').attr('role', 'img').attr('aria-label', '인천에서 프랑크푸르트, 마인츠, 하이델베르크, 브뤼셀, 파리, 런던으로 이어지는 여행 동선 지도');
+  const svg = d3.select(box).insert('svg', ':first-child').attr('role', 'img').attr('aria-label', '인천에서 상하이를 거쳐 프랑크푸르트, 마인츠, 하이델베르크, 쾰른, 브뤼셀, 파리, 런던으로 갔다가 상하이를 거쳐 인천으로 돌아오는 여행 동선 지도');
   const gLand = svg.append('g'), gLeg = svg.append('g'), gDot = svg.append('g'), gLbl = svg.append('g'), gMk = svg.append('g');
   const proj = d3.geoMercator(), path = d3.geoPath(proj);
   let W = 0, H = 0, s0 = 1, t0 = [0, 0], view = null, WORLD, EUROPE, countries = null, landSel = null;
@@ -68,11 +83,19 @@
   duck.append('circle').attr('r', 22).attr('fill', '#fff');
   duck.append('image').attr('href', base + 'assets/jaduck-profile.png').attr('width', 40).attr('height', 40).attr('x', -20).attr('y', -20).attr('clip-path', 'url(#rmDuckClip)');
 
+  const pulse = gMk.insert('circle', ':first-child').attr('class', 'pulse').attr('r', 8).style('display', 'none');
+  pulse.append('animate').attr('attributeName', 'r').attr('values', '6;26').attr('dur', '1.2s').attr('repeatCount', 'indefinite');
+  pulse.append('animate').attr('attributeName', 'opacity').attr('values', '1;0').attr('dur', '1.2s').attr('repeatCount', 'indefinite');
+  async function stop(i, me, ms) {
+    const p = pt(LEGS[i][0]); pulse.attr('cx', p[0]).attr('cy', p[1]).style('display', null);
+    cap.textContent = LAYOVER[i]; await wait(ms); pulse.style('display', 'none'); return me === run;
+  }
+
   function size() {
     W = box.clientWidth; H = Math.max(300, Math.min(520, Math.round(W * 0.62)));
     box.style.height = H + 'px'; svg.attr('viewBox', `0 0 ${W} ${H}`);
     proj.scale(1).translate([0, 0]);
-    proj.fitExtent([[24, 40], [W - 24, H - 24]], { type: 'MultiPoint', coordinates: [[-6, 33], [134, 61]] });
+    proj.fitExtent([[24, 48], [W - 24, H - 24]], { type: 'MultiPoint', coordinates: [[-8, 27], [134, 61]] });
     s0 = proj.scale(); t0 = proj.translate();
     const narrow = W < 560;
     const p0 = proj([-2.6, 53.4]), p1 = proj([11.2, 47.9]);
@@ -92,8 +115,9 @@
   function legCoords(i, t) {
     const [a, b, mode] = LEGS[i];
     if (t <= 0) return [ll(a)];
-    const f = mode === 'plane' ? d3.geoInterpolate(ll(a), ll(b)) : (u => [ll(a)[0] + (ll(b)[0] - ll(a)[0]) * u, ll(a)[1] + (ll(b)[1] - ll(a)[1]) * u]);
-    const n = mode === 'plane' ? 80 : 12, out = [];
+    const fly = mode !== 'train';
+    const f = fly ? d3.geoInterpolate(ll(a), ll(b)) : (u => [ll(a)[0] + (ll(b)[0] - ll(a)[0]) * u, ll(a)[1] + (ll(b)[1] - ll(a)[1]) * u]);
+    const n = fly ? 80 : 12, out = [];
     for (let j = 0; j <= n; j++) { const u = (j / n) * t; out.push(f(u)); }
     return out;
   }
@@ -109,11 +133,11 @@
     const lbl = gLbl.selectAll('text').data(Object.keys(C), d => d);
     lbl.enter().append('text').attr('class', 'lbl').text(k => C[k][2]).merge(lbl)
       .attr('x', k => pt(k)[0] + C[k][3]).attr('y', k => pt(k)[1] + C[k][4]).attr('text-anchor', k => C[k][5])
-      .classed('on', k => reached.has(k) && (view === WORLD || k !== 'icn'));
+      .classed('on', k => reached.has(k) && (view === WORLD ? C[k][6] === 1 : !['icn', 'pvg'].includes(k)));
     list.querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i === activeIdx); li.classList.toggle('done', legT[i] >= 1 && i !== activeIdx); });
     if (activeIdx >= 0 && legT[activeIdx] > 0 && legT[activeIdx] < 1) {
       const c = legCoords(activeIdx, legT[activeIdx]), p = proj(c[c.length - 1]), q = proj(c[Math.max(0, c.length - 2)]);
-      if (LEGS[activeIdx][2] === 'plane') {
+      if (LEGS[activeIdx][2] !== 'train') {
         const ang = Math.atan2(p[1] - q[1], p[0] - q[0]) * 180 / Math.PI + 90;
         plane.style('display', null).attr('transform', `translate(${p[0]},${p[1]}) rotate(${ang})`); duck.style('display', 'none');
       } else { duck.style('display', null).attr('transform', `translate(${p[0]},${p[1] - 14})`); plane.style('display', 'none'); }
@@ -131,33 +155,46 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let run = 0, playing = false;
 
+  const capText = i => LEGS[i][3] + ' · ' + LEGS[i][4] + ' · ' + LEGS[i][5];
   function finalState() {
     legT = LEGS.map(() => 1); reached = new Set(Object.keys(C));
-    setView(EUROPE); drawLand(); drawOverlay(-1);
-    cap.textContent = '인천 → 프랑크푸르트 → 마인츠 → 하이델베르크 → 브뤼셀 → 파리 → 런던';
+    setView(WORLD); drawLand(); drawOverlay(-1);
+    cap.textContent = '인천 → 상하이 → 프랑크푸르트 → … → 런던 → 상하이 → 인천';
+  }
+  async function leg(i, me, ms) {
+    cap.textContent = capText(i);
+    await tween(ms, u => { legT[i] = u; drawOverlay(i); }); if (me !== run) return false;
+    reached.add(LEGS[i][1]); drawOverlay(i);
+    return true;
   }
   async function play() {
-    const me = ++run; playing = true;
+    const me = ++run;
     legT = LEGS.map(() => 0); reached = new Set(['icn']);
     setView(WORLD); drawLand(); drawOverlay(-1);
-    cap.textContent = '출발! 인천공항';
-    await wait(700); if (me !== run) return;
-    cap.textContent = '✈ 인천 → 프랑크푸르트, 비행기로 약 12시간';
-    await tween(4200, u => { legT[0] = u; drawOverlay(0); }); if (me !== run) return;
-    reached.add('fra'); drawOverlay(0);
+    cap.textContent = '출발! 인천공항 제1터미널';
+    await wait(800); if (me !== run) return;
+    if (!await leg(0, me, 1300)) return;
+    if (!await stop(1, me, 1500)) return;
+    if (!await leg(1, me, 4000)) return;
     cap.textContent = '프랑크푸르트 도착! 이제부터는 기차 여행';
-    const zi = d3.interpolateZoom(WORLD, EUROPE);
-    await tween(2000, u => { setView(zi(u)); drawLand(); drawOverlay(-1); }); if (me !== run) return;
+    const zin = d3.interpolateZoom(WORLD, EUROPE);
+    await tween(2000, u => { setView(zin(u)); drawLand(); drawOverlay(-1); }); if (me !== run) return;
     setView(EUROPE);
-    for (let i = 1; i < LEGS.length; i++) {
-      cap.textContent = LEGS[i][3] + ' · ' + LEGS[i][4];
-      await tween(1500, u => { legT[i] = u; drawOverlay(i); }); if (me !== run) return;
-      reached.add(LEGS[i][1]); drawOverlay(i);
-      await wait(450); if (me !== run) return;
+    for (let i = 2; i <= 7; i++) {
+      if (LAYOVER[i] && !await stop(i, me, 2200)) return;
+      if (!await leg(i, me, 1500)) return;
+      await wait(500); if (me !== run) return;
     }
+    cap.textContent = '런던에서 새해를 맞고, 이제 집으로!';
+    await wait(900); if (me !== run) return;
+    const zout = d3.interpolateZoom(EUROPE, WORLD);
+    await tween(2000, u => { setView(zout(u)); drawLand(); drawOverlay(-1); }); if (me !== run) return;
+    setView(WORLD);
+    if (!await leg(8, me, 4000)) return;
+    if (!await stop(9, me, 1500)) return;
+    if (!await leg(9, me, 1300)) return;
     drawOverlay(-1);
-    cap.textContent = '런던 도착! 4개국 13일 여정 🎉';
-    playing = false;
+    cap.textContent = '인천 도착! 4개국 13일 여행 끝 🎉';
   }
 
   btn.addEventListener('click', () => { if (reduce) { finalState(); return; } play(); });
