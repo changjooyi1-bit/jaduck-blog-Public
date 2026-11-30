@@ -37,6 +37,7 @@ ul.check{list-style:none;padding-left:0} ul.check li::before{content:"☐ ";colo
 .next{margin-top:48px;padding:20px;background:var(--accent-soft);border-radius:12px}
 .back{display:inline-block;margin-top:28px;color:var(--accent);text-decoration:none;font-weight:600}
 .nav .visits{margin-left:auto;line-height:0;opacity:.85}.nav .visits img{width:auto;height:20px;border-radius:0;margin:0}
+td:nth-child(3){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -50,6 +51,7 @@ ul.check{list-style:none;padding-left:0} ul.check li::before{content:"☐ ";colo
   <p>연말연시에 아이 둘(7살, 13살)을 데리고 유럽 4개국을 다녀옵니다. 크리스마스 마켓에서 시작해 런던 새해 불꽃까지, 13일짜리 동선을 짜면서 고민했던 것들을 먼저 정리해 둡니다. 다녀와서 도시별 후기도 하나씩 올릴게요.</p>
 
   <h2>🗺️ 한눈에 보는 동선</h2>
+  <div id="routeMap" data-base="../" style="margin:8px 0 20px"></div>
   <table>
     <thead><tr><th></th><th>도시</th><th>기간</th><th>하이라이트</th></tr></thead>
     <tbody>
@@ -101,5 +103,8 @@ ul.check{list-style:none;padding-left:0} ul.check li::before{content:"☐ ";colo
   <div class="next">다음 글에서는 <b>영국 ETA를 아이까지 신청하는 방법</b>을 화면 순서대로 정리할게요.</div>
   <a class="back" href="../">← 전체 여행기 보기</a>
 </article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="../assets/route-map.js"></script>
 </body>
 </html>
