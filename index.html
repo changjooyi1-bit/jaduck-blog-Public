@@ -279,6 +279,20 @@ a.post-link{text-decoration:none;color:inherit;display:block}
 .nav-right{display:flex;align-items:center;gap:12px}
 .visits{display:flex;line-height:0;opacity:.85}.visits:hover{opacity:1}.visits img{height:20px;width:auto}
 .route-section{max-width:1100px;margin:0 auto;padding:48px 20px 8px}.route-head h2{font-family:var(--serif);font-size:1.5rem;margin-bottom:6px}.route-head p{color:var(--muted);margin-bottom:16px}
+.hamburger{display:block!important;margin-left:8px}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:1000}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(300px,84vw);background:var(--surface,#fff);border-left:1px solid var(--line,#e7e5e0);transform:translateX(100%);transition:transform .25s;z-index:1001;padding:20px 18px;overflow-y:auto}
+body.drawer-open .drawer{transform:none}body.drawer-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:700}
+.drawer-close{background:none;border:none;font-size:1.4rem;cursor:pointer;color:inherit}
+.drawer-sec{font-size:.75rem;color:var(--muted);margin:16px 0 6px;letter-spacing:.5px}
+.cat-btn{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:none;border-radius:10px;padding:10px 12px;font-size:.95rem;color:inherit;cursor:pointer;font-family:inherit}
+.cat-btn:hover,.cat-btn.active{background:var(--accent-soft,#e8f0ec);color:var(--accent)}
+.cat-btn .n{color:var(--muted);font-size:.8rem}
+.drawer a.dlink{display:block;padding:8px 12px;color:inherit;text-decoration:none;font-size:.9rem}
+.post-card.is-hidden{display:none!important}
+.filter-note{grid-column:1/-1;font-size:.88rem;color:var(--muted);margin:-4px 0 4px}
+.filter-note button{background:none;border:none;color:var(--accent);cursor:pointer;font-weight:600;font-family:inherit}
 </style>
 </head>
 <body>
@@ -296,9 +310,18 @@ a.post-link{text-decoration:none;color:inherit;display:block}
       <a class="visits" href="https://hits.sh/jaduck.co.kr/" title="방문자 수 (오늘 / 전체)"><img src="https://hits.sh/jaduck.co.kr.svg?view=today-total&amp;label=%EB%B0%A9%EB%AC%B8&amp;style=flat-square&amp;color=4f7c6a&amp;labelColor=6b6b6b" alt="방문자 수" height="20"></a>
       <a href="#newsletter" class="nav-cta">구독하기</a>
     </div>
-    <button class="hamburger" aria-label="메뉴">☰</button>
+    <button class="hamburger" aria-label="카테고리 메뉴" aria-expanded="false">☰</button>
   </div>
 </nav>
+<div class="drawer-bg" data-close></div>
+<aside class="drawer" aria-label="카테고리">
+  <div class="drawer-head"><span>📂 카테고리</span><button class="drawer-close" data-close aria-label="닫기">✕</button></div>
+  <div id="cat-list"></div>
+  <div class="drawer-sec">바로가기</div>
+  <a class="dlink" href="posts/europe-route.html">🗺️ 전체 동선</a>
+  <a class="dlink" href="about.html">👋 소개</a>
+  <a class="dlink" href="#newsletter" data-close>✉️ 구독하기</a>
+</aside>
 
 <!-- HERO -->
 <section class="hero">
@@ -395,6 +418,58 @@ a.post-link{text-decoration:none;color:inherit;display:block}
     <div class="section-label" style="margin-bottom:16px">📰 여행기 시리즈</div>
     <div class="posts-grid">
 <!-- POSTS:START -->
+        <a class="post-card post-link" href="posts/british-museum-booking.html">
+          <div class="post-thumb thumb-london">🎟️
+            <div class="post-label">런던</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags"><span class="tag">대영박물관</span><span class="tag">런던</span><span class="tag">예약</span></div>
+            <div class="post-title">대영박물관 예약하는 법 — 무료인데 왜 예약할까</div>
+            <div class="post-meta">
+              <span>예약 가이드</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
+        <a class="post-card post-link" href="posts/orsay-booking.html">
+          <div class="post-thumb thumb-paris">🎟️
+            <div class="post-label">파리</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags"><span class="tag">오르세</span><span class="tag">파리</span><span class="tag">예약</span></div>
+            <div class="post-title">오르세 미술관 예약하는 법 — 입구 1·2 차이</div>
+            <div class="post-meta">
+              <span>예약 가이드</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
+        <a class="post-card post-link" href="posts/louvre-booking.html">
+          <div class="post-thumb thumb-paris">🎟️
+            <div class="post-label">파리</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags"><span class="tag">루브르</span><span class="tag">파리</span><span class="tag">예약</span></div>
+            <div class="post-title">루브르 박물관 예약하는 법 — 오디오가이드·입구까지</div>
+            <div class="post-meta">
+              <span>예약 가이드</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
+        <a class="post-card post-link" href="posts/lion-king-booking.html">
+          <div class="post-thumb thumb-london">🦁
+            <div class="post-label">런던</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags"><span class="tag">라이온킹</span><span class="tag">런던</span><span class="tag">뮤지컬</span></div>
+            <div class="post-title">런던 라이온 킹 예매 — 좌석·극장·시즌 공연</div>
+            <div class="post-meta">
+              <span>공연 예약</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
         <a class="post-card post-link" href="posts/british-museum-top40.html">
           <div class="post-thumb thumb-london">🏛️
             <div class="post-label">런던</div>
@@ -691,6 +766,43 @@ function handleNL(e) {
 document.querySelectorAll('.post-card').forEach(card => {
   card.addEventListener('click', () => {});
 });
+// ── categories (☰ drawer) ──
+(function(){
+  const CATS=[['all','🌍 전체'],['plan','🗺️ 일정·준비'],['transport','🚆 교통'],['booking','🎟️ 예약 가이드'],['museum','🏛️ 박물관·미술관'],['show','🎭 공연'],['food','🍽️ 맛집'],['diary','📔 여행 일기']];
+  const MAP={'europe-route':['plan'],'metro-tickets-4-countries':['transport'],'train-tickets-db-eurostar':['transport','booking'],
+    'louvre-booking':['booking','museum'],'orsay-booking':['booking','museum'],'british-museum-booking':['booking','museum'],
+    'lion-king-booking':['booking','show'],'louvre-top40':['museum'],'orsay-top40':['museum'],'british-museum-top40':['museum']};
+  const grid=document.querySelector('.posts-grid');if(!grid)return;
+  const cards=[...grid.querySelectorAll('.post-card')];
+  cards.forEach(c=>{const h=(c.getAttribute('href')||'').replace(/^.*\//,'').replace('.html','');
+    let cat=MAP[h];if(!cat){const l=(c.querySelector('.post-label')||{}).textContent||'';
+      cat=/^D\+/.test(l.trim())?['diary']:/맛집/.test(l)?['food']:/꿀팁/.test(l)?['plan']:/교통/.test(l)?['transport']:[];}
+    c.dataset.cat=cat.join(' ');});
+  const note=document.createElement('div');note.className='filter-note';note.hidden=true;grid.prepend(note);
+  const list=document.getElementById('cat-list');
+  function apply(fn,label){let n=0;cards.forEach(c=>{const ok=fn(c);c.classList.toggle('is-hidden',!ok);if(ok)n++;});
+    note.hidden=!label;note.innerHTML=label?label+' · '+n+'개 글 <button type="button">전체 보기</button>':'';
+    const b=note.querySelector('button');if(b)b.onclick=()=>{setCat('all');setChip(document.querySelector('.city-chip'));};}
+  function setCat(k){list.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.k===k));
+    const name=(CATS.find(x=>x[0]===k)||[])[1];apply(c=>k==='all'||c.dataset.cat.split(' ').includes(k),k==='all'?'':name);}
+  CATS.forEach(([k,name])=>{const n=k==='all'?cards.length:cards.filter(c=>c.dataset.cat.split(' ').includes(k)).length;
+    const b=document.createElement('button');b.className='cat-btn'+(k==='all'?' active':'');b.dataset.k=k;b.type='button';
+    b.innerHTML='<span>'+name+'</span><span class="n">'+n+'</span>';
+    b.onclick=()=>{setCat(k);setChip(null);close();document.getElementById('posts').scrollIntoView({behavior:'smooth'});};list.appendChild(b);});
+  const hb=document.querySelector('.hamburger');
+  function open(){document.body.classList.add('drawer-open');hb.setAttribute('aria-expanded','true');}
+  function close(){document.body.classList.remove('drawer-open');hb.setAttribute('aria-expanded','false');}
+  hb.addEventListener('click',()=>document.body.classList.contains('drawer-open')?close():open());
+  document.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',close));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  // city chips filter by city name
+  function setChip(chip){document.querySelectorAll('.city-chip').forEach(c=>c.classList.toggle('active',c===chip));}
+  document.querySelectorAll('.city-chip').forEach((chip,i)=>chip.addEventListener('click',e=>{
+    e.preventDefault();e.stopImmediatePropagation();setChip(chip);list.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.k==='all'));
+    const city=chip.textContent.replace(/[^가-힣]/g,'');
+    if(i===0||city==='전체'){apply(()=>true,'');return;}
+    apply(c=>c.textContent.includes(city),'📍 '+city);},true));
+})();
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
