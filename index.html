@@ -418,6 +418,19 @@ body.drawer-open .drawer{transform:none}body.drawer-open .drawer-bg{opacity:1;po
     <div class="section-label" style="margin-bottom:16px">📰 여행기 시리즈</div>
     <div class="posts-grid">
 <!-- POSTS:START -->
+        <a class="post-card post-link" href="posts/family-hotels.html">
+          <div class="post-thumb thumb-tips">🏨
+            <div class="post-label">숙소</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags"><span class="tag">숙소</span><span class="tag">호텔</span><span class="tag">4인 가족</span></div>
+            <div class="post-title">유럽 가족여행 숙소 5곳 — 4인 가족이 묵는 호텔과 고른 이유</div>
+            <div class="post-meta">
+              <span>숙소 편</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
         <a class="post-card post-link" href="posts/british-museum-booking.html">
           <div class="post-thumb thumb-london">🎟️
             <div class="post-label">런던</div>
@@ -768,8 +781,8 @@ document.querySelectorAll('.post-card').forEach(card => {
 });
 // ── categories (☰ drawer) ──
 (function(){
-  const CATS=[['all','🌍 전체'],['plan','🗺️ 일정·준비'],['transport','🚆 교통'],['booking','🎟️ 예약 가이드'],['museum','🏛️ 박물관·미술관'],['show','🎭 공연'],['food','🍽️ 맛집'],['diary','📔 여행 일기']];
-  const MAP={'europe-route':['plan'],'metro-tickets-4-countries':['transport'],'train-tickets-db-eurostar':['transport','booking'],
+  const CATS=[['all','🌍 전체'],['plan','🗺️ 일정·준비'],['transport','🚆 교통'],['stay','🏨 숙소'],['booking','🎟️ 예약 가이드'],['museum','🏛️ 박물관·미술관'],['show','🎭 공연'],['food','🍽️ 맛집'],['diary','📔 여행 일기']];
+  const MAP={'europe-route':['plan'],'family-hotels':['stay','booking'],'metro-tickets-4-countries':['transport'],'train-tickets-db-eurostar':['transport','booking'],
     'louvre-booking':['booking','museum'],'orsay-booking':['booking','museum'],'british-museum-booking':['booking','museum'],
     'lion-king-booking':['booking','show'],'louvre-top40':['museum'],'orsay-top40':['museum'],'british-museum-top40':['museum']};
   const grid=document.querySelector('.posts-grid');if(!grid)return;
