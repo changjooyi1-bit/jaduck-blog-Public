@@ -22,859 +22,375 @@
 <link rel="canonical" href="https://jaduck.co.kr/">
 <link rel="alternate" type="application/rss+xml" title="JADUCK" href="https://jaduck.co.kr/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* ── design tokens ──────────────────────────────────
-   palette : off-white ink / soft sage accent / warm stone surface
-   display : Noto Serif KR · body : Pretendard (system fallback)
-   layout  : full-bleed hero → 2-col feed → sidebar sticky
-──────────────────────────────────────────────────── */
 :root{
-  --bg:#faf9f7; --surface:#ffffff; --surface2:#f4f2ee; --ink:#1c1917;
-  --muted:#78716c; --line:#e7e5e0; --accent:#4f7c6a; --accent-soft:#e8f0ec;
-  --warm:#c8a96a; --warn-bg:#fef9ec; --tag-bg:#f0ece5; --tag-ink:#57534e;
-  --r:12px; --r2:8px;
-  --serif:"Noto Serif KR","Apple SD Gothic Neo","Malgun Gothic",Georgia,serif;
-  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --max:1100px; --col:680px;
+  --snow:#f4f6f4; --card:#ffffff; --ink:#17221e; --muted:#5d6a65; --line:#dde4e0;
+  --pine:#1e4a3d; --pine-soft:#e3ece7; --duck:#f0be2c; --dusk:#33475b;
+  --serif:"Noto Serif KR","Apple SD Gothic Neo",serif;
+  --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --wrap:1080px;
 }
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#171412; --surface:#221f1c; --surface2:#2c2825; --ink:#f5f3ef;
-    --muted:#a8a29e; --line:#3a3632; --accent:#7aab94; --accent-soft:#1e302a;
-    --warm:#d4b278; --warn-bg:#2a2415; --tag-bg:#2c2825; --tag-ink:#a8a29e;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#171412; --surface:#221f1c; --surface2:#2c2825; --ink:#f5f3ef;
-  --muted:#a8a29e; --line:#3a3632; --accent:#7aab94; --accent-soft:#1e302a;
-  --warm:#d4b278; --warn-bg:#2a2415; --tag-bg:#2c2825; --tag-ink:#a8a29e;
-}
-
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--snow:#121815;--card:#1a221e;--ink:#eef2ef;--muted:#9aa8a2;--line:#2c3833;--pine:#8fc0a8;--pine-soft:#1e2d27;--dusk:#9fb3c6}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--snow);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--duck);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
 
-/* ── nav ── */
-.nav{
-  position:sticky;top:0;z-index:200;
-  background:rgba(250,249,247,.92);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .nav{background:rgba(23,20,18,.92)}
-}
-:root[data-theme="dark"] .nav{background:rgba(23,20,18,.92)}
-.nav-inner{
-  max-width:var(--max);margin:0 auto;padding:0 20px;
-  display:flex;align-items:center;justify-content:space-between;height:56px;
-}
-.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-0.5px}
-.nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:24px;align-items:center}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .15s}
-.nav-links a:hover{color:var(--accent)}
-.nav-cta{
-  background:var(--accent);color:#fff;border:none;border-radius:20px;
-  padding:7px 16px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:var(--sans);
-  text-decoration:none;transition:opacity .15s;
-}
-.nav-cta:hover{opacity:.85}
-.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--ink);font-size:1.3rem}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--snow) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:60px;gap:24px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.2rem;letter-spacing:.5px}
+.logo img{width:32px;height:32px;border-radius:50%}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;font:inherit;font-size:.95rem;color:var(--ink);padding:8px 4px;cursor:pointer}
+@media(max-width:760px){.nav-links{display:none}.menu-btn{display:block}}
+.sheet{position:fixed;inset:0;z-index:100;display:none}
+.sheet.open{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet-panel{position:absolute;top:0;right:0;width:min(300px,85vw);height:100%;background:var(--card);padding:20px 22px;overflow-y:auto}
+.sheet-panel .close{float:right;background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:4px}
+.sheet-panel h2{font-size:.85rem;color:var(--muted);font-weight:600;margin:22px 0 6px}
+.sheet-panel a{display:block;padding:9px 0;text-decoration:none;border-bottom:1px solid var(--line)}
 
-/* ── hero ── */
-.hero{
-  background:linear-gradient(160deg, #2d4a3e 0%, #1a2f27 40%, #0f1e18 100%);
-  color:#fff;padding:80px 20px 60px;text-align:center;position:relative;overflow:hidden;
-}
-.hero::before{
-  content:'';position:absolute;inset:0;
-  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-.hero-eyebrow{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:#7aab94;margin-bottom:12px;position:relative}
-.hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.2;margin-bottom:16px;position:relative;text-wrap:balance}
-.hero h1 em{font-style:normal;color:#d4b278}
-.hero p{font-size:1rem;color:rgba(255,255,255,.7);max-width:480px;margin:0 auto 28px;position:relative}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
-.btn-primary{background:var(--accent);color:#fff;text-decoration:none;border-radius:24px;padding:12px 24px;font-weight:600;font-size:.9rem;transition:opacity .15s}
-.btn-primary:hover{opacity:.85}
-.btn-ghost{background:rgba(255,255,255,.12);color:#fff;text-decoration:none;border-radius:24px;padding:12px 24px;font-weight:600;font-size:.9rem;border:1px solid rgba(255,255,255,.2);transition:background .15s}
-.btn-ghost:hover{background:rgba(255,255,255,.2)}
-.hero-stats{
-  display:flex;gap:32px;justify-content:center;flex-wrap:wrap;
-  margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12);
-  position:relative;
-}
-.stat-item{text-align:center}
-.stat-num{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:#d4b278;font-variant-numeric:tabular-nums}
-.stat-label{font-size:.75rem;color:rgba(255,255,255,.55);letter-spacing:.5px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:40px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--pine);background:var(--pine-soft);border-radius:999px;padding:5px 12px 5px 10px;margin-bottom:18px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--duck)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.28;letter-spacing:-.5px;margin-bottom:18px}
+.hero p{color:var(--muted);font-size:1.06rem;max-width:30em;margin-bottom:26px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px;background:var(--pine);color:#fff}
+.btn.line{background:transparent;color:var(--pine);box-shadow:inset 0 0 0 1.5px var(--pine)}
+@media(prefers-color-scheme:dark){.btn{color:#10201a}}
+.hero-art{border-radius:20px;overflow:hidden;aspect-ratio:5/4;background:#14223a}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:32px}.hero-art{aspect-ratio:4/3;order:-1}}
 
-/* ── featured post (이번 여행) ── */
-.featured{max-width:var(--max);margin:0 auto;padding:48px 20px 0}
-.section-label{font-size:.72rem;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-weight:600;margin-bottom:12px}
-.featured-card{
-  background:var(--surface);border-radius:var(--r);overflow:hidden;
-  display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);
-  transition:box-shadow .2s;
+/* rail line */
+.rail{padding:28px 0 8px}
+.rail-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:18px}
+.rail-head h2{font-family:var(--serif);font-size:1.35rem}
+.rail-head p{color:var(--muted);font-size:.92rem}
+.track{position:relative;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.track ol{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(96px,1fr));position:relative;min-width:680px}
+.track ol::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:13px;height:4px;border-radius:2px;background:var(--pine)}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0 4px 6px}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--snow);border:4px solid var(--pine);margin-bottom:8px;transition:background .15s}
+.stop:hover .dot{background:var(--pine-soft)}
+.stop[aria-pressed="true"] .dot{background:var(--duck)}
+.stop-name{font-weight:700;font-size:.98rem}
+.stop-sub{font-size:.8rem;color:var(--muted)}
+@media(max-width:760px){
+  .track ol{grid-template-columns:1fr;min-width:0;gap:0}
+  .track ol::before{left:13px;right:auto;top:15px;bottom:15px;width:4px;height:auto}
+  .stop{flex-direction:row;align-items:center;gap:12px;padding:6px 0}
+  .dot{margin:0;flex:none}
+  .stop-sub{margin-left:auto}
+  .rail-ends{flex-direction:column;gap:2px}
 }
-.featured-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.08)}
-.featured-img{
-  background:linear-gradient(135deg,#2d4a3e,#4f7c6a,#8fbc8f);
-  min-height:280px;position:relative;display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-}
-.featured-map{
-  font-size:5rem;opacity:.6;position:relative;z-index:1;
-  animation:float 4s ease-in-out infinite;
-}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.featured-route{
-  position:absolute;bottom:16px;left:16px;right:16px;
-  background:rgba(0,0,0,.45);border-radius:8px;padding:8px 12px;
-  font-size:.72rem;color:#fff;display:flex;align-items:center;gap:6px;
-  backdrop-filter:blur(4px);
-}
-.featured-body{padding:32px}
-.featured-tag{
-  display:inline-block;background:var(--accent-soft);color:var(--accent);
-  border-radius:4px;padding:3px 10px;font-size:.72rem;font-weight:600;
-  letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px;
-}
-.featured-title{font-family:var(--serif);font-size:1.5rem;font-weight:700;line-height:1.3;margin-bottom:10px;text-wrap:balance}
-.featured-excerpt{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:20px}
-.featured-meta{display:flex;align-items:center;gap:12px;font-size:.78rem;color:var(--muted)}
-.meta-dot{color:var(--line)}
-.read-btn{
-  display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;
-  border:none;border-radius:8px;padding:10px 18px;font-size:.85rem;font-weight:600;
-  cursor:pointer;font-family:var(--sans);text-decoration:none;transition:opacity .15s;
-  margin-top:16px;
-}
-.read-btn:hover{opacity:.85}
+.rail-ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:6px}
+.filter-note{display:none;align-items:center;gap:10px;margin:22px 0 0;padding:12px 16px;border-radius:10px;background:var(--pine-soft);font-size:.95rem}
+.filter-note.show{display:flex}
+.filter-note button{margin-left:auto;background:none;border:0;font:inherit;font-weight:600;color:var(--pine);cursor:pointer}
 
-/* ── city badges ── */
-.cities{max-width:var(--max);margin:0 auto;padding:40px 20px 0}
-.city-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.city-scroll::-webkit-scrollbar{display:none}
-.city-chip{
-  flex:0 0 auto;display:flex;align-items:center;gap:8px;
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:24px;padding:8px 16px;cursor:pointer;transition:all .15s;
-  font-size:.82rem;font-weight:500;text-decoration:none;color:var(--ink);
-}
-.city-chip:hover,.city-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.city-flag{font-size:.9rem}
+/* featured */
+.section{padding:44px 0 8px}
+.section > .wrap > h2{font-family:var(--serif);font-size:1.5rem;margin-bottom:6px}
+.section .lead{color:var(--muted);margin-bottom:22px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fcard{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.fcard img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
+.fcard-body{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
+.fcard-title{font-family:var(--serif);font-weight:700;font-size:1.12rem;line-height:1.4}
+.fcard-desc{color:var(--muted);font-size:.93rem}
+.fcard:hover .fcard-title,.row:hover .row-title{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.feat{grid-template-columns:1fr;gap:12px}.fcard{flex-direction:row;align-items:center;gap:14px;padding:12px}.fcard img{width:112px;height:84px;flex:none;border-radius:10px;aspect-ratio:auto}.fcard-body{padding:0}}
 
-/* ── posts grid ── */
-.feed{max-width:var(--max);margin:0 auto;padding:40px 20px 0;display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start}
-.posts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.post-card{
-  background:var(--surface);border-radius:var(--r);overflow:hidden;
-  border:1px solid var(--line);cursor:pointer;transition:all .2s;
-  display:flex;flex-direction:column;
-}
-.post-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
-.post-thumb{
-  height:160px;display:flex;align-items:center;justify-content:center;
-  font-size:3rem;position:relative;
-}
-.thumb-frankfurt{background:linear-gradient(135deg,#2c3e50,#4a6fa5)}
-.thumb-mainz{background:linear-gradient(135deg,#8b4513,#cd853f)}
-.thumb-heidelberg{background:linear-gradient(135deg,#722f37,#c17c74)}
-.thumb-brussels{background:linear-gradient(135deg,#1a472a,#4a9e6b)}
-.thumb-paris{background:linear-gradient(135deg,#2c2c54,#9b59b6)}
-.thumb-london{background:linear-gradient(135deg,#1a1a2e,#c0392b)}
-.thumb-tips{background:linear-gradient(135deg,#3d2b1f,#8b6914)}
-.thumb-food{background:linear-gradient(135deg,#1e3a2f,#4a7c59)}
-.post-label{
-  position:absolute;bottom:8px;left:8px;
-  background:rgba(0,0,0,.5);color:#fff;border-radius:4px;padding:2px 8px;
-  font-size:.68rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
-  backdrop-filter:blur(4px);
-}
-.post-body{padding:16px;flex:1;display:flex;flex-direction:column}
-.post-tags{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-.tag{background:var(--tag-bg);color:var(--tag-ink);border-radius:4px;padding:2px 7px;font-size:.68rem;font-weight:500}
-.post-title{font-family:var(--serif);font-size:.95rem;font-weight:600;line-height:1.4;margin-bottom:6px;flex:1}
-.post-meta{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:8px}
-.post-status{font-size:.68rem;font-weight:600;padding:2px 7px;border-radius:4px}
-.status-coming{background:#fef3c7;color:#92400e}
-.status-live{background:#d1fae5;color:#065f46}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .status-coming{background:#3d2e0a;color:#f9d079}
-  :root:not([data-theme="light"]) .status-live{background:#0a2e1a;color:#6ee7b7}
-}
-:root[data-theme="dark"] .status-coming{background:#3d2e0a;color:#f9d079}
-:root[data-theme="dark"] .status-live{background:#0a2e1a;color:#6ee7b7}
+/* grouped list */
+.groups{columns:2;column-gap:40px}
+.group{break-inside:avoid;margin-bottom:12px}
+.group h3{font-size:.95rem;font-weight:700;color:var(--pine);padding:18px 0 8px;border-bottom:2px solid var(--pine)}
+.rows{list-style:none}
+.rows li{border-bottom:1px solid var(--line)}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;text-decoration:none}
+.row img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none}
+.row-text{display:flex;flex-direction:column;min-width:0}
+.row-title{font-weight:600;line-height:1.4}
+.row-desc{color:var(--muted);font-size:.88rem}
+.row-city{font-size:.78rem;color:var(--dusk);margin-top:2px}
+.is-hidden{display:none !important}
+@media(max-width:760px){.groups{columns:1}}
 
-/* ── sidebar ── */
-.sidebar{display:flex;flex-direction:column;gap:20px}
-.sidebar-card{background:var(--surface);border-radius:var(--r);padding:20px;border:1px solid var(--line)}
-.sidebar-card h3{font-family:var(--serif);font-size:.95rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.sidebar-card h3 span{font-size:1.1rem}
+/* coming */
+.coming{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.coming li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.day{flex:none;width:52px;font-weight:700;font-size:.85rem;color:var(--dusk)}
+@media(max-width:760px){.coming{grid-template-columns:1fr}}
 
-.itinerary-list{list-style:none;display:flex;flex-direction:column;gap:0}
-.itin-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.itin-item:last-child{border:none}
-.itin-date{font-size:.72rem;color:var(--muted);min-width:40px;padding-top:2px;font-variant-numeric:tabular-nums}
-.itin-info{}
-.itin-city{font-size:.85rem;font-weight:600}
-.itin-detail{font-size:.75rem;color:var(--muted);margin-top:1px}
+/* about */
+.about{margin-top:56px;background:var(--pine);color:#eef4f0}
+.about .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
+.about img{width:72px;height:72px;border-radius:50%;background:#fff}
+.about h2{font-family:var(--serif);font-size:1.2rem;margin-bottom:4px}
+.about p{color:#cfdcd5;font-size:.95rem;max-width:34em}
+.about .actions .btn{background:var(--duck);color:#1d2a24}
+.about .actions .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #cfdcd5}
+@media(prefers-color-scheme:dark){.about{background:#1a2c25}}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr;text-align:left}}
 
-.tip-list{display:flex;flex-direction:column;gap:10px}
-.tip-item{display:flex;gap:10px;align-items:flex-start}
-.tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
-.tip-text{font-size:.8rem;line-height:1.5}
-.tip-text strong{display:block;font-size:.82rem}
-
-.affiliate-banner{
-  background:linear-gradient(135deg,var(--accent-soft),var(--surface2));
-  border:1px solid var(--accent);border-radius:var(--r);padding:16px;text-align:center;
-}
-.affiliate-banner h4{font-family:var(--serif);font-size:.95rem;margin-bottom:6px;color:var(--accent)}
-.affiliate-banner p{font-size:.78rem;color:var(--muted);margin-bottom:12px}
-.affiliate-btn{
-  display:inline-block;background:var(--accent);color:#fff;border-radius:8px;
-  padding:8px 18px;font-size:.8rem;font-weight:600;text-decoration:none;
-  transition:opacity .15s;
-}
-.affiliate-btn:hover{opacity:.85}
-.affiliate-note{font-size:.65rem;color:var(--muted);margin-top:6px;display:block}
-
-.newsletter{text-align:center}
-.newsletter p{font-size:.8rem;color:var(--muted);margin-bottom:10px}
-.nl-form{display:flex;gap:6px}
-.nl-input{
-  flex:1;border:1px solid var(--line);border-radius:8px;padding:9px 12px;
-  background:var(--surface2);color:var(--ink);font-size:.8rem;font-family:var(--sans);
-  outline:none;
-}
-.nl-input:focus{border-color:var(--accent)}
-.nl-btn{
-  background:var(--accent);color:#fff;border:none;border-radius:8px;
-  padding:9px 14px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:var(--sans);
-  transition:opacity .15s;white-space:nowrap;
-}
-.nl-btn:hover{opacity:.85}
-
-/* ── footer ── */
-footer{
-  margin-top:60px;padding:32px 20px;background:var(--surface2);
-  border-top:1px solid var(--line);text-align:center;
-}
-footer p{font-size:.78rem;color:var(--muted)}
-footer a{color:var(--accent);text-decoration:none}
-.footer-links{display:flex;gap:20px;justify-content:center;margin-bottom:10px}
-
-/* ── mobile ── */
-@media(max-width:768px){
-  .hamburger{display:block}
-  .nav-links{display:none}
-  .featured-card{grid-template-columns:1fr}
-  .featured-img{min-height:200px}
-  .feed{grid-template-columns:1fr}
-  .posts-grid{grid-template-columns:1fr}
-  .sidebar{order:-1}
-}
-@media(max-width:480px){
-  .hero{padding:60px 16px 40px}
-  .hero-stats{gap:20px}
-  .nl-form{flex-direction:column}
-}
-
-.nav-logo{display:flex;align-items:center}
-.nav-avatar{width:30px;height:30px;border-radius:50%;margin-right:8px}
-.featured-cover{width:100%;height:100%;object-fit:cover;object-position:30% 72%;display:block}
-.featured-img{overflow:hidden}
-a.post-link{text-decoration:none;color:inherit;display:block}
-.about-avatar{width:64px;height:64px;border-radius:50%;margin-bottom:10px}
-.nav-right{display:flex;align-items:center;gap:12px}
-.visits{display:flex;line-height:0;opacity:.85}.visits:hover{opacity:1}.visits img{height:20px;width:auto}
-.route-section{max-width:1100px;margin:0 auto;padding:48px 20px 8px}.route-head h2{font-family:var(--serif);font-size:1.5rem;margin-bottom:6px}.route-head p{color:var(--muted);margin-bottom:16px}
-.hamburger{display:block!important;margin-left:8px}
-.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:1000}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(300px,84vw);background:var(--surface,#fff);border-left:1px solid var(--line,#e7e5e0);transform:translateX(100%);transition:transform .25s;z-index:1001;padding:20px 18px;overflow-y:auto}
-body.drawer-open .drawer{transform:none}body.drawer-open .drawer-bg{opacity:1;pointer-events:auto}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:700}
-.drawer-close{background:none;border:none;font-size:1.4rem;cursor:pointer;color:inherit}
-.drawer-sec{font-size:.75rem;color:var(--muted);margin:16px 0 6px;letter-spacing:.5px}
-.cat-btn{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:none;border-radius:10px;padding:10px 12px;font-size:.95rem;color:inherit;cursor:pointer;font-family:inherit}
-.cat-btn:hover,.cat-btn.active{background:var(--accent-soft,#e8f0ec);color:var(--accent)}
-.cat-btn .n{color:var(--muted);font-size:.8rem}
-.drawer a.dlink{display:block;padding:8px 12px;color:inherit;text-decoration:none;font-size:.9rem}
-.post-card.is-hidden{display:none!important}
-.filter-note{grid-column:1/-1;font-size:.88rem;color:var(--muted);margin:-4px 0 4px}
-.filter-note button{background:none;border:none;color:var(--accent);cursor:pointer;font-weight:600;font-family:inherit}
+footer{padding:28px 0 40px;font-size:.85rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer nav a{text-decoration:none;white-space:nowrap}
+footer nav a:hover{color:var(--ink)}
+footer .note{flex-basis:100%;font-size:.78rem}
+footer .visits{margin-left:auto;line-height:0;opacity:.8}
 </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav class="nav" role="navigation">
-  <div class="nav-inner">
-    <a href="./" class="nav-logo"><img src="assets/jaduck-profile.png" alt="" class="nav-avatar">JAD<span>UCK</span></a>
-    <div class="nav-links">
-      <a href="#posts">여행기</a>
-      <a href="#tips">꿀팁</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="assets/jaduck-profile.png" alt="">JADUCK</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#posts">준비 글</a>
+      <a href="#coming">여행기</a>
+      <a href="board.html">게시판</a>
       <a href="about.html">소개</a>
-    </div>
-    <div class="nav-right">
-      <a class="visits" href="https://hits.sh/jaduck.co.kr/" title="방문자 수 (오늘 / 전체)"><img src="https://hits.sh/jaduck.co.kr.svg?view=today-total&amp;label=%EB%B0%A9%EB%AC%B8&amp;style=flat-square&amp;color=4f7c6a&amp;labelColor=6b6b6b" alt="방문자 수" height="20"></a>
-      <a href="#newsletter" class="nav-cta">구독하기</a>
-    </div>
-    <button class="hamburger" aria-label="카테고리 메뉴" aria-expanded="false">☰</button>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">메뉴</button>
   </div>
-</nav>
-<div class="drawer-bg" data-close></div>
-<aside class="drawer" aria-label="카테고리">
-  <div class="drawer-head"><span>📂 카테고리</span><button class="drawer-close" data-close aria-label="닫기">✕</button></div>
-  <div id="cat-list"></div>
-  <div class="drawer-sec">바로가기</div>
-  <a class="dlink" href="posts/europe-route.html">🗺️ 전체 동선</a>
-  <a class="dlink" href="board.html">💬 질문·후기 게시판</a>
-  <a class="dlink" href="about.html">👋 소개</a>
-  <a class="dlink" href="#newsletter" data-close>✉️ 구독하기</a>
-</aside>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">jaduck.co.kr · 가족과 함께 떠나는 여행</div>
-  <h1>유럽의 겨울,<br><em>네 사람이 걸어온 길</em></h1>
-  <p>아이 둘(8살·13살)과 함께하는 13일간의 독일 · 벨기에 · 프랑스 · 영국 여행. 맛집부터 교통까지, 직접 발로 뛴 이야기.</p>
-  <div class="hero-btns">
-    <a href="#featured" class="btn-primary">여행기 보기</a>
-    <a href="#tips" class="btn-ghost">준비 꿀팁</a>
-  </div>
-  <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-num">13</div>
-      <div class="stat-label">여행 일수</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">4</div>
-      <div class="stat-label">나라</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">4</div>
-      <div class="stat-label">가족</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">11+</div>
-      <div class="stat-label">식당 탐방</div>
-    </div>
-  </div>
-</section>
-
-<!-- ROUTE MAP -->
-<section class="route-section" id="route">
-  <div class="route-head"><h2>🗺️ 우리 가족 여행 동선</h2><p>인천에서 상하이를 거쳐 프랑크푸르트로 날아가, 기차로 마인츠 · 하이델베르크 · 쾰른 · 브뤼셀 · 파리를 지나 런던까지. 돌아올 때는 다시 상하이를 거쳐 인천으로.</p></div>
-  <div id="routeMap" data-base=""></div>
-</section>
-
-<!-- FEATURED -->
-<section class="featured" id="featured">
-  <div class="section-label">🧳 여행 준비 중</div>
-  <div class="featured-card">
-    <div class="featured-img">
-      <img src="assets/cover.jpg" alt="독일·벨기에·프랑스·영국 랜드마크 사이를 자전거 타고 달리는 오리 일러스트" class="featured-cover">
-      <div class="featured-route">
-        🇰🇷 인천 → 🇩🇪 프랑크푸르트 → 🇧🇪 브뤼셀 → 🇫🇷 파리 → 🇬🇧 런던
-      </div>
-    </div>
-    <div class="featured-body">
-      <div class="featured-tag">2026 겨울 유럽</div>
-      <h2 class="featured-title">겨울 유럽 가족 여행 — 아이 둘 데리고 13일</h2>
-      <p class="featured-excerpt">하이델베르크 성부터 파리 루브르, 런던 대영박물관까지. 4인 가족이 직접 발로 뛴 겨울 유럽 여행기. 비행기·기차·숙소 예약 과정부터 현지 맛집까지 모두 담습니다.</p>
-      <div class="featured-meta">
-        <span>✍️ JADUCK</span>
-        <span class="meta-dot">·</span>
-        <span>연말연시 출발</span>
-        <span class="meta-dot">·</span>
-        <span>12편 연재 예정</span>
-      </div>
-      <a href="posts/europe-route.html" class="read-btn">첫 글: 전체 동선 보기 →</a>
-        <a class="post-card post-link" href="posts/lion-king-booking.html">
-          <div class="post-thumb thumb-london">🦁
-            <div class="post-label">예약</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">런던</span><span class="tag">라이온킹</span><span class="tag">뮤지컬</span></div>
-            <div class="post-title">런던 라이온킹, 4인 가족 예매 후기</div>
-            <div class="post-meta">
-              <span>사전 준비</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-    </div>
-  </div>
-</section>
-
-<!-- CITY FILTER -->
-<div class="cities">
-  <div class="city-scroll" role="list">
-    <a href="#" class="city-chip active" role="listitem"><span class="city-flag">🌍</span> 전체</a>
-    <a href="#" class="city-chip" role="listitem"><span class="city-flag">🇩🇪</span> 프랑크푸르트</a>
-    <a href="#" class="city-chip" role="listitem"><span class="city-flag">🇩🇪</span> 마인츠</a>
-    <a href="#" class="city-chip" role="listitem"><span class="city-flag">🇩🇪</span> 하이델베르크</a>
-    <a href="#" class="city-chip" role="listitem"><span class="city-flag">🇧🇪</span> 브뤼셀</a>
-    <a href="#" class="city-chip" role="listitem"><span class="city-flag">🇫🇷</span> 파리</a>
-    <a href="#" class="city-chip" role="listitem"><span class="city-flag">🇬🇧</span> 런던</a>
-  </div>
-</div>
-
-<!-- FEED + SIDEBAR -->
-<div class="feed" id="posts">
-
-  <!-- POSTS -->
-  <div>
-    <div class="section-label" style="margin-bottom:16px">📰 여행기 시리즈</div>
-    <div class="posts-grid">
-<!-- POSTS:START -->
-        <a class="post-card post-link" href="posts/city-top3.html">
-          <div class="post-thumb thumb-tips">🗺️
-            <div class="post-label">5개 도시</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">파리</span><span class="tag">런던</span><span class="tag">쾰른</span></div>
-            <div class="post-title">파리·런던·브뤼셀·쾰른·하이델베르크, 도시별 꼭 할 일 3가지</div>
-            <div class="post-meta">
-              <span>계획 편</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/uk-eta-guide.html">
-          <div class="post-thumb thumb-london">🛂
-            <div class="post-label">런던</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">영국</span><span class="tag">ETA</span><span class="tag">입국</span></div>
-            <div class="post-title">영국 ETA 신청 방법 — 아이 포함 4인 가족이 앱으로 직접</div>
-            <div class="post-meta">
-              <span>준비 편</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/packing-list.html">
-          <div class="post-thumb thumb-tips">🧳
-            <div class="post-label">준비</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">준비물</span><span class="tag">짐싸기</span><span class="tag">겨울 유럽</span></div>
-            <div class="post-title">아이 둘과 겨울 유럽 짐 싸기 체크리스트</div>
-            <div class="post-meta">
-              <span>준비 편</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/family-hotels.html">
-          <div class="post-thumb thumb-tips">🏨
-            <div class="post-label">숙소</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">숙소</span><span class="tag">호텔</span><span class="tag">4인 가족</span></div>
-            <div class="post-title">유럽 가족여행 숙소 5곳 — 4인 가족이 묵는 호텔과 고른 이유</div>
-            <div class="post-meta">
-              <span>숙소 편</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/british-museum-booking.html">
-          <div class="post-thumb thumb-london">🎟️
-            <div class="post-label">런던</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">대영박물관</span><span class="tag">런던</span><span class="tag">예약</span></div>
-            <div class="post-title">대영박물관 예약하는 법 — 무료인데 왜 예약할까</div>
-            <div class="post-meta">
-              <span>예약 가이드</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/orsay-booking.html">
-          <div class="post-thumb thumb-paris">🎟️
-            <div class="post-label">파리</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">오르세</span><span class="tag">파리</span><span class="tag">예약</span></div>
-            <div class="post-title">오르세 미술관 예약하는 법 — 입구 1·2 차이</div>
-            <div class="post-meta">
-              <span>예약 가이드</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/louvre-booking.html">
-          <div class="post-thumb thumb-paris">🎟️
-            <div class="post-label">파리</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">루브르</span><span class="tag">파리</span><span class="tag">예약</span></div>
-            <div class="post-title">루브르 박물관 예약하는 법 — 오디오가이드·입구까지</div>
-            <div class="post-meta">
-              <span>예약 가이드</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/lion-king-booking.html">
-          <div class="post-thumb thumb-london">🦁
-            <div class="post-label">런던</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">라이온킹</span><span class="tag">런던</span><span class="tag">뮤지컬</span></div>
-            <div class="post-title">런던 라이온 킹 예매 — 좌석·극장·시즌 공연</div>
-            <div class="post-meta">
-              <span>공연 예약</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/british-museum-top40.html">
-          <div class="post-thumb thumb-london">🏛️
-            <div class="post-label">런던</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">대영박물관</span><span class="tag">런던</span><span class="tag">박물관</span></div>
-            <div class="post-title">대영 박물관 꼭 봐야 할 40선</div>
-            <div class="post-meta">
-              <span>박물관 가이드</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/orsay-top40.html">
-          <div class="post-thumb thumb-paris">🎨
-            <div class="post-label">파리</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">오르세</span><span class="tag">파리</span><span class="tag">인상파</span></div>
-            <div class="post-title">오르세 미술관 꼭 봐야 할 40선</div>
-            <div class="post-meta">
-              <span>박물관 가이드</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/louvre-top40.html">
-          <div class="post-thumb thumb-paris">🖼️
-            <div class="post-label">파리</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">루브르</span><span class="tag">파리</span><span class="tag">박물관</span></div>
-            <div class="post-title">루브르 박물관 꼭 봐야 할 40선</div>
-            <div class="post-meta">
-              <span>박물관 가이드</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/metro-tickets-4-countries.html">
-          <div class="post-thumb thumb-tips">🚇
-            <div class="post-label">교통</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">지하철</span><span class="tag">교통권</span><span class="tag">나비고</span></div>
-            <div class="post-title">유럽 4개국 지하철·트램 표, 뭘 사야 이득일까</div>
-            <div class="post-meta">
-              <span>사전 준비</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/train-tickets-db-eurostar.html">
-          <div class="post-thumb thumb-frankfurt">🚆
-            <div class="post-label">교통</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">독일</span><span class="tag">기차</span><span class="tag">유로스타</span></div>
-            <div class="post-title">유로스타·도이치반 특가표 예매법 — 아이 둘은 공짜였어요</div>
-            <div class="post-meta">
-              <span>사전 준비</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-        <a class="post-card post-link" href="posts/europe-route.html">
-          <div class="post-thumb thumb-tips">🗺️
-            <div class="post-label">준비</div>
-          </div>
-          <div class="post-body">
-            <div class="post-tags"><span class="tag">동선</span><span class="tag">교통권</span><span class="tag">예약</span></div>
-            <div class="post-title">아이 둘과 유럽 4개국 13일, 전체 동선</div>
-            <div class="post-meta">
-              <span>사전 준비</span>
-              <span class="post-status status-live">공개</span>
-            </div>
-          </div>
-        </a>
-
-      <div class="post-card">
-        <div class="post-thumb thumb-frankfurt">🛫
-          <div class="post-label">D+0</div>
-        </div>
-        <div class="post-body">
-          <div class="post-tags"><span class="tag">출국</span><span class="tag">중국동방항공</span></div>
-          <div class="post-title">아이와 장거리 비행, 경유 대기 시간 보내는 법</div>
-          <div class="post-meta">
-            <span>출국</span>
-            <span class="post-status status-coming">귀국 후 공개</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="post-card">
-        <div class="post-thumb thumb-mainz">🚉
-          <div class="post-label">D+1</div>
-        </div>
-        <div class="post-body">
-          <div class="post-tags"><span class="tag">마인츠</span><span class="tag">S반</span></div>
-          <div class="post-title">새벽 프랑크푸르트 도착, S반 타고 마인츠까지</div>
-          <div class="post-meta">
-            <span>독일</span>
-            <span class="post-status status-coming">귀국 후 공개</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="post-card">
-        <div class="post-thumb thumb-heidelberg">🏰
-          <div class="post-label">D+2</div>
-        </div>
-        <div class="post-body">
-          <div class="post-tags"><span class="tag">하이델베르크</span><span class="tag">옛 다리</span></div>
-          <div class="post-title">하이델베르크 성과 옛 다리 — 아이와 걷기 좋은 코스</div>
-          <div class="post-meta">
-            <span>독일</span>
-            <span class="post-status status-coming">귀국 후 공개</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="post-card">
-        <div class="post-thumb thumb-brussels">🇧🇪
-          <div class="post-label">D+3</div>
-        </div>
-        <div class="post-body">
-          <div class="post-tags"><span class="tag">브뤼셀</span><span class="tag">쾰른</span><span class="tag">ICE</span></div>
-          <div class="post-title">쾰른 대성당 → ICE 타고 브뤼셀, 뮬 프리트 먹기</div>
-          <div class="post-meta">
-            <span>독일→벨기에</span>
-            <span class="post-status status-coming">귀국 후 공개</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="post-card">
-        <div class="post-thumb thumb-paris">🗼
-          <div class="post-label">D+5</div>
-        </div>
-        <div class="post-body">
-          <div class="post-tags"><span class="tag">파리</span><span class="tag">유로스타</span><span class="tag">루브르</span></div>
-          <div class="post-title">유로스타 타고 파리 — 루브르는 왜 사전 예약이 필수인가</div>
-          <div class="post-meta">
-            <span>파리</span>
-            <span class="post-status status-coming">귀국 후 공개</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="post-card">
-        <div class="post-thumb thumb-london">🎆
-          <div class="post-label">D+9</div>
-        </div>
-        <div class="post-body">
-          <div class="post-tags"><span class="tag">런던</span><span class="tag">빅벤</span><span class="tag">템스강</span></div>
-          <div class="post-title">빅벤과 템스강 — 런던의 밤 산책</div>
-          <div class="post-meta">
-            <span>런던</span>
-            <span class="post-status status-coming">귀국 후 공개</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="post-card" id="tips">
-        <div class="post-thumb thumb-tips">💡
-          <div class="post-label">꿀팁</div>
-        </div>
-        <div class="post-body">
-          <div class="post-tags"><span class="tag">준비</span><span class="tag">ETA</span><span class="tag">유로스타</span></div>
-          <div class="post-title">유럽 겨울 가족 여행 준비 체크리스트 총정리</div>
-          <div class="post-meta">
-            <span>사전 준비</span>
-            <span class="post-status status-coming">출발 전 공개</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="post-card">
-        <div class="post-thumb thumb-food">🍽️
-          <div class="post-label">맛집</div>
-        </div>
-        <div class="post-body">
-          <div class="post-tags"><span class="tag">식당</span><span class="tag">파리</span><span class="tag">런던</span></div>
-          <div class="post-title">4인 가족이 추천하는 유럽 맛집 11선 — 아이와 함께</div>
-          <div class="post-meta">
-            <span>종합 가이드</span>
-            <span class="post-status status-coming">귀국 후 공개</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-
-    <!-- 여행 일정 -->
-    <div class="sidebar-card">
-      <h3><span>🗺️</span> 여행 동선</h3>
-      <ul class="itinerary-list">
-        <li class="itin-item"><div class="itin-date">1</div><div class="itin-info"><div class="itin-city">🇩🇪 마인츠</div><div class="itin-detail">크리스마스 마켓 · 1박</div></div></li>
-        <li class="itin-item"><div class="itin-date">2</div><div class="itin-info"><div class="itin-city">🇩🇪 하이델베르크</div><div class="itin-detail">성 · 옛 다리 · 1박</div></div></li>
-        <li class="itin-item"><div class="itin-date">3</div><div class="itin-info"><div class="itin-city">🇩🇪 쾰른</div><div class="itin-detail">대성당 · 경유</div></div></li>
-        <li class="itin-item"><div class="itin-date">4</div><div class="itin-info"><div class="itin-city">🇧🇪 브뤼셀</div><div class="itin-detail">아토미움 · 2박</div></div></li>
-        <li class="itin-item"><div class="itin-date">5</div><div class="itin-info"><div class="itin-city">🇫🇷 파리</div><div class="itin-detail">루브르 · 에펠탑 · 4박</div></div></li>
-        <li class="itin-item"><div class="itin-date">6</div><div class="itin-info"><div class="itin-city">🇬🇧 런던</div><div class="itin-detail">빅벤 · 라이온킹 · 2박</div></div></li>
-      </ul>
-    </div>
-
-    <!-- 제휴 배너 -->
-    <div class="affiliate-banner" id="about">
-      <img src="assets/jaduck-profile.png" alt="" class="about-avatar">
-      <h4>안녕하세요, JADUCK이에요</h4>
-      <p>8살·13살 아이 둘과 다니는 가족여행 블로그. 교통권·예약·동선을 직접 해보고 쉽게 정리합니다.</p>
-      <!-- 제휴 승인 후 여기에 트립닷컴/클룩 배너 추가 -->
-    </div>
-
-    <!-- 준비 꿀팁 -->
-    <div class="sidebar-card">
-      <h3><span>💡</span> 준비 꿀팁</h3>
-      <div class="tip-list">
-        <div class="tip-item">
-          <div class="tip-icon">🛂</div>
-          <div class="tip-text"><strong>영국 ETA 필수</strong>영국 입국 전 아이 포함 전원 ETA 사전 신청 (유로스타 포함).</div>
-        </div>
-        <div class="tip-item">
-          <div class="tip-icon">🎫</div>
-          <div class="tip-text"><strong>루브르 사전 예매</strong>연말연시엔 현장 구매 불가. ticket.louvre.fr 에서 예매.</div>
-        </div>
-        <div class="tip-item">
-          <div class="tip-icon">🚂</div>
-          <div class="tip-text"><strong>유로스타 조기 예약</strong>날짜가 가까울수록 비싸져요. 일정이 정해지면 바로 예약.</div>
-        </div>
-        <div class="tip-item">
-          <div class="tip-icon">🌨️</div>
-          <div class="tip-text"><strong>크리스마스 운영 확인</strong>크리스마스 연휴엔 유럽 식당 대부분 단축·휴무. 반드시 사전 전화 확인.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 뉴스레터 -->
-    <div class="sidebar-card" id="newsletter">
-      <h3><span>📬</span> 여행기 업데이트 받기</h3>
-      <div class="newsletter">
-        <p>새 포스팅이 올라오면 이메일로 알려드려요. 광고 없음.</p>
-        <form class="nl-form" onsubmit="handleNL(event)">
-          <input class="nl-input" type="email" placeholder="이메일 주소" id="nl-email">
-          <button class="nl-btn" type="submit">구독</button>
-        </form>
-        <p id="nl-msg" style="font-size:.75rem;color:var(--accent);margin-top:6px;display:none">✅ 구독 신청 완료!</p>
-      </div>
-    </div>
-
-  </aside>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-links">
-    <a href="./">홈</a>
-    <a href="#">여행기</a>
-    <a href="#">꿀팁</a>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-label="메뉴">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel">
+    <button class="close" type="button" data-close>닫기</button>
+    <h2>글 모음</h2>
+    <a href="#g-plan" data-close>일정과 준비</a>
+    <a href="#g-transport" data-close>교통</a>
+    <a href="#g-stay" data-close>숙소</a>
+    <a href="#g-museum" data-close>박물관·미술관</a>
+    <a href="#g-show" data-close>공연</a>
+    <a href="#coming" data-close>다녀와서 쓸 여행기</a>
+    <h2>블로그</h2>
+    <a href="board.html">질문·후기 게시판</a>
     <a href="about.html">소개</a>
-    <a href="board.html">게시판</a>
     <a href="contact.html">문의</a>
-    <a href="privacy.html">개인정보처리방침</a>
   </div>
-  <p>© 2026 JADUCK · <a href="https://jaduck.co.kr">jaduck.co.kr</a> · 가족 여행 블로그</p>
-  <p style="margin-top:4px;font-size:.72rem">일부 링크는 제휴 마케팅 링크를 포함합니다. 클릭 시 추가 비용은 발생하지 않습니다.</p>
+</div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="status">지금은 출발 준비 중</span>
+      <h1>아이 둘과 기차로 떠나는 겨울 유럽</h1>
+      <p>8살, 13살 두 아이와 프랑크푸르트에서 런던까지 13일. 떠나기 전에 예약하고 알아본 것부터 정리하고, 다녀와서 여행기를 이어 씁니다.</p>
+      <div class="actions">
+        <a class="btn" href="#posts">준비 글 읽기</a>
+        <a class="btn line" href="board.html">질문 남기기</a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="assets/cover.jpg" alt="독일·벨기에·프랑스·영국 랜드마크 사이를 자전거 타고 달리는 오리 일러스트" width="1080" height="1350"></div>
+  </div>
+</section>
+
+<section class="rail" aria-labelledby="rail-h">
+  <div class="wrap">
+    <div class="rail-head"><h2 id="rail-h">기차 노선으로 보는 13일</h2><p>역을 누르면 그 도시 글만 모아 봐요</p></div>
+    <div class="track"><ol><li><button type="button" class="stop" data-city="프랑크푸르트" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">프랑크푸르트</span><span class="stop-sub">도착</span></button></li><li><button type="button" class="stop" data-city="마인츠" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">마인츠</span><span class="stop-sub">1박</span></button></li><li><button type="button" class="stop" data-city="하이델베르크" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">하이델베르크</span><span class="stop-sub">1박</span></button></li><li><button type="button" class="stop" data-city="쾰른" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">쾰른</span><span class="stop-sub">들러 가기</span></button></li><li><button type="button" class="stop" data-city="브뤼셀" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">브뤼셀</span><span class="stop-sub">2박</span></button></li><li><button type="button" class="stop" data-city="파리" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">파리</span><span class="stop-sub">4박</span></button></li><li><button type="button" class="stop" data-city="런던" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">런던</span><span class="stop-sub">2박</span></button></li></ol></div>
+    <div class="rail-ends"><span>인천에서 상하이 경유 비행</span><span>상하이 경유 인천 귀국</span></div>
+    <div class="filter-note" role="status"><span></span><button type="button">전체 보기</button></div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <h2>처음 오셨다면 이 글부터</h2>
+    <p class="lead">전체 동선, 도시별 할 일, 영국 입국 준비</p>
+    <div class="feat">
+      <a class="fcard" href="posts/europe-route.html" data-city="프랑크푸르트 마인츠 하이델베르크 쾰른 브뤼셀 파리 런던">
+        <img src="assets/thumbs/train.webp" alt="눈 덮인 들판을 달리는 고속열차 일러스트" width="600" height="450" loading="lazy">
+        <span class="fcard-body"><span class="fcard-title">아이 둘과 유럽 4개국 13일, 전체 동선</span><span class="fcard-desc">비행기·기차·숙소를 어떤 순서로 잡았는지 한눈에</span></span>
+      </a>
+      <a class="fcard" href="posts/city-top3.html" data-city="하이델베르크 쾰른 브뤼셀 파리 런던">
+        <img src="assets/thumbs/heidelberg.webp" alt="눈 내린 하이델베르크 성과 옛 다리 일러스트" width="600" height="450" loading="lazy">
+        <span class="fcard-body"><span class="fcard-title">도시별 꼭 할 일 3가지</span><span class="fcard-desc">5개 도시에서 아이와 해 볼 것</span></span>
+      </a>
+      <a class="fcard" href="posts/uk-eta-guide.html" data-city="런던">
+        <img src="assets/thumbs/london.webp" alt="눈 내리는 런던 빅벤과 웨스트민스터 다리 일러스트" width="600" height="450" loading="lazy">
+        <span class="fcard-body"><span class="fcard-title">영국 ETA 신청 방법</span><span class="fcard-desc">공식 앱으로 4인 가족 신청, 비용 £20와 주의할 점</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="posts">
+  <div class="wrap">
+    <h2>출발 전에 정리한 글</h2>
+    <p class="lead">직접 예약하면서 알아낸 것들이에요.</p>
+    <div class="groups">
+    <section class="group" id="g-plan" aria-labelledby="h-plan">
+      <h3 id="h-plan">일정과 준비</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/europe-route.html" data-city="프랑크푸르트 마인츠 하이델베르크 쾰른 브뤼셀 파리 런던">
+          <img src="assets/thumbs/train.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">아이 둘과 유럽 4개국 13일, 전체 동선</span><span class="row-desc">비행기·기차·숙소를 어떤 순서로 잡았는지 한눈에</span><span class="row-city">여러 도시</span></span>
+        </a></li>
+        <li><a class="row" href="posts/city-top3.html" data-city="하이델베르크 쾰른 브뤼셀 파리 런던">
+          <img src="assets/thumbs/heidelberg.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">도시별 꼭 할 일 3가지</span><span class="row-desc">5개 도시에서 아이와 해 볼 것</span><span class="row-city">여러 도시</span></span>
+        </a></li>
+        <li><a class="row" href="posts/uk-eta-guide.html" data-city="런던">
+          <img src="assets/thumbs/london.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">영국 ETA 신청 방법</span><span class="row-desc">공식 앱으로 4인 가족 신청, 비용 £20와 주의할 점</span><span class="row-city">런던</span></span>
+        </a></li>
+        <li><a class="row" href="posts/packing-list.html" data-city="">
+          <img src="assets/thumbs/heidelberg.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">아이 둘과 겨울 유럽 짐 싸기 체크리스트</span><span class="row-desc">꼭 챙길 것과 싸게 사는 준비물</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="group" id="g-transport" aria-labelledby="h-transport">
+      <h3 id="h-transport">교통</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/train-tickets-db-eurostar.html" data-city="프랑크푸르트 마인츠 하이델베르크 쾰른 브뤼셀 파리 런던">
+          <img src="assets/thumbs/train.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">유로스타·도이치반 특가표 예매법</span><span class="row-desc">특가표 잡는 시기와 아이 요금</span><span class="row-city">여러 도시</span></span>
+        </a></li>
+        <li><a class="row" href="posts/metro-tickets-4-countries.html" data-city="프랑크푸르트 마인츠 브뤼셀 파리 런던">
+          <img src="assets/thumbs/train.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">유럽 4개국 지하철·트램 표, 뭘 사야 이득일까</span><span class="row-desc">독일·브뤼셀·파리·런던 도시별 교통권</span><span class="row-city">여러 도시</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="group" id="g-stay" aria-labelledby="h-stay">
+      <h3 id="h-stay">숙소</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/family-hotels.html" data-city="마인츠 하이델베르크 브뤼셀 파리 런던">
+          <img src="assets/thumbs/paris.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">유럽 가족여행 숙소 5곳</span><span class="row-desc">4인 가족이 묵을 호텔과 고른 이유</span><span class="row-city">여러 도시</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="group" id="g-museum" aria-labelledby="h-museum">
+      <h3 id="h-museum">박물관·미술관</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/louvre-booking.html" data-city="파리">
+          <img src="assets/thumbs/paris.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">루브르 박물관 예약하는 법</span><span class="row-desc">시간 지정 예약, 오디오가이드, 입구 고르기</span><span class="row-city">파리</span></span>
+        </a></li>
+        <li><a class="row" href="posts/louvre-top40.html" data-city="파리">
+          <img src="assets/thumbs/museum.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">루브르 박물관 꼭 봐야 할 40선</span><span class="row-desc">아이와 보기 좋은 작품 40점</span><span class="row-city">파리</span></span>
+        </a></li>
+        <li><a class="row" href="posts/orsay-booking.html" data-city="파리">
+          <img src="assets/thumbs/paris.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">오르세 미술관 예약하는 법</span><span class="row-desc">예약 방법과 입구 1·2 차이</span><span class="row-city">파리</span></span>
+        </a></li>
+        <li><a class="row" href="posts/orsay-top40.html" data-city="파리">
+          <img src="assets/thumbs/museum.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">오르세 미술관 꼭 봐야 할 40선</span><span class="row-desc">인상파 대표작 40점</span><span class="row-city">파리</span></span>
+        </a></li>
+        <li><a class="row" href="posts/british-museum-booking.html" data-city="런던">
+          <img src="assets/thumbs/london.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">대영박물관 예약하는 법</span><span class="row-desc">무료인데도 미리 예약하는 이유</span><span class="row-city">런던</span></span>
+        </a></li>
+        <li><a class="row" href="posts/british-museum-top40.html" data-city="런던">
+          <img src="assets/thumbs/museum.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">대영박물관 꼭 봐야 할 40선</span><span class="row-desc">아이와 꼭 볼 작품 40점</span><span class="row-city">런던</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="group" id="g-show" aria-labelledby="h-show">
+      <h3 id="h-show">공연</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/lion-king-booking.html" data-city="런던">
+          <img src="assets/thumbs/london.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">런던 라이온 킹 예매</span><span class="row-desc">좌석 고르는 법, 극장 위치, 연말 공연</span><span class="row-city">런던</span></span>
+        </a></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="coming">
+  <div class="wrap">
+    <h2>다녀와서 쓸 여행기</h2>
+    <p class="lead">여행이 끝나면 날마다 한 편씩 올릴게요.</p>
+    <ol class="coming"><li data-city=""><span class="day">D+0</span><span class="ctitle">아이와 장거리 비행, 경유 대기 시간 보내는 법</span></li><li data-city="프랑크푸르트 마인츠"><span class="day">D+1</span><span class="ctitle">새벽 프랑크푸르트 도착, S반 타고 마인츠까지</span></li><li data-city="하이델베르크"><span class="day">D+2</span><span class="ctitle">하이델베르크 성과 옛 다리, 아이와 걷기 좋은 코스</span></li><li data-city="쾰른 브뤼셀"><span class="day">D+3</span><span class="ctitle">쾰른 대성당 들렀다가 ICE 타고 브뤼셀로</span></li><li data-city="파리"><span class="day">D+5</span><span class="ctitle">유로스타 타고 파리, 루브르 가는 날</span></li><li data-city="런던"><span class="day">D+9</span><span class="ctitle">빅벤과 템스강, 런던의 밤 산책</span></li><li data-city=""><span class="day">마무리</span><span class="ctitle">4인 가족이 다녀온 유럽 맛집 모음</span></li><li data-city=""><span class="day">마무리</span><span class="ctitle">겨울 유럽 가족여행 준비 총정리</span></li></ol>
+  </div>
+</section>
+</main>
+
+<section class="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <img src="assets/jaduck-profile.png" alt="">
+    <div>
+      <h2 id="about-h">JADUCK은 네 식구의 여행 노트예요</h2>
+      <p>교통권, 예약, 동선처럼 아이 데리고 가면 꼭 막히는 부분을 직접 해 보고 쉽게 정리해요. 궁금한 건 게시판에 남겨 주세요.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="board.html">게시판에 질문하기</a>
+      <a class="btn line" href="https://blog.naver.com/jones50">네이버 블로그</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="사이트 정보">
+      <a href="about.html">소개</a>
+      <a href="board.html">게시판</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="feed.xml">RSS</a>
+    </nav>
+    <a class="visits" href="https://hits.sh/jaduck.co.kr/" title="방문자 수 (오늘 / 전체)"><img src="https://hits.sh/jaduck.co.kr.svg?view=today-total&amp;label=%EB%B0%A9%EB%AC%B8&amp;style=flat-square&amp;color=1e4a3d&amp;labelColor=5d6a65" alt="방문자 수" height="20"></a>
+    <p class="note">© 2026 JADUCK · 일부 링크는 제휴 링크이며, 링크로 예약해도 가격은 같아요. 카드 그림은 Canva로 만들었어요.</p>
+  </div>
 </footer>
 
 <script>
-// city filter chips
-document.querySelectorAll('.city-chip').forEach(chip => {
-  chip.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelectorAll('.city-chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-  });
-});
-
-// newsletter
-function handleNL(e) {
-  e.preventDefault();
-  const email = document.getElementById('nl-email').value;
-  if (email) {
-    document.getElementById('nl-email').value = '';
-    document.getElementById('nl-msg').style.display = 'block';
-    setTimeout(() => document.getElementById('nl-msg').style.display = 'none', 3000);
-  }
-}
-
-// post card hover
-document.querySelectorAll('.post-card').forEach(card => {
-  card.addEventListener('click', () => {});
-});
-// ── categories (☰ drawer) ──
 (function(){
-  const CATS=[['all','🌍 전체'],['plan','🗺️ 일정·준비'],['transport','🚆 교통'],['stay','🏨 숙소'],['booking','🎟️ 예약 가이드'],['museum','🏛️ 박물관·미술관'],['show','🎭 공연'],['food','🍽️ 맛집'],['diary','📔 여행 일기']];
-  const MAP={'europe-route':['plan'],'city-top3':['plan','booking'],'uk-eta-guide':['plan','booking'],'packing-list':['plan'],'family-hotels':['stay','booking'],'metro-tickets-4-countries':['transport'],'train-tickets-db-eurostar':['transport','booking'],
-    'louvre-booking':['booking','museum'],'orsay-booking':['booking','museum'],'british-museum-booking':['booking','museum'],
-    'lion-king-booking':['booking','show'],'louvre-top40':['museum'],'orsay-top40':['museum'],'british-museum-top40':['museum']};
-  const grid=document.querySelector('.posts-grid');if(!grid)return;
-  const cards=[...grid.querySelectorAll('.post-card')];
-  cards.forEach(c=>{const h=(c.getAttribute('href')||'').replace(/^.*\//,'').replace('.html','');
-    let cat=MAP[h];if(!cat){const l=(c.querySelector('.post-label')||{}).textContent||'';
-      cat=/^D\+/.test(l.trim())?['diary']:/맛집/.test(l)?['food']:/꿀팁/.test(l)?['plan']:/교통/.test(l)?['transport']:[];}
-    c.dataset.cat=cat.join(' ');});
-  const note=document.createElement('div');note.className='filter-note';note.hidden=true;grid.prepend(note);
-  const list=document.getElementById('cat-list');
-  function apply(fn,label){let n=0;cards.forEach(c=>{const ok=fn(c);c.classList.toggle('is-hidden',!ok);if(ok)n++;});
-    note.hidden=!label;note.innerHTML=label?label+' · '+n+'개 글 <button type="button">전체 보기</button>':'';
-    const b=note.querySelector('button');if(b)b.onclick=()=>{setCat('all');setChip(document.querySelector('.city-chip'));};}
-  function setCat(k){list.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.k===k));
-    const name=(CATS.find(x=>x[0]===k)||[])[1];apply(c=>k==='all'||c.dataset.cat.split(' ').includes(k),k==='all'?'':name);}
-  CATS.forEach(([k,name])=>{const n=k==='all'?cards.length:cards.filter(c=>c.dataset.cat.split(' ').includes(k)).length;
-    const b=document.createElement('button');b.className='cat-btn'+(k==='all'?' active':'');b.dataset.k=k;b.type='button';
-    b.innerHTML='<span>'+name+'</span><span class="n">'+n+'</span>';
-    b.onclick=()=>{setCat(k);setChip(null);close();document.getElementById('posts').scrollIntoView({behavior:'smooth'});};list.appendChild(b);});
-  const hb=document.querySelector('.hamburger');
-  function open(){document.body.classList.add('drawer-open');hb.setAttribute('aria-expanded','true');}
-  function close(){document.body.classList.remove('drawer-open');hb.setAttribute('aria-expanded','false');}
-  hb.addEventListener('click',()=>document.body.classList.contains('drawer-open')?close():open());
-  document.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',close));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-  // city chips filter by city name
-  function setChip(chip){document.querySelectorAll('.city-chip').forEach(c=>c.classList.toggle('active',c===chip));}
-  document.querySelectorAll('.city-chip').forEach((chip,i)=>chip.addEventListener('click',e=>{
-    e.preventDefault();e.stopImmediatePropagation();setChip(chip);list.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.k==='all'));
-    const city=chip.textContent.replace(/[^가-힣]/g,'');
-    if(i===0||city==='전체'){apply(()=>true,'');return;}
-    apply(c=>c.textContent.includes(city),'📍 '+city);},true));
+  var stops=[].slice.call(document.querySelectorAll('.stop'));
+  var items=[].slice.call(document.querySelectorAll('[data-city]')).filter(function(el){return !el.classList.contains('stop');});
+  var note=document.querySelector('.filter-note');
+  stops.forEach(function(b){
+    var n=document.querySelectorAll('.row[data-city*="'+b.dataset.city+'"]').length;
+    b.setAttribute('aria-label',b.dataset.city+', 글 '+n+'편');
+  });
+  function apply(city){
+    stops.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.city===city));});
+    var shown=0;
+    items.forEach(function(el){
+      var ok=!city||(' '+el.dataset.city+' ').indexOf(' '+city+' ')>-1;
+      var target=el.closest('li')&&el.tagName==='A'?el.closest('li'):el;
+      target.classList.toggle('is-hidden',!ok);
+      if(ok&&el.classList.contains('row'))shown++;
+    });
+    document.querySelectorAll('.group').forEach(function(g){g.classList.toggle('is-hidden',!g.querySelector('li:not(.is-hidden)'));});
+    note.classList.toggle('show',!!city);
+    document.getElementById('start').classList.toggle('is-hidden',!!city);
+    note.querySelector('span').textContent=city?city+' 글 '+shown+'편을 모았어요':'';
+  }
+  stops.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('aria-pressed')==='true'?'':b.dataset.city);});});
+  note.querySelector('button').addEventListener('click',function(){apply('');});
+  var sheet=document.getElementById('sheet'),mb=document.querySelector('.menu-btn');
+  function close(){sheet.classList.remove('open');mb.setAttribute('aria-expanded','false');}
+  mb.addEventListener('click',function(){sheet.classList.add('open');mb.setAttribute('aria-expanded','true');});
+  sheet.querySelectorAll('[data-close]').forEach(function(x){x.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="assets/route-map.js?v=2"></script>
 </body>
 </html>
