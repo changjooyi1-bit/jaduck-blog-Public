@@ -333,6 +333,7 @@ body.drawer-open .drawer{transform:none}body.drawer-open .drawer-bg{opacity:1;po
   <div id="cat-list"></div>
   <div class="drawer-sec">바로가기</div>
   <a class="dlink" href="posts/europe-route.html">🗺️ 전체 동선</a>
+  <a class="dlink" href="board.html">💬 질문·후기 게시판</a>
   <a class="dlink" href="about.html">👋 소개</a>
   <a class="dlink" href="#newsletter" data-close>✉️ 구독하기</a>
 </aside>
@@ -432,6 +433,19 @@ body.drawer-open .drawer{transform:none}body.drawer-open .drawer-bg{opacity:1;po
     <div class="section-label" style="margin-bottom:16px">📰 여행기 시리즈</div>
     <div class="posts-grid">
 <!-- POSTS:START -->
+        <a class="post-card post-link" href="posts/city-top3.html">
+          <div class="post-thumb thumb-tips">🗺️
+            <div class="post-label">5개 도시</div>
+          </div>
+          <div class="post-body">
+            <div class="post-tags"><span class="tag">파리</span><span class="tag">런던</span><span class="tag">쾰른</span></div>
+            <div class="post-title">파리·런던·브뤼셀·쾰른·하이델베르크, 도시별 꼭 할 일 3가지</div>
+            <div class="post-meta">
+              <span>계획 편</span>
+              <span class="post-status status-live">공개</span>
+            </div>
+          </div>
+        </a>
         <a class="post-card post-link" href="posts/uk-eta-guide.html">
           <div class="post-thumb thumb-london">🛂
             <div class="post-label">런던</div>
@@ -787,6 +801,7 @@ body.drawer-open .drawer{transform:none}body.drawer-open .drawer-bg{opacity:1;po
     <a href="#">여행기</a>
     <a href="#">꿀팁</a>
     <a href="about.html">소개</a>
+    <a href="board.html">게시판</a>
     <a href="contact.html">문의</a>
     <a href="privacy.html">개인정보처리방침</a>
   </div>
@@ -822,7 +837,7 @@ document.querySelectorAll('.post-card').forEach(card => {
 // ── categories (☰ drawer) ──
 (function(){
   const CATS=[['all','🌍 전체'],['plan','🗺️ 일정·준비'],['transport','🚆 교통'],['stay','🏨 숙소'],['booking','🎟️ 예약 가이드'],['museum','🏛️ 박물관·미술관'],['show','🎭 공연'],['food','🍽️ 맛집'],['diary','📔 여행 일기']];
-  const MAP={'europe-route':['plan'],'uk-eta-guide':['plan','booking'],'packing-list':['plan'],'family-hotels':['stay','booking'],'metro-tickets-4-countries':['transport'],'train-tickets-db-eurostar':['transport','booking'],
+  const MAP={'europe-route':['plan'],'city-top3':['plan','booking'],'uk-eta-guide':['plan','booking'],'packing-list':['plan'],'family-hotels':['stay','booking'],'metro-tickets-4-countries':['transport'],'train-tickets-db-eurostar':['transport','booking'],
     'louvre-booking':['booking','museum'],'orsay-booking':['booking','museum'],'british-museum-booking':['booking','museum'],
     'lion-king-booking':['booking','show'],'louvre-top40':['museum'],'orsay-top40':['museum'],'british-museum-top40':['museum']};
   const grid=document.querySelector('.posts-grid');if(!grid)return;
