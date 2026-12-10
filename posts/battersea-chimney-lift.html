@@ -19,7 +19,7 @@
 <link rel="canonical" href="https://jaduck.co.kr/posts/battersea-chimney-lift.html">
 <link rel="alternate" type="application/rss+xml" title="JADUCK" href="https://jaduck.co.kr/feed.xml">
 <meta property="article:published_time" content="2026-12-10T14:40:00Z">
-<meta property="article:modified_time" content="2026-12-10T14:40:00Z">
+<meta property="article:modified_time" content="2026-12-10T15:20:00Z">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf9f7;--surface:#fff;--ink:#1c1917;--muted:#78716c;--line:#e7e5e0;--accent:#4f7c6a;--accent-soft:#e8f0ec;--warn:#fef9ec;
@@ -63,6 +63,11 @@ figure{margin:14px 0 22px}figure img{width:100%;height:auto;border:1px solid var
 .art p{font-size:.93rem;margin:0 0 4px;line-height:1.65}.art .kid{color:var(--accent);font-size:.88rem}.art .cr{font-size:.7rem;color:var(--muted)}.art .cr a{color:inherit}
 @media(max-width:520px){.art{grid-template-columns:96px 1fr}.art img{width:96px;height:96px}}
 .route{display:grid;gap:10px;margin:8px 0 18px}.route .card b{color:var(--accent)}
+.bookbox{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:14px;padding:16px 18px;margin:0 0 24px}
+.bookbox b{display:block;font-size:1.05rem;margin-bottom:4px}.bookbox code{font-size:.9rem;background:var(--surface);padding:1px 6px;border-radius:6px}
+.rivermap{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.mapframe{width:100%;height:300px;border:1px solid var(--line);border-radius:12px;display:block}
+.w3w{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -74,6 +79,10 @@ figure{margin:14px 0 22px}figure img{width:100%;height:auto;border:1px solid var
   <p class="disclosure">이 글에는 제휴 링크가 없어요. 표는 <b>공식 사이트에서 미리 사는 게 가장 싸요</b>.</p>
   <p>템스강 남쪽의 배터시 발전소는 하얀 굴뚝 4개로 유명한 옛 화력발전소예요. 지금은 쇼핑몰과 식당가로 바뀌었고, 북서쪽 굴뚝 안에는 <b>유리 엘리베이터 전망대</b>가 있어요. 예전 이름은 <b>Lift 109</b>였고 지금은 <b>The Chimney Lift</b>라고 불러요. 109m 굴뚝 꼭대기까지 올라가서 런던을 360도로 내려다볼 수 있어요.</p>
   <p>아이 둘과 런던에 가면서 저희도 이곳을 일정에 넣었어요. 예약하면서 확인한 것과 배로 가는 길을 정리했어요. 아직 다녀오기 전에 쓰는 <b>계획 글</b>이라, 다녀와서 사진과 함께 고쳐 쓸게요.</p>
+
+  <div class="bookbox"><b>🎟️ 예약 사이트 (공식)</b>
+    <code>thechimneylift.co.uk</code> → Book Now → 날짜·시간 고르기. 미리 사면 가장 싸요.
+    <div class="btns" style="margin:10px 0 0"><a class="btn" href="https://thechimneylift.co.uk/tickets/?scrollToCalendar=true" target="_blank" rel="noopener">Chimney Lift 예약하기</a><a class="btn ghost" href="#piers">⛴️ 보트 타는 곳 바로 보기</a></div></div>
 
   <h2>🎟️ 요금</h2>
   <table><tbody>
@@ -104,23 +113,58 @@ figure{margin:14px 0 22px}figure img{width:100%;height:auto;border:1px solid var
   <h2>🚪 입구는 어디?</h2>
   <p>발전소 건물 안 <b>Turbine Hall A, Level 1</b>에서 시작해요(Circus Road South, SW11 8DD). 쇼핑몰로 들어가서 터빈 홀 A 안내판을 따라가면 돼요.</p>
 
-  <h2>⛴️ 우버보트로 가는 길</h2>
-  <p>런던의 강 버스 <b>Uber Boat by Thames Clippers</b>를 타면 템스강을 따라 발전소 바로 앞에 내려요. 지하철보다 느리지만 아이들에게는 이것 자체가 구경거리예요.</p>
-  <div class="route">
-    <div class="card"><strong>🛳️ 내리는 곳: Battersea Power Station Pier</strong>Riverside Walk, SW8 5BN. 강변길에서 계단 없이 바로 들어가고, 내리면 발전소 건물이 눈앞에 있어요.</div>
-    <div class="card"><strong>🏛️ 시내에서 탈 때: Westminster Pier · Embankment Pier</strong>빅벤 앞 웨스트민스터 다리 북단, 또는 엠뱅크먼트 지하철역 앞이에요. 앱에서 <b>Battersea Power Station 방면</b> 배를 골라 타요.</div>
-    <div class="card"><strong>🏘️ 원즈워스 쪽 숙소라면: St Mary's Wandsworth Pier</strong>Clove Hitch Quay, SW11 3EY (옛 이름 Plantation Wharf). 계단이 없고 지붕 있는 대기 공간이 있어요. 근처의 Wandsworth Riverside Quarter Pier는 계단이 있고 지붕이 없어요.</div>
-  </div>
+  <h2 id="piers">⛴️ 우버보트 타는 곳 — 지도로 보기</h2>
+  <p>런던의 강 버스 <b>Uber Boat by Thames Clippers</b>를 타면 템스강을 따라 발전소 바로 앞에 내려요. 아래 그림은 템스강을 서쪽(왼쪽)에서 동쪽(오른쪽)으로 펼친 선착장 순서예요. <b>노란 점에서 타고 초록 점에서 내리면</b> 돼요.</p>
+  <figure>
+  <svg class="rivermap" viewBox="0 0 700 250" role="img" aria-label="템스강 선착장 순서: 원즈워스 쪽에서 타거나 웨스트민스터 쪽에서 타고 배터시 발전소 선착장에서 내리기">
+    <path d="M10 150 C90 120 140 175 220 150 S360 110 430 140 S560 175 690 120" fill="none" stroke="#9cc3d8" stroke-width="26" stroke-linecap="round" opacity=".55"/>
+    <text x="14" y="232" font-size="12" fill="#78716c">← 서쪽 (퍼트니)</text><text x="590" y="232" font-size="12" fill="#78716c">동쪽 (시내) →</text>
+    <g font-size="12" fill="#1c1917" text-anchor="middle">
+      <circle cx="70" cy="136" r="7" fill="#f0be2c" stroke="#1c1917" stroke-width="1.5"/><text x="70" y="98">Wandsworth</text><text x="70" y="112">Riverside Quarter</text>
+      <circle cx="160" cy="158" r="7" fill="#f0be2c" stroke="#1c1917" stroke-width="1.5"/><text x="160" y="192">St Mary's</text><text x="160" y="206">Wandsworth</text>
+      <circle cx="240" cy="146" r="5" fill="#fff" stroke="#78716c" stroke-width="1.5"/><text x="240" y="124" fill="#78716c">Chelsea Harbour</text>
+      <circle cx="320" cy="128" r="5" fill="#fff" stroke="#78716c" stroke-width="1.5"/><text x="320" y="106" fill="#78716c">Cadogan</text>
+      <circle cx="410" cy="138" r="10" fill="#4f7c6a" stroke="#1c1917" stroke-width="1.5"/><text x="410" y="178" font-weight="700">Battersea</text><text x="410" y="193" font-weight="700">Power Station</text><text x="410" y="208" fill="#4f7c6a">여기서 내려요</text>
+      <circle cx="490" cy="152" r="5" fill="#fff" stroke="#78716c" stroke-width="1.5"/><text x="490" y="186" fill="#78716c">Vauxhall</text>
+      <circle cx="560" cy="150" r="5" fill="#fff" stroke="#78716c" stroke-width="1.5"/><text x="560" y="128" fill="#78716c">Millbank</text>
+      <circle cx="625" cy="134" r="7" fill="#f0be2c" stroke="#1c1917" stroke-width="1.5"/><text x="625" y="112">Westminster</text>
+      <circle cx="675" cy="124" r="7" fill="#f0be2c" stroke="#1c1917" stroke-width="1.5"/><text x="660" y="168">Embankment</text>
+    </g>
+  </svg>
+  <figcaption>선착장 순서를 보여주는 간단한 그림이에요(실제 거리 비율은 아니에요). 모든 배가 모든 선착장에 서지는 않으니 타기 전에 앱에서 행선지를 확인하세요.</figcaption>
+  </figure>
+
+  <table><thead><tr><th></th><th>선착장</th><th>위치·찾는 법</th></tr></thead><tbody>
+    <tr><td>🟢</td><td><b>Battersea Power Station Pier</b><br>(내리는 곳)</td><td>Riverside Walk, SW8 5BN. 강변길에서 계단 없이 들어가고, 내리면 발전소 건물이 바로 앞이에요. 정확한 입구: <span class="w3w">///hype.tone.emerge</span></td></tr>
+    <tr><td>🟡</td><td><b>St Mary's Wandsworth Pier</b><br>(옛 이름 Plantation Wharf)</td><td>Clove Hitch Quay, SW11 3EY. 원즈워스 다리 동쪽 강변이에요. 계단이 없고 지붕 있는 대기 공간이 있어요. 정확한 입구: <span class="w3w">///tricks.drill.angle</span></td></tr>
+    <tr><td>🟡</td><td><b>Wandsworth Riverside Quarter Pier</b></td><td>Lighterman's Walk, SW18 1LP. 원즈워스 공원 옆이에요. 계단이 있고 지붕은 없어요.</td></tr>
+    <tr><td>🟡</td><td><b>Westminster Pier</b></td><td>빅벤 앞, 웨스트민스터 다리 북쪽 끝이에요.</td></tr>
+    <tr><td>🟡</td><td><b>Embankment Pier</b></td><td>지하철 Embankment역 바로 앞 강변이에요.</td></tr>
+  </tbody></table>
+  <p style="font-size:.85rem;color:var(--muted)">/// 세 단어 주소는 what3words 앱에 넣으면 3m 단위로 입구를 찾아줘요. 운영사가 선착장 안내에 직접 적어 둔 주소예요.</p>
+
+  <p><b>📍 내리는 곳 지도 — Battersea Power Station Pier</b></p>
+  <iframe class="mapframe" loading="lazy" title="Battersea Power Station Pier 지도" src="https://maps.google.com/maps?q=Battersea%20Power%20Station%20Pier%2C%20London&amp;z=16&amp;output=embed"></iframe>
+  <p style="margin-top:14px"><b>📍 원즈워스 쪽에서 탈 때 — St Mary's Wandsworth Pier</b></p>
+  <iframe class="mapframe" loading="lazy" title="St Mary's Wandsworth Pier 지도" src="https://maps.google.com/maps?q=St%20Mary%27s%20Wharf%20Pier%2C%20Clove%20Hitch%20Quay%2C%20London%20SW11%203EY&amp;z=16&amp;output=embed"></iframe>
+  <div class="btns" style="margin-top:12px"><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;origin=St+Mary%27s+Wharf+Pier+Clove+Hitch+Quay+SW11+3EY&amp;destination=Battersea+Power+Station+Pier&amp;travelmode=transit" target="_blank" rel="noopener">길찾기: 원즈워스 → 발전소</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;origin=Westminster+Pier+London&amp;destination=Battersea+Power+Station+Pier&amp;travelmode=transit" target="_blank" rel="noopener">길찾기: 웨스트민스터 → 발전소</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;origin=Battersea+Power+Station+Pier&amp;destination=The+Chimney+Lift+at+Battersea+Power+Station&amp;travelmode=walking" target="_blank" rel="noopener">선착장 → 전망대 입구</a></div>
+
   <table><tbody>
     <tr><td>💳</td><td><b>표</b></td><td>선착장에 매표 직원이 없어요. <b>컨택리스 카드</b>를 개찰기에 태그하고 타고, 내릴 때도 태그해요. Thames Clippers Tickets 앱에서 미리 살 수도 있어요</td></tr>
     <tr><td>📍</td><td><b>배 위치</b></td><td>같은 앱에서 배가 어디쯤 오는지 볼 수 있어요</td></tr>
     <tr><td>📆</td><td><b>공휴일</b></td><td>공휴일에는 주말 시간표로 다녀요. <b>12월 25·26일은 운항하지 않아요</b></td></tr>
     <tr><td>🎆</td><td><b>새해 전야</b></td><td>평소보다 일찍 운항이 끝나요. 그날 밤 이동은 지하철로 계획하세요</td></tr>
   </tbody></table>
-  <div class="btns"><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;origin=Westminster+Pier+London&amp;destination=Battersea+Power+Station+Pier&amp;travelmode=transit" target="_blank" rel="noopener">지도: 웨스트민스터 → 발전소 선착장</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;origin=Battersea+Power+Station+Pier&amp;destination=The+Chimney+Lift+at+Battersea+Power+Station&amp;travelmode=walking" target="_blank" rel="noopener">지도: 선착장 → 전망대 입구</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=St+Mary%27s+Wharf+Pier+Clove+Hitch+Quay+SW11+3EY" target="_blank" rel="noopener">지도: St Mary's Wandsworth Pier</a></div>
 
   <h2>🚇 지하철로 갈 때</h2>
   <p>노던선(Northern line) <b>Battersea Power Station역</b>이 바로 옆이에요. 시내에서는 Charing Cross나 Embankment에서 노던선을 타고, 필요하면 Kennington에서 Battersea Power Station 방면으로 갈아타요. 배를 놓쳤을 때 대신 타기 좋아요.</p>
+
+  <h2>🌃 발전소 야경 보는 법</h2>
+  <table><tbody>
+    <tr><td>1</td><td><b>꼭대기에서 노을</b></td><td>한겨울 런던은 오후 4시 무렵 해가 져요. 그날의 마지막 입장 시간대로 예약하면 꼭대기에서 노을과 불이 켜지는 런던을 볼 수 있어요</td></tr>
+    <tr><td>2</td><td><b>첼시 브리지</b></td><td>내려와서 강변길을 따라 10분쯤 걸으면 나와요. 굴뚝 4개와 템스강이 한 화면에 들어오는 정면 자리예요. 무료</td></tr>
+    <tr><td>3</td><td><b>Glide 아이스링크</b></td><td>겨울(11월 초~1월 초)에만 발전소 앞 강변에 열려요. 조명 켜진 굴뚝 아래에서 스케이트를 탈 수 있고, 타지 않아도 구경할 수 있어요</td></tr>
+  </tbody></table>
 
   <h2>🍜 같이 하면 좋은 것</h2>
   <p>발전소 안에 <b>Arcade Food Hall</b>이 있어서 여러 나라 음식을 한곳에서 골라 먹을 수 있어요. 아이마다 먹고 싶은 게 다를 때 편해요. 상점 영업시간과 식당 영업시간이 서로 달라서, 연말에는 식당 시간을 따로 확인하세요.</p>
@@ -132,6 +176,7 @@ figure{margin:14px 0 22px}figure img{width:100%;height:auto;border:1px solid var
     <li>해 지는 시간 맞춰 15:30~16:00 입장 고르기</li>
     <li>컨택리스 카드와 Thames Clippers 앱 준비</li>
     <li>배 시간이 안 맞으면 노던선으로</li>
+    <li>야경은 첼시 브리지에서</li>
   </ul>
   <div class="next">런던에서 할 일은 <a href="city-top3.html">도시별 꼭 할 일 3가지</a>, 공연은 <a href="lion-king-booking.html">라이온 킹 예매</a>에 정리했어요.</div>
   <p class="meta" style="margin-top:24px">참고: The Chimney Lift 공식 사이트(요금·운영시간·입구), Uber Boat by Thames Clippers 선착장 안내, TfL 연말 교통 안내. 2026년 12월 확인. 요금과 시간은 바뀔 수 있으니 예약 전에 공식 사이트를 다시 확인하세요.</p>
