@@ -46,7 +46,7 @@
   box.className = 'px';
   box.innerHTML =
     '<div class="px-top">' +
-      '<div><p class="px-q">Was this helpful?</p>' +
+      '<div><p class="px-q">Did you find this post helpful?</p>' +
       '<button type="button" class="px-heart" aria-pressed="false">' + heart + '<span>Like</span><span class="n"></span></button></div>' +
       '<div class="px-sharewrap"><p class="lab">Share with a friend</p><div class="px-icons">' +
         '<button type="button" class="px-i share" aria-label="Share">' + shareIco + '</button>' +
@@ -73,7 +73,7 @@
     .then(function (d) { paint(d.value || 0); }).catch(function () {});
   hb.addEventListener('click', function () {
     hb.classList.add('pop'); setTimeout(function () { hb.classList.remove('pop'); }, 250);
-    if (liked) { say('You already liked this. Thank you!'); return; }
+    if (liked) { say('You\'ve already liked this. Thank you!'); return; }
     liked = true; try { localStorage.setItem(LS, '1'); } catch (e) {}
     var cur = parseInt(num.textContent, 10) || 0; paint(cur + 1);
     fetch(API + '/hit/' + NS + '/' + KEY).then(function (r) { return r.json(); })

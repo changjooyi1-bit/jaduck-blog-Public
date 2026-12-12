@@ -1,19 +1,24 @@
-/* Language switch: Korean pages ↔ English pages under /en/ (added to every page's top bar) */
+/* Language switch: Korean pages at the root, English under /en/, German under /de/ (added to every page's top bar) */
 (function () {
   if (window.__jaduckLang) return; window.__jaduckLang = true;
   function add() {
-    var path = location.pathname, isEn = /^\/en(\/|$)/.test(path);
+    var path = location.pathname;
     if (/^\/admin/.test(path)) return;
-    var other = isEn ? (path.replace(/^\/en/, '') || '/') : '/en' + (path === '/' ? '/' : path);
+    var m = path.match(/^\/(en|de)(\/|$)/), cur = m ? m[1] : 'ko', base = m ? (path.slice(3) || '/') : path;
     var host = document.querySelector('.nav .wrap') || document.querySelector('.nav');
     if (!host || host.querySelector('.jd-lang')) return;
-    var a = document.createElement('a');
-    a.className = 'jd-lang'; a.href = other + location.hash; a.hreflang = isEn ? 'ko' : 'en'; a.lang = isEn ? 'ko' : 'en';
-    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>' + (isEn ? '한국어' : 'EN');
-    a.setAttribute('aria-label', isEn ? '한국어로 보기' : 'View in English');
-    if (!host.querySelector('.nav-links,.links,.visits,.menu-btn,.nav-cta')) a.style.marginLeft = 'auto';
+    var box = document.createElement('div');
+    box.className = 'jd-lang'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language');
+    [['ko', '한', '한국어'], ['en', 'EN', 'English'], ['de', 'DE', 'Deutsch']].forEach(function (L) {
+      var a = document.createElement('a');
+      a.textContent = L[1]; a.title = L[2]; a.lang = L[0]; a.hreflang = L[0];
+      a.href = (L[0] === 'ko' ? '' : '/' + L[0]) + (base === '/' && L[0] !== 'ko' ? '/' : base) + location.hash;
+      if (L[0] === cur) { a.className = 'on'; a.setAttribute('aria-current', 'true'); }
+      box.appendChild(a);
+    });
+    if (!host.querySelector('.nav-links,.links,.visits,.menu-btn,.nav-cta')) box.style.marginLeft = 'auto';
     var btn = host.querySelector('.menu-btn');
-    if (btn) host.insertBefore(a, btn); else host.appendChild(a);
+    if (btn) host.insertBefore(box, btn); else host.appendChild(box);
   }
   if (document.readyState !== 'loading') add(); else document.addEventListener('DOMContentLoaded', add);
 })();

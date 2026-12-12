@@ -116,11 +116,13 @@ h3,.fcard-title{font-weight:650 !important}
 .logo,.nav .logo,.nav > a:first-child{font-weight:800 !important;letter-spacing:.02em !important}
 p,li,td{font-weight:400}
 
-/* 8. Language switch pill (glass.js adds it to the top bar) */
-.jd-lang,.nav a.jd-lang{display:inline-flex;align-items:center;gap:6px;margin-left:14px;padding:5px 12px;border-radius:980px;font-size:.8rem !important;font-weight:650 !important;font-family:var(--sans) !important;line-height:1.2;flex:none;
-  letter-spacing:.02em;text-decoration:none !important;color:var(--ink) !important;white-space:nowrap;
+/* 8. Language switch (glass.js adds it to the top bar): a small segmented glass pill  한 · EN · DE */
+.jd-lang{display:inline-flex;align-items:center;gap:2px;margin-left:14px;padding:3px;border-radius:980px;flex:none;
   background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
   box-shadow:0 0 0 .5px var(--glass-hair),0 2px 8px rgba(0,0,0,.05),inset 0 1px 0 rgba(255,255,255,.9)}
-.jd-lang:hover{background:var(--glass-bg-strong)}
-.jd-lang svg{width:14px;height:14px;opacity:.7}
+.jd-lang a,.nav .jd-lang a{display:inline-block;padding:4px 9px;border-radius:980px;font-family:var(--sans) !important;
+  font-size:.76rem !important;font-weight:650 !important;line-height:1.2;letter-spacing:.02em;color:var(--muted) !important;
+  text-decoration:none !important;margin:0 !important}
+.jd-lang a:hover{color:var(--ink) !important}
+.jd-lang a.on{color:var(--ink) !important;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 .5px var(--glass-hair)}
 @media(max-width:760px){.nav .wrap .jd-lang{margin-left:auto}.nav .wrap .jd-lang~.menu-btn{margin-left:10px}}
