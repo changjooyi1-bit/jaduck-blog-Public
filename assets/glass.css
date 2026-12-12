@@ -131,3 +131,5 @@ html:lang(zh-CN){--serif:"Inter","PingFang SC","Noto Sans SC","Microsoft YaHei",
 html:lang(zh-CN) body{letter-spacing:0;line-break:strict}
 html:lang(zh-CN) h1,html:lang(zh-CN) h2,html:lang(zh-CN) h3{letter-spacing:0 !important}
 html:lang(zh-CN),html:lang(zh-CN) *{word-break:normal !important;overflow-wrap:anywhere}
+.logo,.nav .logo,.nav > a:first-child,.menu-btn,.nav-links a,.jd-lang a{white-space:nowrap !important;overflow-wrap:normal !important;word-break:keep-all !important}
+@media(max-width:420px){.jd-lang a,.nav .jd-lang a{padding:4px 7px}.jd-lang{margin-left:auto}}
