@@ -8,7 +8,7 @@
   var mm = window.matchMedia ? function (q) { return matchMedia(q).matches; } : function () { return false; };
   if (!mm('(pointer: fine)') || mm('(prefers-reduced-motion: reduce)')) return;
 
-  var S = 140;                                  // lens diameter (px)
+  var S = 80;                                   // lens diameter (px)
   var ua = navigator.userAgent;
   var blink = !!window.chrome && !/Firefox|FxiOS|CriOS|iP(hone|ad|od)/.test(ua);
 
@@ -37,7 +37,7 @@
       '<feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="noise"/>' +
       '<feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="wob"/>' +
       '<feImage href="' + lensMap(S) + '" x="0" y="0" width="' + S + '" height="' + S + '" preserveAspectRatio="none" result="map"/>' +
-      '<feDisplacementMap in="wob" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G"/>' +
+      '<feDisplacementMap in="wob" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/>' +
       '</filter>';
     document.body.appendChild(svg);
     turb = svg.querySelector('feTurbulence');
