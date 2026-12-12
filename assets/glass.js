@@ -44,6 +44,51 @@
     wob = svg.querySelectorAll('feDisplacementMap')[0];
   }
 
+
+  /* ---- lens rim on images inside post cards: the edges bend inward like looking through thick glass (Chromium) ---- */
+  if (blink) {
+    var rimCache = {}, rimSvg = svg;
+    function rimMap(w, h, rad, band) {
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        // signed distance to the rounded rectangle edge, and the outward normal
+        var px = x + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - (w / 2 - rad), qy = Math.abs(py) - (h / 2 - rad);
+        var ax = Math.max(qx, 0), ay = Math.max(qy, 0), out = Math.hypot(ax, ay), dist = rad - (out + Math.min(Math.max(qx, qy), 0));
+        var nx, ny;
+        if (qx > 0 && qy > 0) { nx = ax / (out || 1); ny = ay / (out || 1); } else if (qx > qy) { nx = 1; ny = 0; } else { nx = 0; ny = 1; }
+        nx *= Math.sign(px) || 1; ny *= Math.sign(py) || 1;
+        var k = dist < band ? Math.pow(1 - Math.max(dist, 0) / band, 2) : 0, i = (y * w + x) * 4;
+        d[i] = 128 - 127 * nx * k; d[i + 1] = 128 - 127 * ny * k; d[i + 2] = 128; d[i + 3] = 255;
+      }
+      g.putImageData(img, 0, 0); return c.toDataURL();
+    }
+    function rimFilter(w, h, rad) {
+      var key = w + 'x' + h + 'r' + rad; if (rimCache[key]) return rimCache[key];
+      var id = 'jd-rim-' + key, band = Math.max(6, Math.min(16, Math.round(Math.min(w, h) * .14)));
+      var f = document.createElementNS(NS, 'filter');
+      f.setAttribute('id', id); f.setAttribute('x', '0'); f.setAttribute('y', '0'); f.setAttribute('width', '100%'); f.setAttribute('height', '100%');
+      f.setAttribute('color-interpolation-filters', 'sRGB');
+      f.innerHTML = '<feImage href="' + rimMap(w, h, rad, band) + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="m"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="m" scale="' + (band * 2.4).toFixed(0) + '" xChannelSelector="R" yChannelSelector="G"/>';
+      rimSvg.appendChild(f); return (rimCache[key] = id);
+    }
+    function rimAll() {
+      var els = document.querySelectorAll('.fcard img,.row img,.art img,.hero-art img,.featured-cover');
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j], r = el.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+        if (w < 40 || h < 30 || w > 1400) continue;
+        var rad = Math.round(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 10);
+        rad = Math.min(rad, Math.floor(Math.min(w, h) / 2));
+        el.style.filter = 'url(#' + rimFilter(w, h, rad) + ')';
+        el.style.clipPath = 'inset(0 round ' + rad + 'px)';   // keep the rounded corners after the bend
+      }
+    }
+    var rimT; function rimSoon() { clearTimeout(rimT); rimT = setTimeout(rimAll, 150); }
+    if (document.readyState === 'complete') rimAll(); else window.addEventListener('load', rimAll);
+    window.addEventListener('resize', rimSoon);
+  }
+
   var lens = document.createElement('div');
   lens.className = 'jd-lens' + (blink ? ' refract' : '');
   lens.setAttribute('aria-hidden', 'true');

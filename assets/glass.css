@@ -75,3 +75,28 @@ a.fcard:active,a.row:active,.btn:active,.stop:active,button:active{transform:sca
 .jd-lens.refract{-webkit-backdrop-filter:url(#jd-lens) saturate(150%) brightness(1.04);backdrop-filter:url(#jd-lens) saturate(150%) brightness(1.04)}
 .jd-lens.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.jd-lens{display:none}}
+
+/* 6. Lens rims on every post card / box: a bright refracting edge like thick clear glass */
+.fcard,.card,.art,.tip,.next,article .lead,.disclosure,.filter-note,.post-card,.featured-card,.rows li{position:relative}
+.fcard::after,.card::after,.art::after,.tip::after,.next::after,article .lead::after,.disclosure::after,.filter-note::after,
+.post-card::after,.featured-card::after,.rows li::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+  background:conic-gradient(from 210deg at 50% 50%,rgba(255,255,255,.98),rgba(255,255,255,.25) 18%,rgba(160,175,190,.35) 32%,
+    rgba(255,255,255,.9) 48%,rgba(255,255,255,.2) 66%,rgba(150,170,185,.3) 82%,rgba(255,255,255,.98));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  box-shadow:inset 0 0 6px rgba(255,255,255,.9);opacity:.95}
+/* inner lens glow just inside the rim */
+.fcard,.card,.art,.tip,.next,article .lead,.disclosure,.post-card,.featured-card,.rows li{
+  box-shadow:0 0 0 .5px var(--glass-hair),var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.95),
+             inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -10px 22px -14px rgba(30,60,50,.10),inset 0 10px 22px -14px rgba(255,255,255,.9) !important}
+
+/* home list rows become glass tiles too */
+.rows{display:grid;gap:10px;padding-top:12px}
+.rows li{border:1px solid var(--glass-edge) !important;border-radius:18px;background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.rows li .row{padding:10px 14px}
+.group h3{border-bottom:0 !important}
+
+/* images inside cards get a soft lens edge (real refraction in Chrome via glass.js) */
+.fcard img,.row img,.art img{transition:filter .3s}
