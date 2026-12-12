@@ -1,0 +1,77 @@
+/* JADUCK · Glass theme — white canvas, translucent hairlines, frosted surfaces.
+   Loaded after each page's own <style>, so it only restyles; layout stays as it is. */
+
+/* 1. Palette: always the light, white page (the old dark palettes are overridden) */
+:root{
+  color-scheme:light !important;
+  --glass-bg:rgba(255,255,255,.62);
+  --glass-bg-strong:rgba(255,255,255,.78);
+  --glass-edge:rgba(255,255,255,.85);
+  --glass-hair:rgba(0,0,0,.075);
+  --glass-shadow:0 1px 1px rgba(0,0,0,.02),0 8px 28px rgba(15,30,25,.07);
+  --glass-blur:saturate(180%) blur(22px);
+  /* home page tokens */
+  --snow:#ffffff !important; --card:var(--glass-bg) !important; --line:var(--glass-hair) !important;
+  --ink:#1d1d1f !important; --muted:#6e6e73 !important;
+  --pine:#1e4a3d !important; --pine-soft:rgba(30,74,61,.07) !important; --dusk:#33475b !important;
+  /* post / page tokens */
+  --bg:#ffffff !important; --surface:var(--glass-bg) !important;
+  --accent:#2f6b57 !important; --accent-soft:rgba(47,107,87,.07) !important; --warn:rgba(240,190,44,.10) !important;
+}
+html,body{background:#fff !important;color:#1d1d1f}
+
+/* soft light behind the glass so it reads as glass on a white page */
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 8%,rgba(120,190,165,.10),transparent 70%),
+    radial-gradient(34vmax 28vmax at 92% 18%,rgba(240,190,44,.08),transparent 70%),
+    radial-gradient(40vmax 34vmax at 70% 92%,rgba(120,160,230,.08),transparent 70%)}
+
+/* 2. Bars: frosted, hairline edge */
+.nav{background:rgba(255,255,255,.66) !important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border-bottom:.5px solid var(--glass-hair) !important;box-shadow:0 .5px 0 rgba(255,255,255,.9) inset}
+
+/* 3. Surfaces: frosted cards with a bright rim and a faint hairline */
+.fcard,.card,.art,.tip,.next,article .lead,.filter-note,.status,.sheet-panel,.disclosure,figure img,.hero-art,
+.post-card,.sidebar-card,.featured-card{
+  background:var(--glass-bg) !important;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-edge) !important;
+  box-shadow:0 0 0 .5px var(--glass-hair),var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.9) !important}
+.fcard,.card,.art,.post-card,.featured-card{border-radius:20px !important}
+.tip,.next,article .lead,.disclosure,.filter-note{border-radius:16px !important}
+th,td{border-bottom:.5px solid var(--glass-hair) !important}
+tr:last-child td{border-bottom:0 !important}
+.sheet-bg{background:rgba(255,255,255,.35) !important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet-panel{background:var(--glass-bg-strong) !important;border-radius:22px 0 0 22px}
+
+/* lines become translucent hairlines */
+.rows li,.list li,.sheet-panel a,.coming li,hr{border-color:var(--glass-hair) !important}
+.group h3{border-bottom:1px solid rgba(30,74,61,.18) !important}
+.row img,.fcard img{border-radius:12px}
+
+/* 4. Controls: pill buttons, glassy secondary */
+.btn{border-radius:980px !important;transition:transform .2s cubic-bezier(.3,.7,.4,1),box-shadow .2s}
+.btn.line,.btn.ghost{background:var(--glass-bg) !important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:inset 0 0 0 1px rgba(30,74,61,.28),0 4px 14px rgba(0,0,0,.05) !important}
+a.fcard,a.row,.btn,.stop,button{transition:transform .25s cubic-bezier(.3,.7,.4,1)}
+a.fcard:active,a.row:active,.btn:active,.stop:active,button:active{transform:scale(.97)}
+
+/* the dark green 'about' band becomes a glass panel on white */
+.about{background:transparent !important;color:var(--ink) !important}
+.about .wrap{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-edge);border-radius:24px;box-shadow:0 0 0 .5px var(--glass-hair),var(--glass-shadow);
+  margin-top:0;margin-bottom:0}
+.about p{color:var(--muted) !important}
+.about .actions .btn.line{color:var(--pine) !important}
+
+/* 5. Tap ripple (drawn by glass.js) */
+.glass-ripple{position:fixed;left:0;top:0;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;
+  pointer-events:none;z-index:2147483000;will-change:transform,opacity;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,rgba(255,255,255,0) 72%);
+  -webkit-backdrop-filter:blur(3px) saturate(190%) brightness(1.06);backdrop-filter:blur(3px) saturate(190%) brightness(1.06);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -6px 18px rgba(0,0,0,.05),inset 0 8px 18px rgba(255,255,255,.7),
+             0 0 0 .5px rgba(0,0,0,.14),0 10px 30px rgba(0,0,0,.10)}
+.glass-ripple.ring{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),0 0 0 .75px rgba(0,0,0,.16)}
+@media(prefers-reduced-motion:reduce){.glass-ripple{display:none}}
