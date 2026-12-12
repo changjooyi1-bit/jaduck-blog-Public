@@ -1,25 +1,82 @@
-/* JADUCK · glass tap ripple: a clear lens that swells from the touch point, with a thin water ring behind it */
-(function(){
-  if (window.__jaduckGlass) return; window.__jaduckGlass = true;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ease = 'cubic-bezier(.2,.8,.2,1)';
-  function drop(x, y, cls, size, dur, delay){
-    var d = document.createElement('span');
-    d.className = 'glass-ripple' + (cls ? ' ' + cls : '');
-    d.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(.2)';
-    document.body.appendChild(d);
-    var a = d.animate([
-      {transform:'translate('+x+'px,'+y+'px) scale(.2)', opacity:0.0},
-      {transform:'translate('+x+'px,'+y+'px) scale('+(size*.45)+')', opacity:1, offset:.25},
-      {transform:'translate('+x+'px,'+y+'px) scale('+size+')', opacity:0}
-    ], {duration:dur, delay:delay, easing:ease, fill:'both'});
-    a.onfinish = function(){ d.remove(); };
-    setTimeout(function(){ if (d.isConnected) d.remove(); }, dur + delay + 400);
+/* JADUCK · Liquid glass lens that follows the cursor.
+   Chromium (Chrome/Edge/Whale/Samsung desktop): real refraction — an SVG displacement map bends what is under the lens,
+   and a turbulence layer makes it wobble like water while it moves.
+   Safari/Firefox: the same lens shape with a frosted blur instead of refraction.
+   Mouse/trackpad only; touch screens and "reduce motion" are left alone. */
+(function () {
+  if (window.__jaduckLens) return; window.__jaduckLens = true;
+  var mm = window.matchMedia ? function (q) { return matchMedia(q).matches; } : function () { return false; };
+  if (!mm('(pointer: fine)') || mm('(prefers-reduced-motion: reduce)')) return;
+
+  var S = 140;                                  // lens diameter (px)
+  var ua = navigator.userAgent;
+  var blink = !!window.chrome && !/Firefox|FxiOS|CriOS|iP(hone|ad|od)/.test(ua);
+
+  // displacement map: neutral grey outside, a convex lens inside (gentle magnify in the middle, strong bend at the rim)
+  function lensMap(size) {
+    var c = document.createElement('canvas'); c.width = c.height = size;
+    var g = c.getContext('2d'), img = g.createImageData(size, size), d = img.data, r = size / 2;
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      var nx = (x + .5 - r) / r, ny = (y + .5 - r) / r, q = Math.sqrt(nx * nx + ny * ny), i = (y * size + x) * 4, ox = 0, oy = 0;
+      if (q < 1 && q > 0) {
+        var f = .10 * q + .90 * Math.pow(q, 6);        // how far to pull the sample toward the centre
+        ox = -nx / q * f; oy = -ny / q * f;
+      }
+      d[i] = 128 + 127 * ox; d[i + 1] = 128 + 127 * oy; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); return c.toDataURL();
   }
-  document.addEventListener('pointerdown', function(e){
-    if (e.button && e.button !== 0) return;
-    var x = e.clientX, y = e.clientY;
-    drop(x, y, '', 1.0, 620, 0);        // glass lens
-    drop(x, y, 'ring', 1.7, 900, 70);   // water ring
-  }, {passive:true});
+
+  var NS = 'http://www.w3.org/2000/svg', wob, turb;
+  if (blink) {
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+    svg.setAttribute('aria-hidden', 'true'); svg.style.position = 'absolute';
+    svg.innerHTML =
+      '<filter id="jd-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="noise"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="wob"/>' +
+      '<feImage href="' + lensMap(S) + '" x="0" y="0" width="' + S + '" height="' + S + '" preserveAspectRatio="none" result="map"/>' +
+      '<feDisplacementMap in="wob" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G"/>' +
+      '</filter>';
+    document.body.appendChild(svg);
+    turb = svg.querySelector('feTurbulence');
+    wob = svg.querySelectorAll('feDisplacementMap')[0];
+  }
+
+  var lens = document.createElement('div');
+  lens.className = 'jd-lens' + (blink ? ' refract' : '');
+  lens.setAttribute('aria-hidden', 'true');
+  lens.style.width = lens.style.height = S + 'px';
+  document.body.appendChild(lens);
+
+  var tx = -999, ty = -999, x = tx, y = ty, vx = 0, vy = 0, shown = false, grow = 1, growT = 1, t0 = performance.now(), raf = 0;
+  function tick(now) {
+    var nx = x + (tx - x) * .2, ny = y + (ty - y) * .2;
+    vx = vx * .6 + (nx - x) * .4; vy = vy * .6 + (ny - y) * .4; x = nx; y = ny;
+    grow += (growT - grow) * .18;
+    var sp = Math.min(Math.hypot(vx, vy), 40), st = sp / 40 * .22, ang = Math.atan2(vy, vx) * 180 / Math.PI;
+    // position with left/top: the refraction map is laid out in the lens's own box, which a translate would leave behind
+    lens.style.left = (x - S / 2).toFixed(1) + 'px'; lens.style.top = (y - S / 2).toFixed(1) + 'px';
+    lens.style.transform = 'rotate(' + ang + 'deg) scale(' + (grow * (1 + st)).toFixed(3) + ',' + (grow * (1 - st * .7)).toFixed(3) + ') rotate(' + (-ang) + 'deg)';
+    if (wob) {
+      var t = (now - t0) / 1000;
+      wob.setAttribute('scale', (4 + sp * .9).toFixed(1));                 // calm ripple at rest, more wobble while moving
+      turb.setAttribute('baseFrequency', (0.016 + 0.004 * Math.sin(t * 1.7)).toFixed(4) + ' ' + (0.02 + 0.004 * Math.cos(t * 1.3)).toFixed(4));
+    }
+    raf = shown || sp > .05 ? requestAnimationFrame(tick) : 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    tx = e.clientX; ty = e.clientY;
+    if (!shown) { shown = true; x = tx; y = ty; lens.classList.add('on'); }
+    var a = e.target && e.target.closest && e.target.closest('a,button,.stop,[role=button]');
+    growT = a ? 1.18 : 1; kick();
+  }, { passive: true });
+  document.addEventListener('pointerdown', function () { growT = .86; kick(); }, { passive: true });
+  document.addEventListener('pointerup', function () { growT = 1; kick(); }, { passive: true });
+  document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) { shown = false; lens.classList.remove('on'); } });
+  window.addEventListener('blur', function () { shown = false; lens.classList.remove('on'); });
 })();

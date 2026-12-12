@@ -65,13 +65,13 @@ a.fcard:active,a.row:active,.btn:active,.stop:active,button:active{transform:sca
 .about p{color:var(--muted) !important}
 .about .actions .btn.line{color:var(--pine) !important}
 
-/* 5. Tap ripple (drawn by glass.js) */
-.glass-ripple{position:fixed;left:0;top:0;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;
-  pointer-events:none;z-index:2147483000;will-change:transform,opacity;
-  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,rgba(255,255,255,0) 72%);
-  -webkit-backdrop-filter:blur(3px) saturate(190%) brightness(1.06);backdrop-filter:blur(3px) saturate(190%) brightness(1.06);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -6px 18px rgba(0,0,0,.05),inset 0 8px 18px rgba(255,255,255,.7),
-             0 0 0 .5px rgba(0,0,0,.14),0 10px 30px rgba(0,0,0,.10)}
-.glass-ripple.ring{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),0 0 0 .75px rgba(0,0,0,.16)}
-@media(prefers-reduced-motion:reduce){.glass-ripple{display:none}}
+/* 5. Liquid glass lens that follows the cursor (drawn by glass.js) */
+.jd-lens{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:2147483000;opacity:0;
+  transition:opacity .35s ease;will-change:transform;
+  -webkit-backdrop-filter:blur(2.5px) saturate(170%) brightness(1.05);backdrop-filter:blur(2.5px) saturate(170%) brightness(1.05);
+  background:radial-gradient(120% 120% at 30% 22%,rgba(255,255,255,.45),rgba(255,255,255,.06) 45%,rgba(255,255,255,0) 60%);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -2px 3px rgba(0,0,0,.06),inset 0 0 0 1px rgba(255,255,255,.55),
+             inset 0 0 18px rgba(255,255,255,.35),0 0 0 .5px rgba(0,0,0,.12),0 12px 30px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.06)}
+.jd-lens.refract{-webkit-backdrop-filter:url(#jd-lens) saturate(150%) brightness(1.04);backdrop-filter:url(#jd-lens) saturate(150%) brightness(1.04)}
+.jd-lens.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.jd-lens{display:none}}
