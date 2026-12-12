@@ -4,14 +4,14 @@
   function add() {
     var path = location.pathname;
     if (/^\/admin/.test(path)) return;
-    var m = path.match(/^\/(en|de)(\/|$)/), cur = m ? m[1] : 'ko', base = m ? (path.slice(3) || '/') : path;
+    var m = path.match(/^\/(en|de|zh)(\/|$)/), cur = m ? m[1] : 'ko', base = m ? (path.slice(3) || '/') : path;
     var host = document.querySelector('.nav .wrap') || document.querySelector('.nav');
     if (!host || host.querySelector('.jd-lang')) return;
     var box = document.createElement('div');
     box.className = 'jd-lang'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language');
-    [['ko', '한', '한국어'], ['en', 'EN', 'English'], ['de', 'DE', 'Deutsch']].forEach(function (L) {
+    [['ko', '한', '한국어'], ['en', 'EN', 'English'], ['de', 'DE', 'Deutsch'], ['zh', '中', '简体中文']].forEach(function (L) {
       var a = document.createElement('a');
-      a.textContent = L[1]; a.title = L[2]; a.lang = L[0]; a.hreflang = L[0];
+      a.textContent = L[1]; a.title = L[2]; a.lang = L[0] === 'zh' ? 'zh-CN' : L[0]; a.hreflang = L[0] === 'zh' ? 'zh-Hans' : L[0];
       a.href = (L[0] === 'ko' ? '' : '/' + L[0]) + (base === '/' && L[0] !== 'ko' ? '/' : base) + location.hash;
       if (L[0] === cur) { a.className = 'on'; a.setAttribute('aria-current', 'true'); }
       box.appendChild(a);

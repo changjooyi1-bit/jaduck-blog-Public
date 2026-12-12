@@ -126,3 +126,8 @@ p,li,td{font-weight:400}
 .jd-lang a:hover{color:var(--ink) !important}
 .jd-lang a.on{color:var(--ink) !important;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 .5px var(--glass-hair)}
 @media(max-width:760px){.nav .wrap .jd-lang{margin-left:auto}.nav .wrap .jd-lang~.menu-btn{margin-left:10px}}
+html:lang(zh-CN){--serif:"Inter","PingFang SC","Noto Sans SC","Microsoft YaHei","Pretendard Variable",system-ui,sans-serif !important;
+      --sans:"Inter","PingFang SC","Noto Sans SC","Microsoft YaHei","Pretendard Variable",system-ui,sans-serif !important}
+html:lang(zh-CN) body{letter-spacing:0;line-break:strict}
+html:lang(zh-CN) h1,html:lang(zh-CN) h2,html:lang(zh-CN) h3{letter-spacing:0 !important}
+html:lang(zh-CN),html:lang(zh-CN) *{word-break:normal !important;overflow-wrap:anywhere}
