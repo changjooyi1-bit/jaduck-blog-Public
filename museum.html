@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>루브르·오르세·대영박물관 100선 가이드 · JADUCK</title>
+<meta name="description" content="아이와 가기 전에 미리 보는 루브르, 오르세, 대영박물관의 작품 100점. 어떻게 생겼는지, 어디에 있는지, 무엇을 봐야 하는지와 음성 해설을 한 페이지에 모았습니다.">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="루브르·오르세·대영박물관 100선 가이드">
+<meta property="og:image" content="https://jaduck.co.kr/assets/og/home.jpg">
+<meta property="og:url" content="https://jaduck.co.kr/museum.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JADUCK">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jaduck.co.kr/museum.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ── design tokens (JADUCK 홈과 같은 값) ─────────────
+   palette : off-white ink / soft sage accent / warm stone surface
+   display : Noto Serif KR · body : Pretendard (system fallback)
+   layout  : 머리말 → 고르는 줄(박물관·코스·보기) → 사진 격자 또는 동선 → 앱 안내 → 출처
+──────────────────────────────────────────────────── */
+:root{
+  --bg:#faf9f7; --surface:#ffffff; --surface2:#f4f2ee; --ink:#1c1917;
+  --muted:#78716c; --line:#e7e5e0; --accent:#4f7c6a; --accent-soft:#e8f0ec;
+  --warm:#c8a96a; --warn-bg:#fef9ec; --tag-bg:#f0ece5; --tag-ink:#57534e;
+  --bar:rgba(250,249,247,.92); --star:#8a5f1c; --on-accent:#ffffff;
+  --r:12px; --r2:8px;
+  --serif:"Noto Serif KR","Apple SD Gothic Neo","Malgun Gothic",Georgia,serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --max:1100px; --col:680px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ── nav (홈과 같음) ── */
+.nav{position:sticky;top:0;z-index:200;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-0.5px;display:flex;align-items:center}
+.nav-logo span{color:var(--accent)}
+.nav-avatar{width:30px;height:30px;border-radius:50%;margin-right:8px}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .15s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-cta{background:var(--accent);color:var(--on-accent);border:none;border-radius:20px;padding:7px 16px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:var(--sans);text-decoration:none;transition:opacity .15s}
+.nav-cta:hover{opacity:.85}
+
+/* ── 머리말 ── */
+.g-head{max-width:var(--max);margin:0 auto;padding:36px 20px 0}
+.g-back{display:inline-block;margin-bottom:14px;color:var(--muted);font-size:.82rem;text-decoration:none}
+.g-back:hover{color:var(--accent)}
+.section-label{font-size:.72rem;letter-spacing:2px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.g-head h1{font-family:var(--serif);font-size:clamp(1.6rem,4.6vw,2.4rem);font-weight:700;line-height:1.3;text-wrap:balance}
+.g-lede{margin-top:12px;color:var(--muted);max-width:62ch}
+.g-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;list-style:none}
+.g-facts li{background:var(--tag-bg);color:var(--tag-ink);border-radius:4px;padding:3px 10px;font-size:.78rem;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ── 고르는 줄 ── */
+.g-bar{position:sticky;top:56px;z-index:100;margin-top:24px;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.g-bar-in{max-width:var(--max);margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.g-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.g-tabs::-webkit-scrollbar{display:none}
+.g-chip{flex:0 0 auto;appearance:none;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:.84rem;font-weight:500;font-variant-numeric:tabular-nums;transition:background .15s,color .15s,border-color .15s}
+.g-chip:hover{border-color:var(--accent)}
+.g-chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.g-seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--surface)}
+.g-seg button{appearance:none;border:0;background:transparent;padding:6px 12px;min-height:40px;font-size:.82rem;font-weight:500;cursor:pointer}
+.g-seg button+button{border-left:1px solid var(--line)}
+.g-seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+/* ── 본문 ── */
+.g-main{max-width:var(--max);margin:0 auto;padding:22px 20px 0}
+.g-note{color:var(--muted);font-size:.84rem;max-width:70ch}
+.g-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px;margin-top:18px}
+.g-card{appearance:none;display:flex;flex-direction:column;width:100%;height:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.g-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.g-ph{display:block;position:relative;aspect-ratio:4/5;background:var(--surface2)}
+.g-ph img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+.g-voice{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:4px;padding:1px 8px;font-size:.68rem;font-weight:600}
+.g-body{display:flex;flex-direction:column;gap:2px;padding:12px 12px 14px;flex:1}
+.g-name{font-family:var(--serif);font-size:.95rem;font-weight:600;line-height:1.4}
+.g-by{font-size:.78rem;color:var(--muted)}
+.g-where{font-size:.74rem;color:var(--muted)}
+.g-stars{margin-top:auto;padding-top:6px;font-size:.74rem;font-weight:600;color:var(--star);letter-spacing:1px}
+
+/* 층별 동선 */
+.g-floor{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 6px;font-size:.8rem;max-width:560px}
+.g-floor .fh{font-weight:600;color:var(--muted);text-align:center}
+.g-floor .fl{font-weight:600;color:var(--muted);padding-right:6px;align-self:center;white-space:nowrap}
+.g-floor button,.g-floor .empty{border:1px solid var(--line);border-radius:var(--r2);min-height:44px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.g-floor button{appearance:none;background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600;cursor:pointer}
+.g-floor .empty{color:var(--muted);background:var(--surface2)}
+.g-zone{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin:26px 0 4px;scroll-margin-top:170px}
+.g-route{list-style:none;max-width:var(--col)}
+.g-row{appearance:none;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer}
+.g-row:hover .g-row-name{color:var(--accent)}
+.g-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.g-row-name{display:block;font-weight:600;line-height:1.4}
+.g-row-sub{display:block;font-size:.78rem;color:var(--muted)}
+
+/* 앱 안내 */
+.g-app{margin-top:44px;background:linear-gradient(135deg,var(--accent-soft),var(--surface2));border:1px solid var(--accent);border-radius:var(--r);padding:22px 20px;display:grid;gap:8px}
+.g-app h2{font-family:var(--serif);font-size:1.15rem;color:var(--accent)}
+.g-app p{font-size:.88rem;max-width:64ch}
+.g-app ul{margin:2px 0 4px 1.1em;font-size:.86rem;display:grid;gap:2px}
+.g-app-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.g-soon{background:var(--warn-bg);color:var(--ink);border:1px solid var(--warm);border-radius:4px;padding:2px 8px;font-size:.72rem;font-weight:600}
+.g-btn{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:8px;padding:9px 16px;font-size:.84rem;font-weight:600;text-decoration:none}
+.g-btn:hover{opacity:.85}
+
+/* 알아 두기, 출처 */
+.g-info{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.g-info h2{font-family:var(--serif);font-size:1rem;margin-bottom:8px}
+.g-info ul{margin-left:1.1em;font-size:.84rem;color:var(--muted);display:grid;gap:4px;max-width:74ch}
+.g-credits{margin-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.g-credits summary{cursor:pointer;padding:12px 0 8px;font-weight:600;color:var(--ink)}
+.g-credits ul{list-style:none;margin:0;display:grid;gap:6px}
+.g-credits b{color:var(--ink);font-weight:600}
+.g-credits a,.s-credit a,.s-wiki a{color:var(--accent);text-underline-offset:3px}
+
+/* ── 작품 한 점 (크게 보기) ── */
+.g-sheet{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);overflow:auto}
+.g-sheet::backdrop{background:rgba(0,0,0,.55)}
+.s-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:10px 12px;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.s-close{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 16px;min-height:40px;font-weight:600;cursor:pointer}
+.s-fig{background:var(--surface2);padding:16px;text-align:center}
+.s-fig img{max-width:100%;max-height:56vh;display:inline-block;vertical-align:top}
+.s-in{padding:18px 20px 28px}
+.s-credit{font-size:.74rem;color:var(--muted)}
+.s-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.tag{background:var(--tag-bg);color:var(--tag-ink);border-radius:4px;padding:2px 8px;font-size:.72rem;font-weight:500}
+.tag.star{color:var(--star);font-weight:600;letter-spacing:1px}
+.s-by{font-weight:600}
+.s-title{font-family:var(--serif);font-size:1.5rem;font-weight:700;line-height:1.3;text-wrap:balance}
+.s-orig{font-style:italic;color:var(--muted)}
+.s-facts{margin-top:6px;font-size:.88rem;color:var(--muted)}
+.s-where{margin-top:6px;font-size:.88rem;font-weight:600}
+.s-audio{margin-top:16px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);display:grid;gap:8px}
+.s-audio audio{width:100%}
+.s-audio p{font-size:.76rem;color:var(--muted)}
+.s-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.s-row .lab{font-size:.78rem;color:var(--muted)}
+.s-in h3{margin:22px 0 6px;font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.5px}
+.s-in p.body{max-width:64ch}
+.s-in .lead{font-size:1rem;line-height:1.8}
+.s-paras{display:grid;gap:12px}
+.s-in ul.look{margin-left:1.1em;display:grid;gap:6px;max-width:64ch}
+.s-life{font-size:.84rem;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.s-wiki{margin-top:18px;font-size:.8rem;color:var(--muted)}
+.s-level{margin-top:18px}
+
+/* ── footer (홈과 같음) ── */
+footer{margin-top:60px;padding:32px 20px;background:var(--surface2);border-top:1px solid var(--line);text-align:center}
+footer p{font-size:.78rem;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}
+.footer-links{display:flex;gap:20px;justify-content:center;margin-bottom:10px}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .g-zone{scroll-margin-top:210px}
+}
+@media(max-width:480px){
+  .g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .g-sheet{width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:0}
+  .s-in{padding:16px 16px 28px}
+}
+</style>
+<link rel="stylesheet" href="assets/glass.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="사이트 메뉴">
+  <div class="nav-inner">
+    <a href="./" class="nav-logo logo"><img src="assets/jaduck-profile.png" alt="" class="nav-avatar">JADUCK</a>
+    <div class="nav-links">
+      <a href="./#posts">준비 글</a>
+      <a href="museum.html" aria-current="page">미술관 가이드</a>
+      <a href="board.html">게시판</a>
+      <a href="about.html">소개</a>
+    </div>
+  </div>
+</nav>
+
+<header class="g-head">
+  <a class="g-back" href="./">← JADUCK 홈</a>
+  <div class="section-label">파리 · 런던 미술관 가이드</div>
+  <h1>아이와 미리 보는 루브르·오르세·대영박물관 100선</h1>
+  <p class="g-lede">8살, 13살 아이 둘과 갈 준비를 하면서 정리한 작품 100점입니다. 어떻게 생겼는지 사진으로 먼저 보고, 어디에 있는지와 무엇을 봐야 하는지 읽어 두면 전시실에서 헤매지 않습니다.</p>
+  <ul class="g-facts" aria-label="이 페이지에 들어 있는 것">
+    <li id="factWorks">작품 100점</li>
+    <li>박물관 3곳</li>
+    <li>1시간 · 반나절 · 하루 코스</li>
+    <li id="factAudio">음성 해설</li>
+  </ul>
+</header>
+
+<div class="g-bar">
+  <div class="g-bar-in">
+    <div class="g-tabs" id="tabs" role="group" aria-label="박물관 고르기"></div>
+    <div class="g-seg" id="courseSeg" role="group" aria-label="코스 고르기"></div>
+    <div class="g-seg" id="viewSeg" role="group" aria-label="보는 방법"></div>
+  </div>
+</div>
+
+<main class="g-main">
+  <p class="g-note" id="note"></p>
+  <ul class="g-grid" id="grid"></ul>
+  <div id="route" hidden></div>
+
+  <section class="g-app" aria-labelledby="appTitle">
+    <h2 id="appTitle">전시실에서는 앱 ‘미술관 수첩’</h2>
+    <p>이 페이지는 가기 전에 읽는 가이드입니다. 전시실에서 쓰는 앱을 따로 만들고 있습니다.</p>
+    <ul>
+      <li>작품을 찍으면 어떤 작품인지 알려 주고 해설을 보여 줍니다.</li>
+      <li>본 작품은 날짜, 시간, 장소와 함께 스티커로 모입니다.</li>
+      <li>중요한 작품일수록 점수가 높고, 점수가 쌓이면 등급이 오릅니다.</li>
+      <li>한국어 버전입니다. 화면, 해설, 음성이 모두 한국어이고 다른 언어는 아직 없습니다.</li>
+    </ul>
+    <div class="g-app-row"><span class="g-soon">한국어 버전</span><span class="g-soon">아이폰 · 아이패드 앱 준비 중</span><a class="g-btn" href="board.html">게시판에 물어보기</a></div>
+  </section>
+
+  <section class="g-info" aria-labelledby="infoTitle">
+    <h2 id="infoTitle">알아 두기</h2>
+    <ul>
+      <li>전시실 번호와 전시 여부는 공사, 대여, 보존 작업으로 바뀝니다. 현장 안내도와 함께 보세요. 레벨 0은 지상층입니다.</li>
+      <li>대영박물관의 전시실 번호와 “확인 필요”라고 적힌 곳은 다녀와서 고칠 예정입니다.</li>
+      <li>연도, 크기, 재료는 위키백과와 대조했습니다. 일화와 해석은 여러 자료에서 정리한 것이라 틀린 곳이 있을 수 있습니다.</li>
+      <li>음성 해설은 AI로 만든 목소리입니다.</li>
+      <li>박물관이 만든 공식 안내가 아닙니다.</li>
+    </ul>
+    <details class="g-credits">
+      <summary>사진 출처와 라이선스</summary>
+      <p style="margin-bottom:10px">사진은 위키미디어 공용(Wikimedia Commons)에 공개된 것을 작게 줄여 실었습니다. 퍼블릭 도메인이 아닌 사진은 아래에 적은 찍은 사람과 라이선스를 따릅니다.</p>
+      <ul id="credits"></ul>
+    </details>
+  </section>
+</main>
+
+<dialog class="g-sheet" id="sheet" aria-labelledby="sTitle">
+  <div class="s-bar"><button type="button" class="s-close" id="sClose">닫기</button></div>
+  <div class="s-fig" id="sFig"></div>
+  <div class="s-in" id="sIn"></div>
+</dialog>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="./">홈</a>
+    <a href="./#posts">준비 글</a>
+    <a href="board.html">게시판</a>
+    <a href="about.html">소개</a>
+    <a href="contact.html">문의</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </div>
+  <p>© 2026 JADUCK · 이 페이지는 한국어로만 제공합니다.</p>
+</footer>
+
+<script src="museum/data/mustsee.js"></script>
+<script src="museum/data/photos.js"></script>
+<script src="museum/data/audio.js"></script>
+<script>
+(function () {
+  'use strict';
+  const MS = Array.isArray(window.MUSTSEE) ? window.MUSTSEE : [];
+  const PH = window.PHOTOS || {}, AU = window.AUDIO || {};
+  const BY_ID = new Map(MS.map((x) => [x.id, x]));
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const btn = (cls, text, on) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', on); return b; };
+  const link = (href, text) => { const a = el('a', null, text); if (/^https:\/\//.test(href)) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; } return a; };
+
+  const MUSEUMS = [['louvre', '루브르'], ['orsay', '오르세'], ['british', '대영박물관']];
+  const FULL = { louvre: '루브르 박물관', orsay: '오르세 미술관', british: '대영박물관' };
+  const COURSES = [['hour', '1시간'], ['half', '반나절'], ['day', '하루']];
+  const WINGS = [['richelieu', '리슐리외관'], ['sully', '쉴리관'], ['denon', '드농관']];
+  const LEVELS = [[2, '레벨 2'], [1, '레벨 1'], [0, '레벨 0'], [-1, '레벨 -1']];
+  const RATES = [[1, '보통'], [1.12, '살짝 빠르게'], [1.25, '빠르게']];
+  const state = { m: 'louvre', course: 'day', view: 'grid', level: 'full', rate: 1.12 };
+
+  /* 1시간은 가장 중요한 작품, 반나절은 처음 고른 40점, 하루는 전부 */
+  const inCourse = (x) => (state.course === 'hour' ? x.imp === 3 : state.course === 'half' ? x.t !== 'plus' : true);
+  const stars = (x) => '★'.repeat(x.imp || 1);
+  const items = () => MS.filter((x) => x.m === state.m && inCourse(x));
+  const routed = () => items().filter((x) => x.ord).sort((a, b) => a.ord - b.ord);
+  const zoneOf = (x) => (x.wing ? (LEVELS.find((l) => l[0] === x.lv) || [0, ''])[1] + ' · ' + (WINGS.find((w) => w[0] === x.wing) || ['', ''])[1] : x.fl || '');
+  const roomOf = (x) => (x.wing ? x.room + '번 방' : x.room || '') + (x.rq ? ' (확인 필요)' : '');
+  const img = (x, alt) => { const p = PH[x.id]; const i = el('img'); i.src = 'museum/img/' + x.id + '.jpg'; i.alt = alt; i.loading = 'lazy'; i.decoding = 'async'; if (p && p.w && p.h) { i.width = p.w; i.height = p.h; } return i; };
+  const creditText = (p) => (p.by ? '사진 ' + p.by + ' · ' : '') + (p.lic === 'Public domain' ? '퍼블릭 도메인' : p.lic);
+
+  function seg(box, options, current, onPick) {
+    box.textContent = '';
+    for (const [k, text] of options) { const b = btn('', text, () => onPick(k)); b.setAttribute('aria-pressed', String(k === current)); box.append(b); }
+  }
+
+  function render() {
+    const tabs = $('tabs'); tabs.textContent = '';
+    for (const [k, name] of MUSEUMS) {
+      const n = MS.filter((x) => x.m === k && inCourse(x)).length;
+      const b = btn('g-chip', name + ' ' + n, () => { state.m = k; if (!routed().length) state.view = 'grid'; render(); });
+      b.setAttribute('aria-pressed', String(k === state.m)); tabs.append(b);
+    }
+    seg($('courseSeg'), COURSES, state.course, (k) => { state.course = k; render(); });
+    const hasRoute = routed().length > 0;
+    $('viewSeg').hidden = !hasRoute;
+    if (hasRoute) seg($('viewSeg'), [['grid', '사진으로'], ['route', '층별 동선']], state.view, (k) => { state.view = k; render(); });
+    const list = items(), asRoute = hasRoute && state.view === 'route';
+    const courseName = (COURSES.find((c) => c[0] === state.course) || COURSES[2])[1];
+    $('note').textContent = FULL[state.m] + ' ' + courseName + ' 코스: ' + list.length + '작품. ' +
+      (asRoute ? (list.some((x) => x.wing) ? '아래층에서 시작해 위층으로 올라가며 도는 순서입니다. 표의 칸을 누르면 그 구역으로 내려갑니다.' : '층별로 묶어 한 바퀴 도는 순서입니다.') + ' 순서는 추천일 뿐입니다.'
+        : '사진을 누르면 설명이 열립니다. 별이 많을수록 놓치면 아쉬운 작품입니다.');
+    $('grid').hidden = asRoute; $('route').hidden = !asRoute;
+    if (asRoute) renderRoute(); else renderGrid(list);
+  }
+
+  function renderGrid(list) {
+    const grid = $('grid'); grid.textContent = '';
+    for (const x of list) {
+      const li = el('li'), b = btn('g-card', null, () => openWork(x.id));
+      const ph = el('span', 'g-ph'); ph.append(img(x, ''));
+      if (AU[x.id]) ph.append(el('span', 'g-voice', '음성 해설'));
+      const body = el('span', 'g-body');
+      body.append(el('span', 'g-name', x.ko), el('span', 'g-by', x.artist));
+      if (x.where) body.append(el('span', 'g-where', x.where + (x.rq ? ' (확인 필요)' : '')));
+      const s = el('span', 'g-stars', stars(x)); s.setAttribute('aria-label', '중요도 ' + (x.imp || 1) + '단계');
+      body.append(s); b.append(ph, body); li.append(b); grid.append(li);
+    }
+  }
+
+  function renderRoute() {
+    const box = $('route'); box.textContent = '';
+    const list = routed();
+    if (list.some((x) => x.wing)) {
+      const g = el('div', 'g-floor'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', '층과 관별 작품 수');
+      g.append(el('span'));
+      for (const [, name] of WINGS) g.append(el('span', 'fh', name));
+      for (const [lv, lvName] of LEVELS) {
+        g.append(el('span', 'fl', lvName));
+        for (const [wing] of WINGS) {
+          const n = list.filter((x) => x.lv === lv && x.wing === wing).length;
+          if (!n) { g.append(el('span', 'empty', '–')); continue; }
+          g.append(btn('', n + '작품', () => { const h = document.getElementById('zone-' + lv + '-' + wing); if (h) h.scrollIntoView({ block: 'start' }); }));
+        }
+      }
+      box.append(g);
+    }
+    let ol = null, last = '';
+    list.forEach((x, i) => {
+      const z = zoneOf(x);
+      if (z !== last) { const h = el('h2', 'g-zone', z); if (x.wing) h.id = 'zone-' + x.lv + '-' + x.wing; ol = el('ol', 'g-route'); box.append(h, ol); last = z; }
+      const li = el('li'), b = btn('g-row', null, () => openWork(x.id));
+      const mid = el('span');
+      mid.append(el('span', 'g-row-name', x.ko), el('span', 'g-row-sub', [roomOf(x), x.artist].filter(Boolean).join(' · ')));
+      const s = el('span', 'g-stars', stars(x)); s.style.paddingTop = '0';
+      b.append(el('span', 'g-num', String(i + 1)), mid, s); li.append(b); ol.append(li);
+    });
+  }
+
+  /* ---------- 작품 한 점 ---------- */
+  let openId = '';
+  const sentences = (t) => (String(t || '').match(/[^.!?。]+[.!?。]+["'”’)]*\s*|[^.!?。]+$/g) || []).map((s) => s.trim()).filter(Boolean);
+  function section(box, heading, node) { box.append(el('h3', null, heading), node); }
+
+  function openWork(id) {
+    const x = BY_ID.get(id); if (!x) return;
+    openId = id;
+    const fig = $('sFig'), box = $('sIn'); fig.textContent = ''; box.textContent = '';
+    fig.append(img(x, x.ko + ' 사진'));
+    const p = PH[x.id];
+    if (p) { const c = el('p', 's-credit', creditText(p) + ' · '); c.append(link(p.page, '원본 보기')); box.append(c); }
+    const tags = el('div', 's-tags');
+    tags.append(el('span', 'tag', FULL[x.m]), el('span', 'tag', x.kind || '작품'), el('span', 'tag star', stars(x)));
+    box.append(tags, el('p', 's-by', x.artist));
+    const h = el('h2', 's-title', x.ko); h.id = 'sTitle'; box.append(h);
+    if (x.orig && x.orig !== x.ko) box.append(el('p', 's-orig', x.orig));
+    box.append(el('p', 's-facts', [x.year, x.medium].filter(Boolean).join(' · ')));
+    if (x.where) box.append(el('p', 's-where', '위치: ' + x.where + (x.rq ? ' (전시실 번호 확인 필요)' : '')));
+
+    if (AU[x.id]) {
+      const a = el('div', 's-audio');
+      const au = el('audio'); au.controls = true; au.preload = 'none'; au.src = 'museum/' + AU[x.id].src; au.id = 'sAudio';
+      au.addEventListener('play', () => { au.playbackRate = state.rate; });
+      const row = el('div', 's-row'); row.append(el('span', 'lab', '속도'));
+      const sg = el('div', 'g-seg'); sg.setAttribute('role', 'group'); sg.setAttribute('aria-label', '읽는 속도');
+      seg(sg, RATES, state.rate, function pick(k) { state.rate = k; au.playbackRate = k; seg(sg, RATES, state.rate, pick); });
+      row.append(sg);
+      a.append(au, row, el('p', null, '제목, 한눈에 보기, 자세한 해설을 읽어 줍니다. AI로 만든 목소리입니다.'));
+      box.append(a);
+    }
+
+    if (x.about) section(box, '한눈에 보기', el('p', 'body', x.about));
+    const lv = el('div', 'g-seg s-level'); lv.setAttribute('role', 'group'); lv.setAttribute('aria-label', '해설 수준');
+    const lead = el('div');
+    const fill = () => {
+      lead.textContent = '';
+      const easy = state.level === 'easy' && x.kids;
+      const text = easy ? x.kids : x.detail || x.kids || '';
+      const paras = el('div', 's-paras'); const ss = sentences(text);
+      for (let i = 0; i < ss.length; i += 3) paras.append(el('p', 'body lead', ss.slice(i, i + 3).join(' ')));
+      section(lead, easy ? '아이와 읽는 쉬운 설명' : '자세한 해설', paras);
+    };
+    if (x.detail && x.kids) { seg(lv, [['full', '자세한 해설'], ['easy', '아이와 읽기']], state.level, function pick(k) { state.level = k; seg(lv, [['full', '자세한 해설'], ['easy', '아이와 읽기']], state.level, pick); fill(); }); box.append(lv); }
+    fill(); box.append(lead);
+    if (Array.isArray(x.look) && x.look.length) { const ul = el('ul', 'look'); for (const t of x.look) ul.append(el('li', null, t)); section(box, '작품에서 찾아보기', ul); }
+    if (x.ask) section(box, '아이와 이야기하기', el('p', 'body', x.ask));
+    if (x.bio) { const d = el('div'); if (x.life) d.append(el('p', 's-life', x.life)); d.append(el('p', 'body', x.bio)); section(box, x.life ? '작가 이야기' : '만든 사람들', d); }
+    if (x.era) section(box, '그때 세상은', el('p', 'body', x.era));
+    if (x.wiki) { const w = el('p', 's-wiki', '더 읽기: '); w.append(link(x.wiki, '위키백과에서 이 작품 보기')); box.append(w); }
+
+    const sheet = $('sheet');
+    if (!sheet.open) { if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', ''); }
+    sheet.scrollTop = 0;
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* 무시 */ }
+  }
+  function closeWork() {
+    const au = document.getElementById('sAudio'); if (au) { try { au.pause(); } catch (e) { /* 무시 */ } }
+    const sheet = $('sheet'); if (sheet.open) { if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); }
+    openId = '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
+  }
+  $('sClose').addEventListener('click', closeWork);
+  $('sheet').addEventListener('close', () => { if (openId) closeWork(); });
+  $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) closeWork(); });
+
+  /* ---------- 처음 그리기 ---------- */
+  $('factWorks').textContent = '작품 ' + MS.length + '점';
+  const nAudio = Object.keys(AU).filter((k) => BY_ID.has(k)).length;
+  $('factAudio').textContent = nAudio ? '음성 해설 ' + nAudio + '편' : '음성 해설 준비 중';
+  const cr = $('credits');
+  for (const x of MS) { const p = PH[x.id]; if (!p) continue; const li = el('li'); li.append(el('b', null, x.ko), document.createTextNode(' — ' + creditText(p) + ' · '), link(p.page, '원본')); if (p.lu) { li.append(document.createTextNode(' · '), link(p.lu, '라이선스')); } cr.append(li); }
+  render();
+  const first = decodeURIComponent((location.hash || '').slice(1));
+  if (BY_ID.has(first)) { state.m = BY_ID.get(first).m; render(); openWork(first); }
+})();
+</script>
+</body>
+</html>
