@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JADUCK · Family Travel with Two Kids</title>
+<meta name="description" content="Family travel with kids aged 8 and 13. We try out the transport passes, bookings and routes ourselves, then write them up.">
+<link rel="icon" href="../assets/favicon.png">
+<meta name="naver-site-verification" content="ee18f057dabc8d3e3824a8ac05fb702d3be67443" />
+<meta name="google-adsense-account" content="ca-pub-8691000003851517">
+<meta name="google-site-verification" content="VRWbylTiNPM7Q5yEhz4ZKnGuGXHs9YP9gRvQj6BBvow" />
+<meta property="og:title" content="JADUCK · Family Travel with Two Kids">
+<meta property="og:image" content="https://jaduck.co.kr/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jaduck.co.kr/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JADUCK">
+<meta property="og:locale" content="en_US">
+<meta property="og:description" content="Family travel with kids aged 8 and 13. We try out the transport passes, bookings and routes ourselves, then write them up.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jaduck.co.kr/en/">
+<link rel="alternate" type="application/rss+xml" title="JADUCK" href="https://jaduck.co.kr/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --snow:#f4f6f4; --card:#ffffff; --ink:#17221e; --muted:#5d6a65; --line:#dde4e0;
+  --pine:#1e4a3d; --pine-soft:#e3ece7; --duck:#f0be2c; --dusk:#33475b;
+  --serif:"Noto Serif KR","Apple SD Gothic Neo",serif;
+  --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --wrap:1080px;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--snow:#121815;--card:#1a221e;--ink:#eef2ef;--muted:#9aa8a2;--line:#2c3833;--pine:#8fc0a8;--pine-soft:#1e2d27;--dusk:#9fb3c6}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--snow);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--duck);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--snow) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:60px;gap:24px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.2rem;letter-spacing:.5px}
+.logo img{width:32px;height:32px;border-radius:50%}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;font:inherit;font-size:.95rem;color:var(--ink);padding:8px 4px;cursor:pointer}
+@media(max-width:760px){.nav-links{display:none}.menu-btn{display:block}}
+.sheet{position:fixed;inset:0;z-index:100;display:none}
+.sheet.open{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet-panel{position:absolute;top:0;right:0;width:min(300px,85vw);height:100%;background:var(--card);padding:20px 22px;overflow-y:auto}
+.sheet-panel .close{float:right;background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:4px}
+.sheet-panel h2{font-size:.85rem;color:var(--muted);font-weight:600;margin:22px 0 6px}
+.sheet-panel a{display:block;padding:9px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:40px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--pine);background:var(--pine-soft);border-radius:999px;padding:5px 12px 5px 10px;margin-bottom:18px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--duck)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.28;letter-spacing:-.5px;margin-bottom:18px}
+.hero p{color:var(--muted);font-size:1.06rem;max-width:30em;margin-bottom:26px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px;background:var(--pine);color:#fff}
+.btn.line{background:transparent;color:var(--pine);box-shadow:inset 0 0 0 1.5px var(--pine)}
+@media(prefers-color-scheme:dark){.btn{color:#10201a}}
+.hero-art{border-radius:20px;overflow:hidden;aspect-ratio:5/4;background:#14223a}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:32px}.hero-art{aspect-ratio:4/3;order:-1}}
+
+/* rail line */
+.rail{padding:28px 0 8px}
+.rail-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:18px}
+.rail-head h2{font-family:var(--serif);font-size:1.35rem}
+.rail-head p{color:var(--muted);font-size:.92rem}
+.track{position:relative;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.track ol{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(96px,1fr));position:relative;min-width:680px}
+.track ol::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:13px;height:4px;border-radius:2px;background:var(--pine)}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0 4px 6px}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--snow);border:4px solid var(--pine);margin-bottom:8px;transition:background .15s}
+.stop:hover .dot{background:var(--pine-soft)}
+.stop[aria-pressed="true"] .dot{background:var(--duck)}
+.stop-name{font-weight:700;font-size:.98rem}
+.stop-sub{font-size:.8rem;color:var(--muted)}
+@media(max-width:760px){
+  .track ol{grid-template-columns:1fr;min-width:0;gap:0}
+  .track ol::before{left:13px;right:auto;top:15px;bottom:15px;width:4px;height:auto}
+  .stop{flex-direction:row;align-items:center;gap:12px;padding:6px 0}
+  .dot{margin:0;flex:none}
+  .stop-sub{margin-left:auto}
+  .rail-ends{flex-direction:column;gap:2px}
+}
+.rail-ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:6px}
+.filter-note{display:none;align-items:center;gap:10px;margin:22px 0 0;padding:12px 16px;border-radius:10px;background:var(--pine-soft);font-size:.95rem}
+.filter-note.show{display:flex}
+.filter-note button{margin-left:auto;background:none;border:0;font:inherit;font-weight:600;color:var(--pine);cursor:pointer}
+
+/* featured */
+.section{padding:44px 0 8px}
+.section > .wrap > h2{font-family:var(--serif);font-size:1.5rem;margin-bottom:6px}
+.section .lead{color:var(--muted);margin-bottom:22px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fcard{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.fcard img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
+.fcard-body{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
+.fcard-title{font-family:var(--serif);font-weight:700;font-size:1.12rem;line-height:1.4}
+.fcard-desc{color:var(--muted);font-size:.93rem}
+.fcard:hover .fcard-title,.row:hover .row-title{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.feat{grid-template-columns:1fr;gap:12px}.fcard{flex-direction:row;align-items:center;gap:14px;padding:12px}.fcard img{width:112px;height:84px;flex:none;border-radius:10px;aspect-ratio:auto}.fcard-body{padding:0}}
+
+/* grouped list */
+.groups{columns:2;column-gap:40px}
+.group{break-inside:avoid;margin-bottom:12px}
+.group h3{font-size:.95rem;font-weight:700;color:var(--pine);padding:18px 0 8px;border-bottom:2px solid var(--pine)}
+.rows{list-style:none}
+.rows li{border-bottom:1px solid var(--line)}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;text-decoration:none}
+.row img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none}
+.row-text{display:flex;flex-direction:column;min-width:0}
+.row-title{font-weight:600;line-height:1.4}
+.row-desc{color:var(--muted);font-size:.88rem}
+.row-city{font-size:.78rem;color:var(--dusk);margin-top:2px}
+.is-hidden{display:none !important}
+@media(max-width:760px){.groups{columns:1}}
+
+/* coming */
+.coming{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.coming li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.day{flex:none;width:52px;font-weight:700;font-size:.85rem;color:var(--dusk)}
+@media(max-width:760px){.coming{grid-template-columns:1fr}}
+
+/* about */
+.about{margin-top:56px;background:var(--pine);color:#eef4f0}
+.about .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
+.about img{width:72px;height:72px;border-radius:50%;background:#fff}
+.about h2{font-family:var(--serif);font-size:1.2rem;margin-bottom:4px}
+.about p{color:#cfdcd5;font-size:.95rem;max-width:34em}
+.about .actions .btn{background:var(--duck);color:#1d2a24}
+.about .actions .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #cfdcd5}
+@media(prefers-color-scheme:dark){.about{background:#1a2c25}}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr;text-align:left}}
+
+footer{padding:28px 0 40px;font-size:.85rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer nav a{text-decoration:none;white-space:nowrap}
+footer nav a:hover{color:var(--ink)}
+footer .note{flex-basis:100%;font-size:.78rem}
+footer .visits{margin-left:auto;line-height:0;opacity:.8}
+</style>
+<link rel="stylesheet" href="../assets/glass.css">
+<script src="../assets/glass.js" defer></script>
+<link rel="alternate" hreflang="ko" href="https://jaduck.co.kr/">
+<link rel="alternate" hreflang="en" href="https://jaduck.co.kr/en/">
+<link rel="alternate" hreflang="x-default" href="https://jaduck.co.kr/">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="../assets/jaduck-profile.png" alt="">JADUCK</a>
+    <nav class="nav-links" aria-label="Main menu">
+      <a href="#posts">Prep posts</a>
+      <a href="#coming">Travelogue</a>
+      <a href="news/">News</a>
+      <a href="board.html">Board</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel">
+    <button class="close" type="button" data-close>Close</button>
+    <h2>All posts</h2>
+    <a href="#g-plan" data-close>Itinerary & Prep</a>
+    <a href="#g-transport" data-close>Transport</a>
+    <a href="#g-stay" data-close>Hotels</a>
+    <a href="#g-museum" data-close>Museums & Galleries</a>
+    <a href="#g-show" data-close>Shows</a>
+    <a href="#coming" data-close>Travelogue to come after the trip</a>
+    <h2>Blog</h2>
+    <a href="news/">Top 10 Korean News Digest</a>
+    <a href="board.html">Questions & Reviews Board</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="status">Getting ready to go</span>
+      <h1>Winter Europe by Train with Two Kids</h1>
+      <p>13 days from Frankfurt to London with our kids, aged 8 and 13. First, what we booked and learned before leaving; after we return, the travelogue continues.</p>
+      <div class="actions">
+        <a class="btn" href="#posts">Read the prep posts</a>
+        <a class="btn line" href="board.html">Ask a question</a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="../assets/cover.jpg" alt="Illustration of a duck cycling past landmarks in Germany, Belgium, France and the UK" width="1080" height="1350"></div>
+  </div>
+</section>
+
+<section class="rail" aria-labelledby="rail-h">
+  <div class="wrap">
+    <div class="rail-head"><h2 id="rail-h">13 Days by Train Route</h2><p>Tap a station to see posts for that city</p></div>
+    <div class="track"><ol><li><button type="button" class="stop" data-city="프랑크푸르트" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">Frankfurt</span><span class="stop-sub">Arrival</span></button></li><li><button type="button" class="stop" data-city="마인츠" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">Mainz</span><span class="stop-sub">1 night</span></button></li><li><button type="button" class="stop" data-city="하이델베르크" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">Heidelberg</span><span class="stop-sub">1 night</span></button></li><li><button type="button" class="stop" data-city="쾰른" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">Cologne</span><span class="stop-sub">Stopover</span></button></li><li><button type="button" class="stop" data-city="브뤼셀" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">Brussels</span><span class="stop-sub">2 nights</span></button></li><li><button type="button" class="stop" data-city="파리" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">Paris</span><span class="stop-sub">4 nights</span></button></li><li><button type="button" class="stop" data-city="런던" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="stop-name">London</span><span class="stop-sub">2 nights</span></button></li></ol></div>
+    <div class="rail-ends"><span>Flight from Incheon via Shanghai</span><span>Return to Incheon via Shanghai</span></div>
+    <div class="filter-note" role="status"><span></span><button type="button">View all</button></div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <h2>New here? Start with these posts</h2>
+    <p class="lead">Full route, things to do in each city, UK entry prep</p>
+    <div class="feat">
+      <a class="fcard" href="posts/europe-route.html" data-city="프랑크푸르트 마인츠 하이델베르크 쾰른 브뤼셀 파리 런던">
+        <img src="../assets/thumbs/train.webp" alt="Illustration of a high-speed train running through snow-covered fields" width="600" height="450" loading="lazy">
+        <span class="fcard-body"><span class="fcard-title">13 Days in 4 European Countries with Two Kids: Full Route</span><span class="fcard-desc">Flights, trains and hotels, and the order we booked them, at a glance</span></span>
+      </a>
+      <a class="fcard" href="posts/city-top3.html" data-city="하이델베르크 쾰른 브뤼셀 파리 런던">
+        <img src="../assets/thumbs/heidelberg.webp" alt="Illustration of Heidelberg Castle and the Old Bridge in the snow" width="600" height="450" loading="lazy">
+        <span class="fcard-body"><span class="fcard-title">3 Must-Dos in Each City</span><span class="fcard-desc">What to do with kids in 5 cities</span></span>
+      </a>
+      <a class="fcard" href="posts/uk-eta-guide.html" data-city="런던">
+        <img src="../assets/thumbs/london.webp" alt="Illustration of Big Ben and Westminster Bridge in London in falling snow" width="600" height="450" loading="lazy">
+        <span class="fcard-body"><span class="fcard-title">How to Apply for the UK ETA</span><span class="fcard-desc">Applying for a family of four in the official app, the £20 cost and things to watch out for</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="posts">
+  <div class="wrap">
+    <h2>Posts written before departure</h2>
+    <p class="lead">Things we figured out while booking everything ourselves.</p>
+    <div class="groups">
+    <section class="group" id="g-plan" aria-labelledby="h-plan">
+      <h3 id="h-plan">Itinerary & Prep</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/europe-route.html" data-city="프랑크푸르트 마인츠 하이델베르크 쾰른 브뤼셀 파리 런던">
+          <img src="../assets/thumbs/train.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">13 Days in 4 European Countries with Two Kids: Full Route</span><span class="row-desc">Flights, trains and hotels, and the order we booked them, at a glance</span><span class="row-city">Multiple cities</span></span>
+        </a></li>
+        <li><a class="row" href="posts/city-top3.html" data-city="하이델베르크 쾰른 브뤼셀 파리 런던">
+          <img src="../assets/thumbs/heidelberg.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">3 Must-Dos in Each City</span><span class="row-desc">What to do with kids in 5 cities</span><span class="row-city">Multiple cities</span></span>
+        </a></li>
+        <li><a class="row" href="posts/uk-eta-guide.html" data-city="런던">
+          <img src="../assets/thumbs/london.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">How to Apply for the UK ETA</span><span class="row-desc">Applying for a family of four in the official app, the £20 cost and things to watch out for</span><span class="row-city">London</span></span>
+        </a></li>
+        <li><a class="row" href="posts/packing-list.html" data-city="">
+          <img src="../assets/thumbs/heidelberg.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">Packing Checklist for Winter Europe with Two Kids</span><span class="row-desc">Must-pack items and gear you can buy cheaply</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="group" id="g-transport" aria-labelledby="h-transport">
+      <h3 id="h-transport">Transport</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/train-tickets-db-eurostar.html" data-city="프랑크푸르트 마인츠 하이델베르크 쾰른 브뤼셀 파리 런던">
+          <img src="../assets/thumbs/train.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">How to Book Eurostar and Deutsche Bahn Saver Tickets</span><span class="row-desc">When to catch saver fares, and child fares</span><span class="row-city">Multiple cities</span></span>
+        </a></li>
+        <li><a class="row" href="posts/metro-tickets-4-countries.html" data-city="프랑크푸르트 마인츠 브뤼셀 파리 런던">
+          <img src="../assets/thumbs/train.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">Metro and Tram Tickets in 4 European Countries: What's Worth Buying?</span><span class="row-desc">City transport passes for Germany, Brussels, Paris and London</span><span class="row-city">Multiple cities</span></span>
+        </a></li>
+        <li><a class="row" href="posts/uber-boat-guide.html" data-city="런던">
+          <img src="../assets/thumbs/london.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">How to Ride the Uber Boat in London</span><span class="row-desc">Fares, where to buy tickets, child fares and contactless pitfalls</span><span class="row-city">London</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="group" id="g-stay" aria-labelledby="h-stay">
+      <h3 id="h-stay">Hotels</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/family-hotels.html" data-city="마인츠 하이델베르크 브뤼셀 파리 런던">
+          <img src="../assets/thumbs/paris.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">5 Hotels for Our European Family Trip</span><span class="row-desc">The hotels our family of four will stay in, and why we chose them</span><span class="row-city">Multiple cities</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="group" id="g-museum" aria-labelledby="h-museum">
+      <h3 id="h-museum">Museums & Galleries</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/louvre-booking.html" data-city="파리">
+          <img src="../assets/thumbs/paris.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">How to Book the Louvre Museum</span><span class="row-desc">Timed-entry booking, audio guide, choosing an entrance</span><span class="row-city">Paris</span></span>
+        </a></li>
+        <li><a class="row" href="posts/louvre-top40.html" data-city="파리">
+          <img src="../assets/thumbs/museum.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">40 Must-See Works at the Louvre Museum</span><span class="row-desc">40 works great for kids</span><span class="row-city">Paris</span></span>
+        </a></li>
+        <li><a class="row" href="posts/orsay-booking.html" data-city="파리">
+          <img src="../assets/thumbs/paris.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">How to Book the Musée d'Orsay</span><span class="row-desc">How to book, and the difference between Entrance 1 and 2</span><span class="row-city">Paris</span></span>
+        </a></li>
+        <li><a class="row" href="posts/orsay-top40.html" data-city="파리">
+          <img src="../assets/thumbs/museum.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">40 Must-See Works at the Musée d'Orsay</span><span class="row-desc">40 Impressionist masterpieces</span><span class="row-city">Paris</span></span>
+        </a></li>
+        <li><a class="row" href="posts/british-museum-booking.html" data-city="런던">
+          <img src="../assets/thumbs/london.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">How to Book the British Museum</span><span class="row-desc">Why you should book ahead even though it's free</span><span class="row-city">London</span></span>
+        </a></li>
+        <li><a class="row" href="posts/british-museum-top40.html" data-city="런던">
+          <img src="../assets/thumbs/museum.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">40 Must-See Objects at the British Museum</span><span class="row-desc">40 pieces to see with kids</span><span class="row-city">London</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="group" id="g-show" aria-labelledby="h-show">
+      <h3 id="h-show">Shows & Viewpoints</h3>
+      <ul class="rows">
+        <li><a class="row" href="posts/battersea-chimney-lift.html" data-city="런던">
+          <img src="../assets/thumbs/london.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">Booking the Battersea Power Station Chimney Lift (Lift 109)</span><span class="row-desc">Booking steps, year-end opening hours, where to board the Uber Boat</span><span class="row-city">London</span></span>
+        </a></li>
+        <li><a class="row" href="posts/lion-king-booking.html" data-city="런던">
+          <img src="../assets/thumbs/london.webp" alt="" width="96" height="72" loading="lazy">
+          <span class="row-text"><span class="row-title">Booking The Lion King in London</span><span class="row-desc">Choosing seats, theatre location, year-end performances</span><span class="row-city">London</span></span>
+        </a></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="coming">
+  <div class="wrap">
+    <h2>Travelogue to come after the trip</h2>
+    <p class="lead">Once the trip is over, we'll post one entry every day.</p>
+    <ol class="coming"><li data-city=""><span class="day">D+0</span><span class="ctitle">Long-Haul Flight with Kids: Passing the Layover Time</span></li><li data-city="프랑크푸르트 마인츠"><span class="day">D+1</span><span class="ctitle">Arriving in Frankfurt at Dawn, Taking the S-Bahn to Mainz</span></li><li data-city="하이델베르크"><span class="day">D+2</span><span class="ctitle">Heidelberg Castle and the Old Bridge: A Good Walking Route with Kids</span></li><li data-city="쾰른 브뤼셀"><span class="day">D+3</span><span class="ctitle">Stopping at Cologne Cathedral, Then the ICE to Brussels</span></li><li data-city="파리"><span class="day">D+5</span><span class="ctitle">Eurostar to Paris, and a Day at the Louvre</span></li><li data-city="런던"><span class="day">D+9</span><span class="ctitle">Big Ben, the River Thames and an Evening Stroll in London</span></li><li data-city=""><span class="day">Wrap-up</span><span class="ctitle">Restaurants Our Family of Four Tried in Europe</span></li><li data-city=""><span class="day">Wrap-up</span><span class="ctitle">Winter Europe Family Trip Prep: The Complete Summary</span></li></ol>
+  </div>
+</section>
+</main>
+
+<section class="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <img src="../assets/jaduck-profile.png" alt="">
+    <div>
+      <h2 id="about-h">JADUCK is our family of four's travel notebook</h2>
+      <p>We try things ourselves, like transport passes, bookings and routes, the parts that always trip you up when travelling with kids, and write them up simply. Leave any questions on the board.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="board.html">Ask on the board</a>
+      <a class="btn line" href="https://blog.naver.com/jones50">Naver Blog</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Site info">
+      <a href="about.html">About</a>
+      <a href="news/">News</a>
+      <a href="board.html">Board</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="../feed.xml">RSS</a>
+    </nav>
+    <a class="visits" href="https://hits.sh/jaduck.co.kr/" title="Visitors (Today / Total)"><img src="https://hits.sh/jaduck.co.kr.svg?view=today-total&amp;label=%EB%B0%A9%EB%AC%B8&amp;style=flat-square&amp;color=1e4a3d&amp;labelColor=5d6a65" alt="Visitors" height="20"></a>
+    <p class="note">© 2026 JADUCK · Some links are affiliate links, and the price is the same when you book through them. Card illustrations were made with Canva.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var stops=[].slice.call(document.querySelectorAll('.stop'));
+  var items=[].slice.call(document.querySelectorAll('[data-city]')).filter(function(el){return !el.classList.contains('stop');});
+  var note=document.querySelector('.filter-note');
+  stops.forEach(function(b){
+    var n=document.querySelectorAll('.row[data-city*="'+b.dataset.city+'"]').length;
+    b.setAttribute('aria-label',b.dataset.city+', '+n+' posts');
+  });
+  function apply(city){
+    stops.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.city===city));});
+    var shown=0;
+    items.forEach(function(el){
+      var ok=!city||(' '+el.dataset.city+' ').indexOf(' '+city+' ')>-1;
+      var target=el.closest('li')&&el.tagName==='A'?el.closest('li'):el;
+      target.classList.toggle('is-hidden',!ok);
+      if(ok&&el.classList.contains('row'))shown++;
+    });
+    document.querySelectorAll('.group').forEach(function(g){g.classList.toggle('is-hidden',!g.querySelector('li:not(.is-hidden)'));});
+    note.classList.toggle('show',!!city);
+    document.getElementById('start').classList.toggle('is-hidden',!!city);
+    note.querySelector('span').textContent=city?city+' — '+shown+' posts collected':'';
+  }
+  stops.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('aria-pressed')==='true'?'':b.dataset.city);});});
+  note.querySelector('button').addEventListener('click',function(){apply('');});
+  var sheet=document.getElementById('sheet'),mb=document.querySelector('.menu-btn');
+  function close(){sheet.classList.remove('open');mb.setAttribute('aria-expanded','false');}
+  mb.addEventListener('click',function(){sheet.classList.add('open');mb.setAttribute('aria-expanded','true');});
+  sheet.querySelectorAll('[data-close]').forEach(function(x){x.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
