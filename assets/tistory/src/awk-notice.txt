@@ -1,0 +1,30 @@
+<p><img src="https://jaduck.co.kr/assets/tistory/cover2.jpg" alt="CJ's 아침영어 뉴스 표지" style="width:100%;border-radius:14px"></p>
+<p>안녕하세요, <b>CJ's 아침영어 뉴스</b>에 오신 것을 환영합니다. 😊<br>매일 아침 <b>EBS 라디오 영어</b>를 듣고 핵심 표현을 정리하고, <b>세계 뉴스로 영어와 독일어</b>를 함께 공부하는 노트예요. 처음 오셨다면 아래 길잡이에서 관심 있는 곳부터 둘러보세요.</p>
+<div style="background:#fff6ec;border:1px solid #f3dcc4;border-radius:14px;padding:16px 20px;margin:20px 0"><b>📌 한눈에 보기</b>
+<ul style="margin:8px 0 0">
+<li><b>📻 EBS 라디오 영어</b> – 파워잉글리시·입트영·귀트영·모닝스페셜, 그날 방송의 핵심 표현과 예문</li>
+<li><b>📰 뉴스로 배우는 영어</b> – 해외 뉴스 기사로 읽는 실전 영어</li>
+<li><b>📖 영어표현 사전</b> – 하루 두 개, 표현 하나를 뜻·예문·비슷한 말까지</li>
+<li><b>🇩🇪 뉴스로 배우는 독일어</b> – 하루 세 편, 쉬운 독일어 문장과 단어 풀이</li>
+</ul></div>
+<h2>1. 📘 영어 공부</h2>
+<table style="width:100%;border-collapse:collapse;margin:10px 0 18px"><thead><tr><th style="background:#f6f6f6;border:1px solid #e3e3e3;padding:8px;text-align:left">카테고리</th><th style="background:#f6f6f6;border:1px solid #e3e3e3;padding:8px;text-align:left">이런 글이 있어요</th></tr></thead><tbody>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://awkwards.tistory.com/category/%F0%9F%93%98%20%EC%98%81%EC%96%B4%20%EA%B3%B5%EB%B6%80/%ED%8C%8C%EC%9B%8C%EC%9E%89%EA%B8%80%EB%A6%AC%EC%8B%9C">파워잉글리시</a></td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">그날 방송의 주제와 핵심 표현 정리</td></tr>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://awkwards.tistory.com/category/%F0%9F%93%98%20%EC%98%81%EC%96%B4%20%EA%B3%B5%EB%B6%80/%EC%9E%85%ED%8A%B8%EC%98%81%C2%B7%EA%B7%80%ED%8A%B8%EC%98%81">입트영·귀트영</a></td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">말하기·듣기 프로그램의 표현과 예문</td></tr>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://awkwards.tistory.com/category/%F0%9F%93%98%20%EC%98%81%EC%96%B4%20%EA%B3%B5%EB%B6%80/%EB%AA%A8%EB%8B%9D%EC%8A%A4%ED%8E%98%EC%85%9C">모닝스페셜</a></td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">아침 방송의 생활 영어 한 토막</td></tr>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://awkwards.tistory.com/category/%F0%9F%93%98%20%EC%98%81%EC%96%B4%20%EA%B3%B5%EB%B6%80/%EB%89%B4%EC%8A%A4%EB%A1%9C%20%EB%B0%B0%EC%9A%B0%EB%8A%94%20%EC%98%81%EC%96%B4">뉴스로 배우는 영어</a></td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">해외 뉴스 기사로 읽는 실전 영어</td></tr>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://awkwards.tistory.com/category/%F0%9F%93%98%20%EC%98%81%EC%96%B4%20%EA%B3%B5%EB%B6%80/%EC%98%81%EC%96%B4%ED%91%9C%ED%98%84%20%EC%82%AC%EC%A0%84">영어표현 사전</a></td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">표현 하나의 뜻과 예문, 비슷한 말</td></tr>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">월간 교재 미리보기</td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://awkwards.tistory.com/36">파워잉글리시 12월호</a> · <a href="https://awkwards.tistory.com/126">입트영 12월호</a></td></tr>
+</tbody></table>
+<h2>2. 📗 독일어 공부</h2>
+<p>독일 뉴스 중 세 편을 골라 <b>쉬운 독일어 문장, 단어, 우리말 풀이</b>로 정리합니다. 처음 배우는 분도 하루 몇 문장씩 소리 내어 따라 읽을 수 있게 썼어요.</p>
+<p>👉 <a href="https://awkwards.tistory.com/category/%F0%9F%93%97%20%EB%8F%85%EC%9D%BC%EC%96%B4%20%EA%B3%B5%EB%B6%80/%EB%89%B4%EC%8A%A4%EB%A1%9C%20%EB%B0%B0%EC%9A%B0%EB%8A%94%20%EB%8F%85%EC%9D%BC%EC%96%B4">뉴스로 배우는 독일어 전체 보기</a></p>
+<h2>3. 이렇게 활용해 보세요</h2>
+<table style="width:100%;border-collapse:collapse;margin:10px 0 18px"><thead><tr><th style="background:#f6f6f6;border:1px solid #e3e3e3;padding:8px;text-align:left">이런 분이라면</th><th style="background:#f6f6f6;border:1px solid #e3e3e3;padding:8px;text-align:left">추천 코스</th></tr></thead><tbody>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">EBS 영어를 매일 듣는 분</td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">방송 후 그날 글로 복습 → 영어표현 사전으로 예문 더 보기</td></tr>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">뉴스로 영어를 익히고 싶은 분</td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">뉴스로 배우는 영어 한 편 → 모르는 표현은 표현 사전에서</td></tr>
+<tr><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">독일어를 시작한 분</td><td style="border:1px solid #e3e3e3;padding:8px;vertical-align:top;word-break:keep-all">독일어 뉴스 한 편씩, 단어 표부터 소리 내어 읽기</td></tr>
+</tbody></table>
+<div style="background:#fff8e6;border-left:4px solid #f0be2c;border-radius:8px;padding:14px 16px;margin:22px 0"><b>한 줄 정리</b> Good morning, Guten Morgen! 아침마다 영어 한 표현, 독일어 한 문장씩 쌓이는 공부노트입니다.</div>
+<p>함께 공부하실 분은 <b>구독</b>을 눌러 두세요. 다뤄 줬으면 하는 표현이나 궁금한 점은 댓글로 남겨 주세요.</p>
+<p style="font-size:14px;color:#888">함께 운영하는 블로그: <a href="https://alltagnachrichten.tistory.com">시사 뉴스 10선</a> · <a href="https://europefamilytravel.tistory.com">유럽 가족여행</a> · <a href="https://economytrend001.tistory.com">경제 트렌드 노트</a></p>
