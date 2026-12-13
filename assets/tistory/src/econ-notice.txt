@@ -1,0 +1,26 @@
+<p><img src="https://jaduck.co.kr/assets/tistory/econ-cover.jpg" alt="경제 트렌드 노트 표지" style="width:100%;border-radius:14px"></p>
+<p>안녕하세요, <b>경제 트렌드 노트</b>입니다. 🐷<br>뉴스에서 자주 듣지만 막상 설명하려면 어려운 <b>금리·환율·물가</b> 같은 경제 이야기와, 오늘 바로 써먹을 수 있는 <b>생활 재테크·자기계발</b> 팁을 매일 한 편씩 쉽게 정리합니다.</p>
+<div style="background:#eef8f2;border-radius:14px;padding:16px 20px;margin:20px 0"><b>📌 이 블로그 글은 이렇게 만들어요</b>
+<ul style="margin:8px 0 0">
+<li><b>확인된 숫자만</b> – 통계와 제도는 한국은행·통계청·정부 발표 등 출처를 확인하고 글 끝에 링크를 달아요.</li>
+<li><b>한눈에 보는 구성</b> – 핵심 요약 → 표로 비교 → 자주 묻는 질문 → 체크리스트 → 한 줄 정리 순서.</li>
+<li><b>실천 중심</b> – 읽고 끝나지 않게, 이번 주에 해 볼 수 있는 단계별 계획을 함께 드려요.</li>
+</ul></div>
+<h2>1. 카테고리 안내</h2>
+<table style="width:100%;border-collapse:collapse;margin:10px 0 18px"><thead><tr><th style="background:#eef8f2;border:1px solid #d9eee2;padding:8px;text-align:left">카테고리</th><th style="background:#eef8f2;border:1px solid #d9eee2;padding:8px;text-align:left">이런 글이 있어요</th></tr></thead><tbody>
+<tr><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://economytrend001.tistory.com/category/%F0%9F%92%B0%20%EC%83%9D%ED%99%9C%20%EA%B2%BD%EC%A0%9C">💰 생활 경제</a></td><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">예금·대출 이자, 비상금, 가계부, 신용점수, 연말정산처럼 내 지갑과 바로 연결되는 이야기</td></tr>
+<tr><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://economytrend001.tistory.com/category/%F0%9F%93%88%20%EA%B2%BD%EC%A0%9C%20%ED%8A%B8%EB%A0%8C%EB%93%9C">📈 경제 트렌드</a></td><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">기준금리 결정, 환율·물가 흐름, 주요 경제 지표를 쉽게 풀어 보는 글</td></tr>
+<tr><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all"><a href="https://economytrend001.tistory.com/category/%F0%9F%8C%B1%20%EC%9E%90%EA%B8%B0%EA%B3%84%EB%B0%9C">🌱 자기계발</a></td><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">독서·아침 루틴·시간 관리처럼 작은 습관으로 나를 바꾸는 방법</td></tr>
+</tbody></table>
+<h2>2. 앞으로 올라올 글</h2>
+<ul><li>기준금리가 오르고 내릴 때 내 예금·대출 이자는?</li><li>비상금 통장 만드는 법</li><li>가계부 3개월 쓰기 루틴</li><li>신용점수 올리는 7가지 습관</li><li>연말정산 미리 준비하기</li><li>ETF가 처음일 때 알아야 할 기본 용어</li><li>적금 vs 예금 vs 파킹통장</li><li>환율이 오르면 내 생활에 생기는 일</li></ul>
+<p>다뤄 줬으면 하는 주제가 있으면 댓글로 남겨 주세요. 우선순위에 반영할게요.</p>
+<h2>3. 이렇게 활용해 보세요</h2>
+<table style="width:100%;border-collapse:collapse;margin:10px 0 18px"><thead><tr><th style="background:#eef8f2;border:1px solid #d9eee2;padding:8px;text-align:left">이런 분이라면</th><th style="background:#eef8f2;border:1px solid #d9eee2;padding:8px;text-align:left">추천</th></tr></thead><tbody>
+<tr><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">경제 뉴스가 어렵게 느껴지는 분</td><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">📈 경제 트렌드 → 용어부터 차근차근</td></tr>
+<tr><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">돈 관리를 시작하고 싶은 분</td><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">💰 생활 경제 → 비상금·가계부 글의 체크리스트부터</td></tr>
+<tr><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">작은 습관을 만들고 싶은 분</td><td style="border:1px solid #d9eee2;padding:8px;vertical-align:top;word-break:keep-all">🌱 자기계발 → 3주 루틴 따라 하기</td></tr>
+</tbody></table>
+<div style="background:#fff8e6;border-left:4px solid #f0be2c;border-radius:8px;padding:14px 16px;margin:22px 0"><b>한 줄 정리</b> 어려운 경제를 쉽게, 확인된 숫자로, 매일 한 편씩.</div>
+<p style="font-size:13px;color:#888">※ 이 블로그의 글은 일반적인 정보 제공을 위한 것이며 투자·세무·법률 자문이 아닙니다. 제도와 수치는 바뀔 수 있으니 결정 전 공식 기관에서 다시 확인하세요.</p>
+<p style="font-size:14px;color:#888">함께 운영하는 블로그: <a href="https://awkwards.tistory.com">CJ's 아침영어 뉴스</a> · <a href="https://alltagnachrichten.tistory.com">시사 뉴스 10선</a> · <a href="https://europefamilytravel.tistory.com">유럽 가족여행</a></p>
