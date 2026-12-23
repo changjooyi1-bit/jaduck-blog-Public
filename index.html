@@ -136,6 +136,10 @@ img{display:block;max-width:100%}
 .day{flex:none;width:52px;font-weight:700;font-size:.85rem;color:var(--dusk)}
 @media(max-width:760px){.coming{grid-template-columns:1fr}}
 
+.posted{margin-bottom:30px;border-top:2px solid var(--pine)}
+.posted .row img{width:96px;height:72px}
+.coming-h{font-size:.95rem;font-weight:700;color:var(--pine);padding:0 0 8px;border-bottom:2px solid var(--pine)}
+
 /* about */
 .about{margin-top:56px;background:var(--pine);color:#eef4f0}
 .about .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
@@ -188,7 +192,7 @@ footer .visits{margin-left:auto;line-height:0;opacity:.8}
     <a href="#g-transport" data-close>교통</a>
     <a href="#g-museum" data-close>박물관·미술관</a>
     <a href="#g-show" data-close>공연</a>
-    <a href="#coming" data-close>다녀와서 쓸 여행기</a>
+    <a href="#coming" data-close>여행기</a>
     <h2>블로그</h2>
     <a href="notes/">경제·자기계발 노트</a>
     <a href="board.html">질문·후기 게시판</a>
@@ -378,9 +382,16 @@ footer .visits{margin-left:auto;line-height:0;opacity:.8}
 
 <section class="section" id="coming">
   <div class="wrap">
-    <h2>다녀와서 쓸 여행기</h2>
-    <p class="lead">여행이 끝나면 날마다 한 편씩 올릴게요.</p>
-    <ol class="coming"><li data-city=""><span class="day">D+0</span><span class="ctitle">아이와 장거리 비행, 경유 대기 시간 보내는 법</span></li><li data-city="프랑크푸르트 마인츠"><span class="day">D+1</span><span class="ctitle">새벽 프랑크푸르트 도착, S반 타고 마인츠까지</span></li><li data-city="하이델베르크"><span class="day">D+2</span><span class="ctitle">하이델베르크 성과 옛 다리, 아이와 걷기 좋은 코스</span></li><li data-city="쾰른 브뤼셀"><span class="day">D+3</span><span class="ctitle">쾰른 대성당 들렀다가 ICE 타고 브뤼셀로</span></li><li data-city="파리"><span class="day">D+5</span><span class="ctitle">유로스타 타고 파리, 루브르 가는 날</span></li><li data-city="런던"><span class="day">D+9</span><span class="ctitle">빅벤과 템스강, 런던의 밤 산책</span></li><li data-city=""><span class="day">마무리</span><span class="ctitle">4인 가족이 다녀온 유럽 맛집 모음</span></li><li data-city=""><span class="day">마무리</span><span class="ctitle">겨울 유럽 가족여행 준비 총정리</span></li></ol>
+    <h2>여행기</h2>
+    <p class="lead">다녀온 날부터 한 편씩 올리고 있어요.</p>
+    <ul class="rows posted">
+      <li><a class="row" href="posts/mainz-christmas-market.html" data-city="프랑크푸르트 마인츠">
+        <img src="assets/thumbs/mainz-market.webp" alt="" width="96" height="72" loading="lazy">
+        <span class="row-text"><span class="row-title">1일차 · 마인츠 크리스마스 마켓과 공항 그룹 1일권 주의점</span><span class="row-desc">값은 같은데 구역이 다른 그룹권, 돔 카페 아침, 아이와 마켓 구경</span><span class="row-city">프랑크푸르트 · 마인츠</span></span>
+      </a></li>
+    </ul>
+    <h3 class="coming-h">앞으로 올릴 글</h3>
+    <ol class="coming"><li data-city=""><span class="day">D+0</span><span class="ctitle">아이와 장거리 비행, 경유 대기 시간 보내는 법</span></li><li data-city="하이델베르크"><span class="day">D+2</span><span class="ctitle">하이델베르크 성과 옛 다리, 아이와 걷기 좋은 코스</span></li><li data-city="쾰른 브뤼셀"><span class="day">D+3</span><span class="ctitle">쾰른 대성당 들렀다가 ICE 타고 브뤼셀로</span></li><li data-city="파리"><span class="day">D+5</span><span class="ctitle">유로스타 타고 파리, 루브르 가는 날</span></li><li data-city="런던"><span class="day">D+9</span><span class="ctitle">빅벤과 템스강, 런던의 밤 산책</span></li><li data-city=""><span class="day">마무리</span><span class="ctitle">4인 가족이 다녀온 유럽 맛집 모음</span></li><li data-city=""><span class="day">마무리</span><span class="ctitle">겨울 유럽 가족여행 준비 총정리</span></li></ol>
   </div>
 </section>
 </main>
