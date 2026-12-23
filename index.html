@@ -74,6 +74,18 @@ img{display:block;max-width:100%}
 .hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:32px}.hero-art{aspect-ratio:4/3;order:-1}}
 
+/* latest travelogue (top of the page) */
+.latest{padding:18px 0 6px}
+.lcard{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--glass-shadow,0 8px 28px rgba(15,30,25,.07))}
+.lcard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.lcard-body{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.lcard .status{margin-bottom:10px}
+.lcard-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.12rem,2.3vw,1.5rem);line-height:1.38}
+.lcard-desc{color:var(--muted);font-size:.95rem;margin-top:6px}
+.lcard-more{margin-top:12px;font-weight:600;font-size:.93rem;color:var(--pine)}
+.lcard:hover .lcard-title{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.latest{padding-top:14px}.lcard{grid-template-columns:104px 1fr;gap:14px;padding:12px}.lcard .status{margin-bottom:6px;font-size:.8rem;padding:4px 10px 4px 8px}.lcard-desc{display:none}.lcard-more{margin-top:6px;font-size:.88rem}}
+
 /* rail line */
 .rail{padding:28px 0 8px}
 .rail-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:18px}
@@ -202,6 +214,21 @@ footer .visits{margin-left:auto;line-height:0;opacity:.8}
 </div>
 
 <main>
+<!-- 새로 올라온 여행기: 여행기를 새로 올리면 이 카드의 링크·사진·문구를 가장 최근 글로 바꿔요 -->
+<section class="latest" aria-label="새로 올라온 여행기">
+  <div class="wrap">
+    <a class="lcard" href="posts/mainz-christmas-market.html">
+      <img src="assets/thumbs/mainz-market.webp" alt="" width="600" height="450">
+      <span class="lcard-body">
+        <span class="status">새 여행기 · 1일차 마인츠</span>
+        <span class="lcard-title">마인츠 크리스마스 마켓과 공항 그룹 1일권 주의점</span>
+        <span class="lcard-desc">값은 같은데 구역이 다른 그룹권, 돔 카페 아침, 아이와 둘러본 대성당 앞 마켓</span>
+        <span class="lcard-more">읽으러 가기 →</span>
+      </span>
+    </a>
+  </div>
+</section>
+
 <!-- 공지: 자덕 미술관 앱 -->
 <section class="mapp" id="museum-app" aria-labelledby="mapp-h">
   <div class="mapp-in">
@@ -240,11 +267,11 @@ footer .visits{margin-left:auto;line-height:0;opacity:.8}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="status">지금은 출발 준비 중</span>
       <h1>아이 둘과 기차로 떠나는 겨울 유럽</h1>
       <p>8살, 13살 두 아이와 프랑크푸르트에서 런던까지 13일. 떠나기 전에 예약하고 알아본 것부터 정리하고, 다녀와서 여행기를 이어 씁니다.</p>
       <div class="actions">
         <a class="btn" href="#posts">준비 글 읽기</a>
+        <a class="btn line" href="#coming">여행기 보기</a>
         <a class="btn line" href="board.html">질문 남기기</a>
       </div>
     </div>
